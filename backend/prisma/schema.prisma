@@ -1,0 +1,117 @@
+// Prisma schema cho hệ thống phỏng vấn thử bằng AI
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int                @id @default(autoincrement())
+  email         String             @unique
+  passwordHash  String             @map("password_hash")
+  fullName      String             @map("full_name")
+  role          String             @default("user") @map("role")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  sessions      InterviewSession[]
+  bookmarks     Bookmark[]
+
+  @@map("users")
+}
+
+model InterviewSession {
+  id             Int        @id @default(autoincrement())
+  userId         Int        @map("user_id")
+  position       String // Backend, Frontend, Data Analyst, Tester...
+  level          String // Fresher, Junior, Senior
+  type           String // HR, Technical, Behavioral, English
+  status         String     @default("in_progress") // in_progress | finished
+  totalQuestions Int        @default(5) @map("total_questions")
+  overallScore   Float?     @map("overall_score")
+  strengths      String?    @db.Text
+  weaknesses     String?    @db.Text
+  advice         String?    @db.Text
+  startedAt      DateTime   @default(now()) @map("started_at")
+  endedAt        DateTime?  @map("ended_at")
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questions Question[]
+
+  @@index([userId])
+  @@map("interview_sessions")
+}
+
+model Question {
+  id         Int      @id @default(autoincrement())
+  sessionId  Int      @map("session_id")
+  orderIndex Int      @map("order_index")
+  content    String   @db.Text
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  session   InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  answer    Answer?
+  bookmarks Bookmark[]
+
+  @@index([sessionId])
+  @@map("questions")
+}
+
+model BankQuestion {
+  id        Int      @id @default(autoincrement())
+  position  String
+  level     String
+  type      String
+  content   String   @db.Text
+  language  String   @default("vi")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([position, level, type])
+  @@map("bank_questions")
+}
+
+model Bookmark {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  questionId Int      @map("question_id")
+  note       String?  @db.Text
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@map("bookmarks")
+}
+
+model Answer {
+  id         Int      @id @default(autoincrement())
+  questionId Int      @unique @map("question_id")
+  content    String   @db.Text
+  mode       String   @default("text") // text | voice
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  question   Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  evaluation Evaluation?
+
+  @@map("answers")
+}
+
+model Evaluation {
+  id                  Int      @id @default(autoincrement())
+  answerId            Int      @unique @map("answer_id")
+  scoreKnowledge      Float    @map("score_knowledge")
+  scoreLogic          Float    @map("score_logic")
+  scoreCommunication  Float    @map("score_communication")
+  scoreConfidence     Float    @map("score_confidence")
+  scorePractical      Float    @map("score_practical")
+  total               Float
+  feedback            String   @db.Text
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  answer Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@map("evaluations")
+}

@@ -1,0 +1,28 @@
+=============================================
+ TÀI KHOẢN DEMO - HỆ THỐNG PHỎNG VẤN THỬ AI
+=============================================
+
+1. QUẢN TRỊ VIÊN (Admin)
+   Email    : admin@phongvan.ai
+   Mật khẩu : Admin@123
+   Quyền    : Thống kê hệ thống, quản lý ngân hàng câu hỏi (469 câu), quản lý người dùng
+
+2. ỨNG VIÊN (Client)
+   Email    : demo@phongvan.ai
+   Mật khẩu : 123456
+   Ghi chú  : Đã có sẵn dữ liệu buổi phỏng vấn mẫu
+
+=============================================
+ THÔNG TIN CHẠY HỆ THỐNG
+=============================================
+
+- Frontend : http://localhost:5173   (cd frontend -> npm run dev)
+- Backend  : http://localhost:4300   (cd backend  -> node src/server.js)
+- Health   : http://localhost:4300/api/health
+
+- Database : MySQL, tên DB phongvan_ai (root/root, cổng 3306)
+  Cách 1: import nhanh   -> mysql -uroot -p < backend/database/phongvan_ai.sql
+  Cách 2: dùng Prisma    -> cd backend -> npx prisma migrate dev -> node src/seed.js
+
+- Cấu hình : copy backend/.env.example thành backend/.env rồi điền API key
+  AI_PROVIDER = mock | openai | gemini (không có key vẫn chạy được với mock)
