@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import api from '../api/client.js';
 import { Spinner, Alert, Icon, EmptyState } from '../components/ui.jsx';
+import CriteriaRadar from '../components/CriteriaRadar.jsx';
 
 const tones = {
   brand: 'bg-brand-50 text-brand-600',
@@ -120,6 +121,33 @@ export default function Dashboard() {
           </div>
         )}
       </div>
+
+      {data.criteria && Object.keys(data.criteriaAverages || {}).length > 0 && (
+        <div className="card">
+          <div className="mb-4 flex items-center gap-2.5">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600">
+              <Icon name="target" className="h-4 w-4" />
+            </span>
+            <div>
+              <h2 className="font-display text-lg font-semibold text-slate-900">Phân bố điểm theo năm tiêu chí</h2>
+              <p className="text-xs text-slate-500">Điểm trung bình mọi câu đã chấm, quy về % mức tối đa của từng tiêu chí</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <CriteriaRadar criteria={data.criteria} series={[{ name: 'Trung bình của bạn', values: data.criteriaAverages }]} />
+            <ul className="space-y-3 self-center">
+              {data.criteria.map((c) => (
+                <li key={c.key} className="flex items-center justify-between border-b border-slate-100 pb-2 text-sm">
+                  <span className="text-slate-600">{c.label}</span>
+                  <span className="font-semibold text-slate-900">
+                    {data.criteriaAverages[c.key]}/{c.max}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

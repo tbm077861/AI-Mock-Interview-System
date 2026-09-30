@@ -1,0 +1,1352 @@
+[
+  {
+    "itemId": "BE-TECH-01",
+    "position": "Backend",
+    "type": "Technical",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 26,
+      "scoreLogic": 17,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 13,
+      "total": 84
+    },
+    "mock": {
+      "scoreKnowledge": 30,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 15,
+      "total": 100
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 15,
+      "total": 91
+    }
+  },
+  {
+    "itemId": "BE-TECH-02",
+    "position": "Backend",
+    "type": "Technical",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 25,
+      "scoreLogic": 16,
+      "scoreCommunication": 16,
+      "scoreConfidence": 13,
+      "scorePractical": 12,
+      "total": 82
+    },
+    "mock": {
+      "scoreKnowledge": 26.6,
+      "scoreLogic": 12,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 9.7,
+      "total": 83.3
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 14,
+      "scorePractical": 12,
+      "total": 90
+    }
+  },
+  {
+    "itemId": "BE-TECH-03",
+    "position": "Backend",
+    "type": "Technical",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 16,
+      "scoreLogic": 11,
+      "scoreCommunication": 12,
+      "scoreConfidence": 9,
+      "scorePractical": 6,
+      "total": 54
+    },
+    "mock": {
+      "scoreKnowledge": 24.2,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 18.8,
+      "scoreConfidence": 13.5,
+      "scorePractical": 5.4,
+      "total": 72.3
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 8,
+      "total": 76
+    }
+  },
+  {
+    "itemId": "BE-TECH-04",
+    "position": "Backend",
+    "type": "Technical",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 17,
+      "scoreLogic": 12,
+      "scoreCommunication": 12,
+      "scoreConfidence": 9,
+      "scorePractical": 8,
+      "total": 58
+    },
+    "mock": {
+      "scoreKnowledge": 15.6,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 19.6,
+      "scoreConfidence": 14.4,
+      "scorePractical": 9.5,
+      "total": 69.5
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 16,
+      "scoreConfidence": 10,
+      "scorePractical": 8,
+      "total": 74
+    }
+  },
+  {
+    "itemId": "BE-TECH-05",
+    "position": "Backend",
+    "type": "Technical",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 6,
+      "scoreLogic": 5,
+      "scoreCommunication": 6,
+      "scoreConfidence": 3,
+      "scorePractical": 3,
+      "total": 23
+    },
+    "mock": {
+      "scoreKnowledge": 11.6,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 11.2,
+      "scoreConfidence": 6.1,
+      "scorePractical": 3.8,
+      "total": 43.1
+    },
+    "gpt": {
+      "scoreKnowledge": 5,
+      "scoreLogic": 5,
+      "scoreCommunication": 6,
+      "scoreConfidence": 2,
+      "scorePractical": 2,
+      "total": 20
+    }
+  },
+  {
+    "itemId": "BE-HR-01",
+    "position": "Backend",
+    "type": "HR",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 17,
+      "scoreConfidence": 13,
+      "scorePractical": 12,
+      "total": 82
+    },
+    "mock": {
+      "scoreKnowledge": 26.6,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 15,
+      "total": 96.6
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 10,
+      "total": 82
+    }
+  },
+  {
+    "itemId": "BE-HR-02",
+    "position": "Backend",
+    "type": "HR",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 23,
+      "scoreLogic": 16,
+      "scoreCommunication": 17,
+      "scoreConfidence": 12,
+      "scorePractical": 11,
+      "total": 79
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 9.7,
+      "total": 84.6
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 18,
+      "scoreCommunication": 17,
+      "scoreConfidence": 12,
+      "scorePractical": 10,
+      "total": 81
+    }
+  },
+  {
+    "itemId": "BE-HR-03",
+    "position": "Backend",
+    "type": "HR",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 15,
+      "scoreLogic": 11,
+      "scoreCommunication": 12,
+      "scoreConfidence": 8,
+      "scorePractical": 7,
+      "total": 53
+    },
+    "mock": {
+      "scoreKnowledge": 10.5,
+      "scoreLogic": 12,
+      "scoreCommunication": 17.1,
+      "scoreConfidence": 11.1,
+      "scorePractical": 8.1,
+      "total": 58.8
+    },
+    "gpt": {
+      "scoreKnowledge": 16,
+      "scoreLogic": 15,
+      "scoreCommunication": 15,
+      "scoreConfidence": 10,
+      "scorePractical": 10,
+      "total": 66
+    }
+  },
+  {
+    "itemId": "BE-HR-04",
+    "position": "Backend",
+    "type": "HR",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 18,
+      "scoreLogic": 12,
+      "scoreCommunication": 13,
+      "scoreConfidence": 9,
+      "scorePractical": 8,
+      "total": 60
+    },
+    "mock": {
+      "scoreKnowledge": 16.5,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 9.7,
+      "total": 81.2
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 82
+    }
+  },
+  {
+    "itemId": "BE-HR-05",
+    "position": "Backend",
+    "type": "HR",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 6,
+      "scoreLogic": 4,
+      "scoreCommunication": 6,
+      "scoreConfidence": 4,
+      "scorePractical": 3,
+      "total": 23
+    },
+    "mock": {
+      "scoreKnowledge": 7.3,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 10.8,
+      "scoreConfidence": 5.6,
+      "scorePractical": 3.6,
+      "total": 37.7
+    },
+    "gpt": {
+      "scoreKnowledge": 3,
+      "scoreLogic": 5,
+      "scoreCommunication": 4,
+      "scoreConfidence": 2,
+      "scorePractical": 0,
+      "total": 14
+    }
+  },
+  {
+    "itemId": "BE-BEH-01",
+    "position": "Backend",
+    "type": "Behavioral",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 26,
+      "scoreLogic": 18,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 14,
+      "total": 86
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 6.1,
+      "total": 81
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 16,
+      "scoreConfidence": 14,
+      "scorePractical": 12,
+      "total": 88
+    }
+  },
+  {
+    "itemId": "BE-BEH-02",
+    "position": "Backend",
+    "type": "Behavioral",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 17,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 13,
+      "total": 82
+    },
+    "mock": {
+      "scoreKnowledge": 23.3,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 6.1,
+      "total": 84.4
+    },
+    "gpt": {
+      "scoreKnowledge": 26,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 13,
+      "scorePractical": 12,
+      "total": 87
+    }
+  },
+  {
+    "itemId": "BE-BEH-03",
+    "position": "Backend",
+    "type": "Behavioral",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 16,
+      "scoreLogic": 12,
+      "scoreCommunication": 12,
+      "scoreConfidence": 8,
+      "scorePractical": 9,
+      "total": 57
+    },
+    "mock": {
+      "scoreKnowledge": 16,
+      "scoreLogic": 12,
+      "scoreCommunication": 18.1,
+      "scoreConfidence": 12.6,
+      "scorePractical": 8.7,
+      "total": 67.4
+    },
+    "gpt": {
+      "scoreKnowledge": 20,
+      "scoreLogic": 16,
+      "scoreCommunication": 15,
+      "scoreConfidence": 11,
+      "scorePractical": 12,
+      "total": 74
+    }
+  },
+  {
+    "itemId": "BE-BEH-04",
+    "position": "Backend",
+    "type": "Behavioral",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 17,
+      "scoreLogic": 13,
+      "scoreCommunication": 13,
+      "scoreConfidence": 9,
+      "scorePractical": 11,
+      "total": 63
+    },
+    "mock": {
+      "scoreKnowledge": 16.5,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 6.1,
+      "total": 77.6
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 15,
+      "total": 87
+    }
+  },
+  {
+    "itemId": "BE-BEH-05",
+    "position": "Backend",
+    "type": "Behavioral",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 5,
+      "scoreLogic": 5,
+      "scoreCommunication": 6,
+      "scoreConfidence": 4,
+      "scorePractical": 2,
+      "total": 22
+    },
+    "mock": {
+      "scoreKnowledge": 8.3,
+      "scoreLogic": 12,
+      "scoreCommunication": 11.2,
+      "scoreConfidence": 6.1,
+      "scorePractical": 3.8,
+      "total": 41.4
+    },
+    "gpt": {
+      "scoreKnowledge": 0,
+      "scoreLogic": 0,
+      "scoreCommunication": 3,
+      "scoreConfidence": 2,
+      "scorePractical": 0,
+      "total": 5
+    }
+  },
+  {
+    "itemId": "FE-TECH-01",
+    "position": "Frontend",
+    "type": "Technical",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 26,
+      "scoreLogic": 17,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 83
+    },
+    "mock": {
+      "scoreKnowledge": 30,
+      "scoreLogic": 16,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 15,
+      "total": 96
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 14,
+      "scorePractical": 12,
+      "total": 90
+    }
+  },
+  {
+    "itemId": "FE-TECH-02",
+    "position": "Frontend",
+    "type": "Technical",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 27,
+      "scoreLogic": 17,
+      "scoreCommunication": 16,
+      "scoreConfidence": 13,
+      "scorePractical": 13,
+      "total": 86
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 9.7,
+      "total": 84.6
+    },
+    "gpt": {
+      "scoreKnowledge": 30,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 15,
+      "total": 100
+    }
+  },
+  {
+    "itemId": "FE-TECH-03",
+    "position": "Frontend",
+    "type": "Technical",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 17,
+      "scoreLogic": 11,
+      "scoreCommunication": 12,
+      "scoreConfidence": 9,
+      "scorePractical": 6,
+      "total": 55
+    },
+    "mock": {
+      "scoreKnowledge": 12.5,
+      "scoreLogic": 12,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12.4,
+      "scorePractical": 5,
+      "total": 59.9
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 10,
+      "total": 78
+    }
+  },
+  {
+    "itemId": "FE-TECH-04",
+    "position": "Frontend",
+    "type": "Technical",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 17,
+      "scoreLogic": 12,
+      "scoreCommunication": 13,
+      "scoreConfidence": 9,
+      "scorePractical": 8,
+      "total": 59
+    },
+    "mock": {
+      "scoreKnowledge": 15.4,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 19.5,
+      "scoreConfidence": 14.3,
+      "scorePractical": 9.5,
+      "total": 69.1
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 88
+    }
+  },
+  {
+    "itemId": "FE-TECH-05",
+    "position": "Frontend",
+    "type": "Technical",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 6,
+      "scoreLogic": 4,
+      "scoreCommunication": 6,
+      "scoreConfidence": 4,
+      "scorePractical": 3,
+      "total": 23
+    },
+    "mock": {
+      "scoreKnowledge": 14.8,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 11.1,
+      "scoreConfidence": 6,
+      "scorePractical": 3.8,
+      "total": 46.1
+    },
+    "gpt": {
+      "scoreKnowledge": 3,
+      "scoreLogic": 2,
+      "scoreCommunication": 5,
+      "scoreConfidence": 1,
+      "scorePractical": 0,
+      "total": 11
+    }
+  },
+  {
+    "itemId": "FE-HR-01",
+    "position": "Frontend",
+    "type": "HR",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 23,
+      "scoreLogic": 15,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 78
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 6.1,
+      "total": 81
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 18,
+      "scoreConfidence": 13,
+      "scorePractical": 10,
+      "total": 81
+    }
+  },
+  {
+    "itemId": "FE-HR-02",
+    "position": "Frontend",
+    "type": "HR",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 25,
+      "scoreLogic": 17,
+      "scoreCommunication": 17,
+      "scoreConfidence": 13,
+      "scorePractical": 13,
+      "total": 85
+    },
+    "mock": {
+      "scoreKnowledge": 16.5,
+      "scoreLogic": 12,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 6.1,
+      "total": 69.6
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 18,
+      "scoreCommunication": 17,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 83
+    }
+  },
+  {
+    "itemId": "FE-HR-03",
+    "position": "Frontend",
+    "type": "HR",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 17,
+      "scoreLogic": 12,
+      "scoreCommunication": 13,
+      "scoreConfidence": 10,
+      "scorePractical": 9,
+      "total": 61
+    },
+    "mock": {
+      "scoreKnowledge": 16.8,
+      "scoreLogic": 13.3,
+      "scoreCommunication": 14.5,
+      "scoreConfidence": 13,
+      "scorePractical": 8.9,
+      "total": 66.5
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 10,
+      "total": 80
+    }
+  },
+  {
+    "itemId": "FE-HR-04",
+    "position": "Frontend",
+    "type": "HR",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 15,
+      "scoreLogic": 11,
+      "scoreCommunication": 11,
+      "scoreConfidence": 8,
+      "scorePractical": 7,
+      "total": 52
+    },
+    "mock": {
+      "scoreKnowledge": 11.2,
+      "scoreLogic": 12,
+      "scoreCommunication": 17.4,
+      "scoreConfidence": 11.6,
+      "scorePractical": 4.6,
+      "total": 56.8
+    },
+    "gpt": {
+      "scoreKnowledge": 16,
+      "scoreLogic": 15,
+      "scoreCommunication": 15,
+      "scoreConfidence": 10,
+      "scorePractical": 8,
+      "total": 64
+    }
+  },
+  {
+    "itemId": "FE-HR-05",
+    "position": "Frontend",
+    "type": "HR",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 6,
+      "scoreLogic": 5,
+      "scoreCommunication": 7,
+      "scoreConfidence": 4,
+      "scorePractical": 3,
+      "total": 25
+    },
+    "mock": {
+      "scoreKnowledge": 7.7,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 10.9,
+      "scoreConfidence": 5.8,
+      "scorePractical": 3.7,
+      "total": 38.5
+    },
+    "gpt": {
+      "scoreKnowledge": 0,
+      "scoreLogic": 0,
+      "scoreCommunication": 5,
+      "scoreConfidence": 2,
+      "scorePractical": 0,
+      "total": 7
+    }
+  },
+  {
+    "itemId": "FE-BEH-01",
+    "position": "Frontend",
+    "type": "Behavioral",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 26,
+      "scoreLogic": 18,
+      "scoreCommunication": 17,
+      "scoreConfidence": 13,
+      "scorePractical": 13,
+      "total": 87
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 9.7,
+      "total": 84.6
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 14,
+      "scorePractical": 12,
+      "total": 90
+    }
+  },
+  {
+    "itemId": "FE-BEH-02",
+    "position": "Frontend",
+    "type": "Behavioral",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 23,
+      "scoreLogic": 16,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 13,
+      "total": 80
+    },
+    "mock": {
+      "scoreKnowledge": 16.5,
+      "scoreLogic": 12,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 9.7,
+      "total": 73.2
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 13,
+      "total": 85
+    }
+  },
+  {
+    "itemId": "FE-BEH-03",
+    "position": "Frontend",
+    "type": "Behavioral",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 16,
+      "scoreLogic": 11,
+      "scoreCommunication": 12,
+      "scoreConfidence": 9,
+      "scorePractical": 8,
+      "total": 56
+    },
+    "mock": {
+      "scoreKnowledge": 22.3,
+      "scoreLogic": 16,
+      "scoreCommunication": 19.6,
+      "scoreConfidence": 14.4,
+      "scorePractical": 9.5,
+      "total": 81.8
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 15,
+      "total": 85
+    }
+  },
+  {
+    "itemId": "FE-BEH-04",
+    "position": "Frontend",
+    "type": "Behavioral",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 18,
+      "scoreLogic": 13,
+      "scoreCommunication": 13,
+      "scoreConfidence": 10,
+      "scorePractical": 10,
+      "total": 64
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 12,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 9.7,
+      "total": 76.6
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 17,
+      "scoreConfidence": 13,
+      "scorePractical": 14,
+      "total": 90
+    }
+  },
+  {
+    "itemId": "FE-BEH-05",
+    "position": "Frontend",
+    "type": "Behavioral",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 6,
+      "scoreLogic": 5,
+      "scoreCommunication": 6,
+      "scoreConfidence": 4,
+      "scorePractical": 3,
+      "total": 24
+    },
+    "mock": {
+      "scoreKnowledge": 7.5,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 10.8,
+      "scoreConfidence": 5.7,
+      "scorePractical": 3.6,
+      "total": 38
+    },
+    "gpt": {
+      "scoreKnowledge": 3,
+      "scoreLogic": 5,
+      "scoreCommunication": 6,
+      "scoreConfidence": 2,
+      "scorePractical": 1,
+      "total": 17
+    }
+  },
+  {
+    "itemId": "DA-TECH-01",
+    "position": "Data Analyst",
+    "type": "Technical",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 26,
+      "scoreLogic": 17,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 13,
+      "total": 84
+    },
+    "mock": {
+      "scoreKnowledge": 16.5,
+      "scoreLogic": 16,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 15,
+      "total": 82.5
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 14,
+      "scorePractical": 12,
+      "total": 90
+    }
+  },
+  {
+    "itemId": "DA-TECH-02",
+    "position": "Data Analyst",
+    "type": "Technical",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 27,
+      "scoreLogic": 18,
+      "scoreCommunication": 16,
+      "scoreConfidence": 13,
+      "scorePractical": 13,
+      "total": 87
+    },
+    "mock": {
+      "scoreKnowledge": 23.3,
+      "scoreLogic": 20,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 15,
+      "total": 93.3
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 17,
+      "scoreConfidence": 14,
+      "scorePractical": 12,
+      "total": 89
+    }
+  },
+  {
+    "itemId": "DA-TECH-03",
+    "position": "Data Analyst",
+    "type": "Technical",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 17,
+      "scoreLogic": 12,
+      "scoreCommunication": 12,
+      "scoreConfidence": 9,
+      "scorePractical": 7,
+      "total": 57
+    },
+    "mock": {
+      "scoreKnowledge": 19.5,
+      "scoreLogic": 12,
+      "scoreCommunication": 19.8,
+      "scoreConfidence": 14.8,
+      "scorePractical": 9.7,
+      "total": 75.8
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 10,
+      "total": 84
+    }
+  },
+  {
+    "itemId": "DA-TECH-04",
+    "position": "Data Analyst",
+    "type": "Technical",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 17,
+      "scoreLogic": 12,
+      "scoreCommunication": 13,
+      "scoreConfidence": 10,
+      "scorePractical": 9,
+      "total": 61
+    },
+    "mock": {
+      "scoreKnowledge": 16.5,
+      "scoreLogic": 16,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 15,
+      "total": 82.5
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 80
+    }
+  },
+  {
+    "itemId": "DA-TECH-05",
+    "position": "Data Analyst",
+    "type": "Technical",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 5,
+      "scoreLogic": 4,
+      "scoreCommunication": 5,
+      "scoreConfidence": 4,
+      "scorePractical": 3,
+      "total": 21
+    },
+    "mock": {
+      "scoreKnowledge": 7.7,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 10.9,
+      "scoreConfidence": 5.8,
+      "scorePractical": 3.7,
+      "total": 38.5
+    },
+    "gpt": {
+      "scoreKnowledge": 5,
+      "scoreLogic": 3,
+      "scoreCommunication": 5,
+      "scoreConfidence": 2,
+      "scorePractical": 2,
+      "total": 17
+    }
+  },
+  {
+    "itemId": "DA-HR-01",
+    "position": "Data Analyst",
+    "type": "HR",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 16,
+      "scoreConfidence": 13,
+      "scorePractical": 12,
+      "total": 81
+    },
+    "mock": {
+      "scoreKnowledge": 26.6,
+      "scoreLogic": 12,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 9.7,
+      "total": 83.3
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 18,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 82
+    }
+  },
+  {
+    "itemId": "DA-HR-02",
+    "position": "Data Analyst",
+    "type": "HR",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 23,
+      "scoreLogic": 15,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 11,
+      "total": 77
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 12,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 6.1,
+      "total": 73
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 13,
+      "total": 87
+    }
+  },
+  {
+    "itemId": "DA-HR-03",
+    "position": "Data Analyst",
+    "type": "HR",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 16,
+      "scoreLogic": 12,
+      "scoreCommunication": 12,
+      "scoreConfidence": 9,
+      "scorePractical": 9,
+      "total": 58
+    },
+    "mock": {
+      "scoreKnowledge": 16.2,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 18.2,
+      "scoreConfidence": 12.7,
+      "scorePractical": 5.1,
+      "total": 62.6
+    },
+    "gpt": {
+      "scoreKnowledge": 20,
+      "scoreLogic": 16,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 76
+    }
+  },
+  {
+    "itemId": "DA-HR-04",
+    "position": "Data Analyst",
+    "type": "HR",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 15,
+      "scoreLogic": 11,
+      "scoreCommunication": 12,
+      "scoreConfidence": 8,
+      "scorePractical": 7,
+      "total": 53
+    },
+    "mock": {
+      "scoreKnowledge": 17.1,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 18.7,
+      "scoreConfidence": 13.3,
+      "scorePractical": 5.3,
+      "total": 64.8
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 16,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 10,
+      "total": 80
+    }
+  },
+  {
+    "itemId": "DA-HR-05",
+    "position": "Data Analyst",
+    "type": "HR",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 7,
+      "scoreLogic": 5,
+      "scoreCommunication": 7,
+      "scoreConfidence": 5,
+      "scorePractical": 3,
+      "total": 27
+    },
+    "mock": {
+      "scoreKnowledge": 7.7,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 10.9,
+      "scoreConfidence": 5.8,
+      "scorePractical": 3.7,
+      "total": 38.5
+    },
+    "gpt": {
+      "scoreKnowledge": 5,
+      "scoreLogic": 4,
+      "scoreCommunication": 6,
+      "scoreConfidence": 3,
+      "scorePractical": 2,
+      "total": 20
+    }
+  },
+  {
+    "itemId": "DA-BEH-01",
+    "position": "Data Analyst",
+    "type": "Behavioral",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 27,
+      "scoreLogic": 18,
+      "scoreCommunication": 17,
+      "scoreConfidence": 13,
+      "scorePractical": 13,
+      "total": 88
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 12,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 6.1,
+      "total": 73
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 19,
+      "scoreConfidence": 14,
+      "scorePractical": 12,
+      "total": 91
+    }
+  },
+  {
+    "itemId": "DA-BEH-02",
+    "position": "Data Analyst",
+    "type": "Behavioral",
+    "quality": "tot",
+    "reference": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 17,
+      "scoreCommunication": 16,
+      "scoreConfidence": 12,
+      "scorePractical": 12,
+      "total": 81
+    },
+    "mock": {
+      "scoreKnowledge": 19.9,
+      "scoreLogic": 12,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 6.1,
+      "total": 73
+    },
+    "gpt": {
+      "scoreKnowledge": 28,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 14,
+      "scorePractical": 13,
+      "total": 91
+    }
+  },
+  {
+    "itemId": "DA-BEH-03",
+    "position": "Data Analyst",
+    "type": "Behavioral",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 16,
+      "scoreLogic": 11,
+      "scoreCommunication": 12,
+      "scoreConfidence": 8,
+      "scorePractical": 8,
+      "total": 55
+    },
+    "mock": {
+      "scoreKnowledge": 15,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 19.3,
+      "scoreConfidence": 14.1,
+      "scorePractical": 9.4,
+      "total": 68.2
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 13,
+      "scorePractical": 12,
+      "total": 85
+    }
+  },
+  {
+    "itemId": "DA-BEH-04",
+    "position": "Data Analyst",
+    "type": "Behavioral",
+    "quality": "trung_binh",
+    "reference": {
+      "scoreKnowledge": 17,
+      "scoreLogic": 13,
+      "scoreCommunication": 13,
+      "scoreConfidence": 10,
+      "scorePractical": 9,
+      "total": 62
+    },
+    "mock": {
+      "scoreKnowledge": 16.5,
+      "scoreLogic": 16,
+      "scoreCommunication": 20,
+      "scoreConfidence": 15,
+      "scorePractical": 15,
+      "total": 82.5
+    },
+    "gpt": {
+      "scoreKnowledge": 24,
+      "scoreLogic": 18,
+      "scoreCommunication": 18,
+      "scoreConfidence": 12,
+      "scorePractical": 13,
+      "total": 85
+    }
+  },
+  {
+    "itemId": "DA-BEH-05",
+    "position": "Data Analyst",
+    "type": "Behavioral",
+    "quality": "kem",
+    "reference": {
+      "scoreKnowledge": 5,
+      "scoreLogic": 4,
+      "scoreCommunication": 6,
+      "scoreConfidence": 4,
+      "scorePractical": 4,
+      "total": 23
+    },
+    "mock": {
+      "scoreKnowledge": 11.8,
+      "scoreLogic": 10.4,
+      "scoreCommunication": 9.1,
+      "scoreConfidence": 4.6,
+      "scorePractical": 3.9,
+      "total": 39.8
+    },
+    "gpt": {
+      "scoreKnowledge": 3,
+      "scoreLogic": 3,
+      "scoreCommunication": 5,
+      "scoreConfidence": 2,
+      "scorePractical": 1,
+      "total": 14
+    }
+  }
+]

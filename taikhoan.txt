@@ -5,7 +5,7 @@
 1. QUẢN TRỊ VIÊN (Admin)
    Email    : admin@phongvan.ai
    Mật khẩu : Admin@123
-   Quyền    : Thống kê hệ thống, quản lý ngân hàng câu hỏi (469 câu), quản lý người dùng
+   Quyền    : Thống kê hệ thống, quản lý ngân hàng câu hỏi (60 câu gốc, 468 bản ghi theo vị trí × cấp độ), quản lý người dùng
 
 2. ỨNG VIÊN (Client)
    Email    : demo@phongvan.ai
@@ -25,4 +25,5 @@
   Cách 2: dùng Prisma    -> cd backend -> npx prisma migrate dev -> node src/seed.js
 
 - Cấu hình : copy backend/.env.example thành backend/.env rồi điền API key
-  AI_PROVIDER = mock | openai | gemini (không có key vẫn chạy được với mock)
+  AI_PROVIDER = mock | openai | gemini | claude (không có key vẫn chạy được với mock)
+  Cấu hình chính thức của khóa luận: AI_PROVIDER=openai, AI_MODEL=gpt-4o-mini

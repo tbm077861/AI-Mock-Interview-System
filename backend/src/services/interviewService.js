@@ -60,7 +60,10 @@ export async function submitAnswer(userId, sessionId, body) {
 
   let nextContent = null;
   if (!done) {
-    const history = questions.map((q) => ({ content: q.content }));
+    const history = questions.map((q) => ({
+      content: q.content,
+      answer: q.id === current.id ? content : q.answer?.content || null,
+    }));
     nextContent = await ai.generateNextQuestion({ session, history });
   }
 
@@ -230,8 +233,11 @@ export async function getDashboard(userId) {
   });
   let strongest = '—';
   let weakest = '—';
+  const criteriaAverages = {};
   if (evals.length) {
-    const { CRITERIA } = await import('../ai/constants.js');
+    for (const c of CRITERIA) {
+      criteriaAverages[c.key] = Math.round((evals.reduce((s, e) => s + e[c.key], 0) / evals.length) * 10) / 10;
+    }
     const ranked = CRITERIA
       .map((c) => ({ label: c.label, ratio: evals.reduce((s, e) => s + e[c.key], 0) / evals.length / c.max }))
       .sort((a, b) => b.ratio - a.ratio);
@@ -239,5 +245,5 @@ export async function getDashboard(userId) {
     weakest = ranked[ranked.length - 1].label;
   }
 
-  return { totalSessions, finishedCount, avgScore, strongest, weakest, progress };
+  return { totalSessions, finishedCount, avgScore, strongest, weakest, progress, criteriaAverages, criteria: CRITERIA };
 }

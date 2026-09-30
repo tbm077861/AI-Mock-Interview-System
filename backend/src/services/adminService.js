@@ -112,7 +112,7 @@ export async function deleteUser(adminUserId, id) {
 }
 
 export async function getSystemStats() {
-  const [totalUsers, totalSessions, finishedSessions, overall, byPosition, byType] = await Promise.all([
+  const [totalUsers, totalSessions, finishedSessions, overall, byPosition, byType, totalAnswers] = await Promise.all([
     prisma.user.count(),
     prisma.interviewSession.count(),
     prisma.interviewSession.count({ where: { status: 'finished' } }),
@@ -122,6 +122,7 @@ export async function getSystemStats() {
     }),
     prisma.interviewSession.groupBy({ by: ['position'], _count: { _all: true } }),
     prisma.interviewSession.groupBy({ by: ['type'], _count: { _all: true } }),
+    prisma.answer.count(),
   ]);
 
   const since = new Date();
@@ -155,6 +156,7 @@ export async function getSystemStats() {
     totalUsers,
     totalSessions,
     finishedSessions,
+    totalAnswers,
     avgScore: overall._avg.overallScore != null ? Math.round(overall._avg.overallScore * 10) / 10 : 0,
     sessionsByPosition: byPosition.map((p) => ({ position: p.position, count: p._count._all })),
     sessionsByType: byType.map((t) => ({ type: t.type, count: t._count._all })),

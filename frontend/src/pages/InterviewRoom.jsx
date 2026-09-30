@@ -25,6 +25,7 @@ export default function InterviewRoom() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [usedVoice, setUsedVoice] = useState(false);
 
   const lang = session?.type === 'English' ? 'en-US' : 'vi-VN';
   const speech = useSpeechRecognition(lang);
@@ -56,7 +57,10 @@ export default function InterviewRoom() {
     if (speech.listening) {
       speech.stop();
     } else {
-      speech.start((text) => setAnswer((prev) => (prev ? `${prev} ${text}` : text)));
+      speech.start((text) => {
+        setUsedVoice(true);
+        setAnswer((prev) => (prev ? `${prev} ${text}` : text));
+      });
     }
   }
 
@@ -64,7 +68,7 @@ export default function InterviewRoom() {
     if (!answer.trim()) return;
     setBusy(true);
     setError('');
-    const mode = speech.listening ? 'voice' : 'text';
+    const mode = usedVoice ? 'voice' : 'text';
     speech.stop();
     tts.stop();
     try {
@@ -75,6 +79,7 @@ export default function InterviewRoom() {
       setDone(res.data.done);
       setQuestion(res.data.nextQuestion);
       setAnswer('');
+      setUsedVoice(false);
     } catch (e) {
       setError(e.response?.data?.message || 'Không gửi được câu trả lời.');
     } finally {
@@ -86,7 +91,8 @@ export default function InterviewRoom() {
     setEvaluation(null);
   }
 
-  async function handleFinish() {
+  async function handleFinish({ early = false } = {}) {
+    if (early && !window.confirm(`Bạn mới trả lời ${answeredCount}/${session.totalQuestions} câu. Kết thúc sớm và xem báo cáo?`)) return;
     setBusy(true);
     try {
       await api.post(`/sessions/${id}/finish`);
@@ -147,14 +153,19 @@ export default function InterviewRoom() {
           </div>
           {answeredQuestion && <BookmarkControl key={answeredQuestion.id} questionId={answeredQuestion.id} />}
           {done ? (
-            <button onClick={handleFinish} disabled={busy} className="btn-primary w-full">
+            <button onClick={() => handleFinish()} disabled={busy} className="btn-primary w-full">
               {busy ? 'Đang tổng kết…' : 'Kết thúc & xem báo cáo'}
             </button>
           ) : (
-            <button onClick={continueNext} className="btn-primary w-full">
-              Câu hỏi tiếp theo
-              <Icon name="arrowRight" className="h-4 w-4" />
-            </button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <button onClick={continueNext} className="btn-primary flex-1">
+                Câu hỏi tiếp theo
+                <Icon name="arrowRight" className="h-4 w-4" />
+              </button>
+              <button onClick={() => handleFinish({ early: true })} disabled={busy} className="btn-outline">
+                {busy ? 'Đang tổng kết…' : 'Kết thúc sớm'}
+              </button>
+            </div>
           )}
         </div>
       )}
@@ -172,6 +183,9 @@ export default function InterviewRoom() {
                   <p className="mt-1.5 font-display text-lg font-semibold leading-relaxed text-slate-900">
                     {question.content}
                   </p>
+                  {!tts.supported && (
+                    <p className="mt-2 text-xs text-slate-400">Trình duyệt không hỗ trợ đọc câu hỏi thành tiếng.</p>
+                  )}
                 </div>
                 {tts.supported && (
                   <button
@@ -231,6 +245,22 @@ export default function InterviewRoom() {
                   )}
                 </button>
               </div>
+              {speech.listening && speech.interim && (
+                <p className="mt-2 text-sm italic text-slate-500">{speech.interim}</p>
+              )}
+              {speech.error && (
+                <p role="alert" className="mt-2 text-sm text-red-600">{speech.error}</p>
+              )}
+              {answeredCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => handleFinish({ early: true })}
+                  disabled={busy}
+                  className="mt-3 text-sm font-medium text-slate-500 underline-offset-2 hover:text-slate-700 hover:underline"
+                >
+                  Kết thúc sớm và xem báo cáo ({answeredCount} câu đã trả lời)
+                </button>
+              )}
               {!speech.supported && (
                 <p className="mt-2 text-xs text-slate-400">
                   Trình duyệt không hỗ trợ nhận giọng nói. Bạn vẫn có thể trả lời bằng cách gõ.

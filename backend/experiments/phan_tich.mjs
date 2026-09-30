@@ -1,17 +1,20 @@
 import { readFileSync, writeFileSync } from 'fs';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import { join } from 'path';
 import { CRITERIA } from '../src/ai/constants.js';
+import { readArgs, resolveRun, RUNS, EXPERIMENTS_DIR, TESTSET_PATH } from './thamso.mjs';
 
-const DIR = dirname(fileURLToPath(import.meta.url));
-const INPUT_PATH = join(DIR, 'ketqua_cham.json');
-const MD_PATH = join(DIR, 'KETQUA_THUCNGHIEM.md');
-const CSV_PATH = join(DIR, 'ketqua_thucnghiem.csv');
+const QUALITIES = ['tot', 'trung_binh', 'kem'];
+const QUALITY_LABELS = { tot: 'Tốt', trung_binh: 'Trung bình', kem: 'Kém' };
+const BAND_LABELS = '[0;20], (20;40], (40;60], (60;80], (80;100]';
+
+function mean(xs) {
+  return xs.reduce((s, v) => s + v, 0) / xs.length;
+}
 
 function pearson(xs, ys) {
   const n = xs.length;
-  const mx = xs.reduce((s, v) => s + v, 0) / n;
-  const my = ys.reduce((s, v) => s + v, 0) / n;
+  const mx = mean(xs);
+  const my = mean(ys);
   let num = 0;
   let dx = 0;
   let dy = 0;
@@ -22,6 +25,24 @@ function pearson(xs, ys) {
   }
   if (dx === 0 || dy === 0) return 0;
   return num / Math.sqrt(dx * dy);
+}
+
+function averageRanks(values) {
+  const order = values.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+  const ranks = Array(values.length);
+  let i = 0;
+  while (i < order.length) {
+    let j = i;
+    while (j + 1 < order.length && order[j + 1][0] === order[i][0]) j++;
+    const rank = (i + j) / 2 + 1;
+    for (let k = i; k <= j; k++) ranks[order[k][1]] = rank;
+    i = j + 1;
+  }
+  return ranks;
+}
+
+function spearman(xs, ys) {
+  return pearson(averageRanks(xs), averageRanks(ys));
 }
 
 function mae(xs, ys) {
@@ -57,8 +78,12 @@ function weightedKappaQuadratic(xs, ys) {
   return 1 - numer / denom;
 }
 
-function r2(v) {
+function r3(v) {
   return Math.round(v * 1000) / 1000;
+}
+
+function r1(v) {
+  return Math.round(v * 10) / 10;
 }
 
 function comparePair(results, keyA, keyB) {
@@ -68,12 +93,13 @@ function comparePair(results, keyA, keyB) {
   for (const c of CRITERIA) {
     const xs = results.map((r) => r[keyA][c.key]);
     const ys = results.map((r) => r[keyB][c.key]);
-    perCriterion[c.key] = { r: r2(pearson(xs, ys)), mae: r2(mae(xs, ys)) };
+    perCriterion[c.key] = { r: r3(pearson(xs, ys)), mae: r3(mae(xs, ys)) };
   }
   return {
-    rTotal: r2(pearson(totalsA, totalsB)),
-    maeTotal: r2(mae(totalsA, totalsB)),
-    kappa: r2(weightedKappaQuadratic(totalsA, totalsB)),
+    rTotal: r3(pearson(totalsA, totalsB)),
+    rhoTotal: r3(spearman(totalsA, totalsB)),
+    maeTotal: r3(mae(totalsA, totalsB)),
+    kappa: r3(weightedKappaQuadratic(totalsA, totalsB)),
     perCriterion,
   };
 }
@@ -88,10 +114,10 @@ function interpretR(r) {
 }
 
 function interpretKappa(k) {
-  if (k >= 0.81) return 'đồng thuận gần như hoàn hảo';
-  if (k >= 0.61) return 'đồng thuận đáng kể';
-  if (k >= 0.41) return 'đồng thuận trung bình';
-  if (k >= 0.21) return 'đồng thuận thấp';
+  if (k > 0.8) return 'đồng thuận gần như hoàn hảo';
+  if (k > 0.6) return 'đồng thuận đáng kể';
+  if (k > 0.4) return 'đồng thuận trung bình';
+  if (k > 0.2) return 'đồng thuận thấp';
   return 'đồng thuận rất thấp';
 }
 
@@ -102,8 +128,9 @@ function pairTable(name, stats) {
   lines.push('| Chỉ số | Giá trị | Nhận định |');
   lines.push('|---|---|---|');
   lines.push(`| Pearson r (tổng điểm) | ${stats.rTotal} | ${interpretR(stats.rTotal)} |`);
+  lines.push(`| Spearman ρ (tổng điểm) | ${stats.rhoTotal} | ${interpretR(stats.rhoTotal)} |`);
   lines.push(`| MAE (tổng điểm) | ${stats.maeTotal} | sai lệch trung bình ${stats.maeTotal} điểm trên thang 100 |`);
-  lines.push(`| Cohen's Weighted Kappa (quadratic, 5 băng điểm) | ${stats.kappa} | ${interpretKappa(stats.kappa)} |`);
+  lines.push(`| QWK (Cohen's κ trọng số bậc hai, 5 băng điểm) | ${stats.kappa} | ${interpretKappa(stats.kappa)} |`);
   lines.push('');
   lines.push('| Tiêu chí | Pearson r | MAE |');
   lines.push('|---|---|---|');
@@ -115,92 +142,133 @@ function pairTable(name, stats) {
   return lines.join('\n');
 }
 
-function avgBy(results, source, filterFn) {
+function avgBy(results, source, filterFn = () => true) {
   const subset = results.filter(filterFn);
   if (!subset.length) return 0;
-  return r2(subset.reduce((s, r) => s + r[source].total, 0) / subset.length);
+  return r1(mean(subset.map((r) => r[source].total)));
 }
 
-function run() {
-  const results = JSON.parse(readFileSync(INPUT_PATH, 'utf8'));
+function largestDeviations(results, key, limit = 5) {
+  return [...results]
+    .map((r) => ({ ...r, diff: r1(r[key].total - r.reference.total) }))
+    .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff))
+    .slice(0, limit);
+}
+
+function latencySummary(results) {
+  const values = results.map((r) => r.latencyMs).filter((v) => Number.isFinite(v));
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  return {
+    n: values.length,
+    mean: Math.round(mean(values)),
+    median: sorted[Math.floor(sorted.length / 2)],
+    max: sorted[sorted.length - 1],
+  };
+}
+
+function analyzeRun(run) {
+  const results = JSON.parse(readFileSync(run.resultPath, 'utf8'));
+  const testset = JSON.parse(readFileSync(TESTSET_PATH, 'utf8'));
+  const questionById = new Map(testset.map((item) => [item.id, item]));
   const n = results.length;
+  const key = run.key;
+  const label = run.label;
 
-  const geminiVsRef = comparePair(results, 'gemini', 'reference');
+  const llmVsRef = comparePair(results, key, 'reference');
   const mockVsRef = comparePair(results, 'mock', 'reference');
-  const geminiVsMock = comparePair(results, 'gemini', 'mock');
-
-  const qualities = ['tot', 'trung_binh', 'kem'];
-  const qualityLabels = { tot: 'Tốt', trung_binh: 'Trung bình', kem: 'Kém' };
+  const llmVsMock = comparePair(results, key, 'mock');
+  const latency = latencySummary(results);
 
   const md = [];
-  md.push('# KẾT QUẢ THỰC NGHIỆM ĐỘ ĐỒNG THUẬN NGƯỜI – AI');
+  md.push(`# KẾT QUẢ THỰC NGHIỆM ĐỘ ĐỒNG THUẬN NGƯỜI – AI (lượt ${run.name})`);
   md.push('');
-  md.push(`- Số mẫu: ${n} cặp câu hỏi – câu trả lời (3 vị trí × 3 loại phỏng vấn × 5 mẫu).`);
-  md.push('- Điểm tham chiếu (reference): chấm tay theo rubric 5 tiêu chí nhiều mức điểm.');
-  md.push('- Hai bộ chấm tự động: mock (heuristic) và Gemini (mô hình ' + (process.env.AI_MODEL || 'gemini-3.1-flash-lite') + ').');
-  md.push('- Băng điểm rời rạc hóa cho Kappa: 0–20, 21–40, 41–60, 61–80, 81–100.');
+  const distinct = (field) => [...new Set(testset.map((item) => item[field]))];
+  md.push(`- Số mẫu: ${n} cặp câu hỏi – câu trả lời; vị trí: ${distinct('position').join(', ')}; loại: ${distinct('type').join(', ')}; cấp độ: ${distinct('level').join(', ')}.`);
+  md.push('- Điểm tham chiếu: chấm tay theo rubric 5 tiêu chí, một người chấm.');
+  md.push(`- Bộ chấm tự động: mock (heuristic, tất định) và ${label} (mô hình ${run.model}, chạy ngày ${run.date}, temperature 0,7).`);
+  md.push(`- Băng điểm rời rạc hóa cho QWK: ${BAND_LABELS}.`);
+  md.push('- Thang diễn giải κ theo Landis và Koch (1977).');
   md.push('');
   md.push('## 1. Bảng so sánh tổng hợp');
   md.push('');
-  md.push('| Cặp so sánh | Pearson r (tổng) | MAE (tổng) | Weighted Kappa |');
-  md.push('|---|---|---|---|');
-  md.push(`| Gemini vs Tham chiếu | ${geminiVsRef.rTotal} | ${geminiVsRef.maeTotal} | ${geminiVsRef.kappa} |`);
-  md.push(`| Mock vs Tham chiếu | ${mockVsRef.rTotal} | ${mockVsRef.maeTotal} | ${mockVsRef.kappa} |`);
-  md.push(`| Gemini vs Mock | ${geminiVsMock.rTotal} | ${geminiVsMock.maeTotal} | ${geminiVsMock.kappa} |`);
+  md.push('| Cặp so sánh | Pearson r | Spearman ρ | MAE | QWK |');
+  md.push('|---|---|---|---|---|');
+  md.push(`| ${label} vs Tham chiếu | ${llmVsRef.rTotal} | ${llmVsRef.rhoTotal} | ${llmVsRef.maeTotal} | ${llmVsRef.kappa} |`);
+  md.push(`| Mock vs Tham chiếu | ${mockVsRef.rTotal} | ${mockVsRef.rhoTotal} | ${mockVsRef.maeTotal} | ${mockVsRef.kappa} |`);
+  md.push(`| ${label} vs Mock | ${llmVsMock.rTotal} | ${llmVsMock.rhoTotal} | ${llmVsMock.maeTotal} | ${llmVsMock.kappa} |`);
   md.push('');
   md.push('## 2. Chi tiết từng cặp so sánh');
   md.push('');
-  md.push(pairTable('Gemini vs Tham chiếu (chấm tay)', geminiVsRef));
-  md.push(pairTable('Mock vs Tham chiếu (chấm tay)', mockVsRef));
-  md.push(pairTable('Gemini vs Mock', geminiVsMock));
+  md.push(pairTable(`${label} vs Tham chiếu`, llmVsRef));
+  md.push(pairTable('Mock vs Tham chiếu', mockVsRef));
+  md.push(pairTable(`${label} vs Mock`, llmVsMock));
   md.push('## 3. Điểm trung bình theo nhóm chất lượng');
   md.push('');
-  md.push('| Nhóm chất lượng | Tham chiếu | Gemini | Mock |');
-  md.push('|---|---|---|---|');
-  for (const q of qualities) {
+  md.push(`| Nhóm chất lượng | Số mẫu | Tham chiếu | ${label} | Mock |`);
+  md.push('|---|---|---|---|---|');
+  for (const q of QUALITIES) {
     const f = (r) => r.quality === q;
-    md.push(`| ${qualityLabels[q]} | ${avgBy(results, 'reference', f)} | ${avgBy(results, 'gemini', f)} | ${avgBy(results, 'mock', f)} |`);
+    md.push(`| ${QUALITY_LABELS[q]} | ${results.filter(f).length} | ${avgBy(results, 'reference', f)} | ${avgBy(results, key, f)} | ${avgBy(results, 'mock', f)} |`);
+  }
+  md.push(`| Toàn bộ | ${n} | ${avgBy(results, 'reference')} | ${avgBy(results, key)} | ${avgBy(results, 'mock')} |`);
+  md.push('');
+  md.push(`## 4. Năm mẫu ${label} lệch nhiều nhất so với tham chiếu`);
+  md.push('');
+  md.push(`| Mẫu | Nhóm | Tham chiếu | ${label} | Chênh lệch | Câu hỏi |`);
+  md.push('|---|---|---|---|---|---|');
+  for (const r of largestDeviations(results, key)) {
+    const question = questionById.get(r.itemId)?.question || '';
+    md.push(`| ${r.itemId} | ${QUALITY_LABELS[r.quality]} | ${r.reference.total} | ${r[key].total} | ${r.diff > 0 ? '+' : ''}${r.diff} | ${question} |`);
   }
   md.push('');
-  md.push('## 4. Nhận định');
-  md.push('');
-  md.push(`- Gemini vs tham chiếu đạt r = ${geminiVsRef.rTotal} (${interpretR(geminiVsRef.rTotal)}), MAE = ${geminiVsRef.maeTotal} điểm, Kappa = ${geminiVsRef.kappa} (${interpretKappa(geminiVsRef.kappa)}). Ngưỡng r >= 0.7 được coi là tương quan mạnh.`);
-  md.push(`- Mock vs tham chiếu đạt r = ${mockVsRef.rTotal} (${interpretR(mockVsRef.rTotal)}), MAE = ${mockVsRef.maeTotal} điểm, Kappa = ${mockVsRef.kappa} (${interpretKappa(mockVsRef.kappa)}).`);
-  if (geminiVsRef.rTotal > mockVsRef.rTotal && geminiVsRef.maeTotal < mockVsRef.maeTotal) {
-    md.push('- Bộ chấm Gemini bám sát điểm chấm tay hơn bộ chấm heuristic ở cả tương quan lẫn sai số tuyệt đối, củng cố việc chọn Gemini làm bộ chấm chính của hệ thống.');
-  } else if (geminiVsRef.rTotal > mockVsRef.rTotal) {
-    md.push('- Bộ chấm Gemini có tương quan với điểm chấm tay cao hơn bộ chấm heuristic.');
-  } else {
-    md.push('- Hai bộ chấm cho mức tương quan với điểm chấm tay khá gần nhau, cần thêm mẫu để phân định rõ hơn.');
+  if (latency) {
+    md.push('## 5. Độ trễ mỗi lời gọi chấm điểm');
+    md.push('');
+    md.push(`- ${latency.n} lời gọi: trung bình ${latency.mean} ms, trung vị ${latency.median} ms, lớn nhất ${latency.max} ms.`);
+    md.push('');
   }
-  md.push('- Bảng điểm trung bình theo nhóm chất lượng cho thấy khả năng phân tầng tốt/trung bình/kém của từng bộ chấm.');
-  md.push('- Hạn chế: cỡ mẫu 45, một người chấm tham chiếu duy nhất, câu trả lời soạn sẵn dạng văn bản nên chưa phản ánh các yếu tố ngôn ngữ nói.');
-  md.push('');
 
-  writeFileSync(MD_PATH, md.join('\n'), 'utf8');
+  writeFileSync(run.reportPath, md.join('\n'), 'utf8');
 
-  const csvRows = [];
   const criteriaCols = CRITERIA.map((c) => c.key);
+  const sources = ['reference', key, 'mock'];
   const header = ['itemId', 'position', 'type', 'quality'];
-  for (const src of ['reference', 'gemini', 'mock']) {
-    for (const k of [...criteriaCols, 'total']) header.push(`${src}_${k}`);
-  }
-  csvRows.push(header.join(','));
+  for (const src of sources) for (const k of [...criteriaCols, 'total']) header.push(`${src}_${k}`);
+  const csvRows = [header.join(',')];
   for (const r of results) {
     const row = [r.itemId, r.position, r.type, r.quality];
-    for (const src of ['reference', 'gemini', 'mock']) {
-      for (const k of [...criteriaCols, 'total']) row.push(r[src][k]);
-    }
+    for (const src of sources) for (const k of [...criteriaCols, 'total']) row.push(r[src][k]);
     csvRows.push(row.join(','));
   }
-  writeFileSync(CSV_PATH, '\ufeff' + csvRows.join('\n'), 'utf8');
+  writeFileSync(run.csvPath, '﻿' + csvRows.join('\n'), 'utf8');
 
-  console.log(`Đã ghi ${MD_PATH}`);
-  console.log(`Đã ghi ${CSV_PATH}`);
-  console.log('\nTóm tắt:');
-  console.log(`Gemini vs Ref : r=${geminiVsRef.rTotal} MAE=${geminiVsRef.maeTotal} kappa=${geminiVsRef.kappa}`);
-  console.log(`Mock   vs Ref : r=${mockVsRef.rTotal} MAE=${mockVsRef.maeTotal} kappa=${mockVsRef.kappa}`);
-  console.log(`Gemini vs Mock: r=${geminiVsMock.rTotal} MAE=${geminiVsMock.maeTotal} kappa=${geminiVsMock.kappa}`);
+  console.log(`Đã ghi ${run.reportPath}`);
+  console.log(`Đã ghi ${run.csvPath}`);
+  return { run, results, llmVsRef, mockVsRef, llmVsMock };
 }
 
-run();
+function writeCombinedReport(analyses) {
+  const md = [];
+  md.push('# SO SÁNH CÁC BỘ CHẤM TRÊN CÙNG 45 MẪU');
+  md.push('');
+  md.push(`| Bộ chấm | Lượt chạy | Pearson r | Spearman ρ | MAE | QWK | Điểm TB (tham chiếu ${avgBy(analyses[0].results, 'reference')}) |`);
+  md.push('|---|---|---|---|---|---|---|');
+  for (const a of analyses) {
+    md.push(`| ${a.run.label} (${a.run.model}) | ${a.run.date} | ${a.llmVsRef.rTotal} | ${a.llmVsRef.rhoTotal} | ${a.llmVsRef.maeTotal} | ${a.llmVsRef.kappa} | ${avgBy(a.results, a.run.key)} |`);
+  }
+  const mockRef = analyses[0].mockVsRef;
+  md.push(`| Mock (heuristic) | chấm lại offline | ${mockRef.rTotal} | ${mockRef.rhoTotal} | ${mockRef.maeTotal} | ${mockRef.kappa} | ${avgBy(analyses[0].results, 'mock')} |`);
+  md.push('');
+  md.push('Ghi chú: mock là heuristic tất định nên cho cùng một điểm ở mọi lượt chạy.');
+  md.push('');
+  const path = join(EXPERIMENTS_DIR, 'SO_SANH_BO_CHAM.md');
+  writeFileSync(path, md.join('\n'), 'utf8');
+  console.log(`Đã ghi ${path}`);
+  console.log('\n' + md.join('\n'));
+}
+
+const args = readArgs();
+const runNames = args.luot ? [args.luot] : Object.keys(RUNS);
+const analyses = runNames.map((name) => analyzeRun(resolveRun(name)));
+if (analyses.length > 1) writeCombinedReport(analyses);

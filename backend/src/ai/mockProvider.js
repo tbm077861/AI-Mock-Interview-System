@@ -21,6 +21,18 @@ function countOccurrences(text, words) {
   return words.reduce((sum, w) => (text.includes(w) ? sum + 1 : sum), 0);
 }
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+const FILLER_PATTERNS = FILLER_WORDS.map(
+  (w) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(w)}(?![\\p{L}\\p{N}])`, 'gu')
+);
+
+function countFillerWords(text) {
+  return FILLER_PATTERNS.reduce((sum, pattern) => sum + (text.match(pattern) || []).length, 0);
+}
+
 async function pickBankQuestionFromDb(session, asked, language) {
   try {
     const candidates = await prisma.bankQuestion.findMany({
@@ -44,7 +56,7 @@ function analyze(answer) {
   const text = (answer || '').toLowerCase().trim();
   const words = text ? text.split(/\s+/).length : 0;
   const sentences = text ? text.split(/[.!?…]+/).filter((s) => s.trim().length > 0).length : 0;
-  const fillers = countOccurrences(text, FILLER_WORDS);
+  const fillers = countFillerWords(text);
   const connectors = countOccurrences(text, LOGIC_CONNECTORS);
   const practical = countOccurrences(text, PRACTICAL_HINTS);
   const tech = countOccurrences(text, TECH_KEYWORDS);
@@ -57,6 +69,9 @@ export const mockProvider = {
   async generateNextQuestion({ session, history }) {
     const asked = new Set((history || []).map((q) => q.content));
     const language = languageOfType(session.type);
+
+    const followUp = buildFollowUpQuestion(history, language);
+    if (followUp && !asked.has(followUp)) return followUp;
 
     const fromDb = await pickBankQuestionFromDb(session, asked, language);
     if (fromDb) return fromDb;
@@ -130,6 +145,28 @@ export const mockProvider = {
     return { overallScore, strengths, weaknesses, advice };
   },
 };
+
+const FOLLOW_UP_PREFIX = { vi: 'Hỏi thêm:', en: 'Follow-up:' };
+const SHORT_ANSWER_WORDS = 25;
+
+function buildFollowUpQuestion(history, language) {
+  const last = (history || [])[history.length - 1];
+  if (!last?.answer) return null;
+  if (last.content.startsWith(FOLLOW_UP_PREFIX.vi) || last.content.startsWith(FOLLOW_UP_PREFIX.en)) return null;
+
+  const a = analyze(last.answer);
+  if (a.words >= SHORT_ANSWER_WORDS && a.practical > 0) return null;
+
+  const topic = last.content.length > 120 ? `${last.content.slice(0, 117)}…` : last.content;
+  if (language === 'en') {
+    return a.words < SHORT_ANSWER_WORDS
+      ? `${FOLLOW_UP_PREFIX.en} Your answer to "${topic}" was quite brief. Could you elaborate and walk me through your reasoning step by step?`
+      : `${FOLLOW_UP_PREFIX.en} Regarding "${topic}", can you give a concrete example from a project you worked on and the result it produced?`;
+  }
+  return a.words < SHORT_ANSWER_WORDS
+    ? `${FOLLOW_UP_PREFIX.vi} Câu trả lời của bạn cho "${topic}" còn khá ngắn. Bạn có thể trình bày chi tiết hơn và giải thích lập luận của mình không?`
+    : `${FOLLOW_UP_PREFIX.vi} Với câu "${topic}", bạn có thể nêu một ví dụ cụ thể trong dự án đã làm và kết quả đạt được không?`;
+}
 
 function buildFeedback(a, scores, total) {
   const parts = [];

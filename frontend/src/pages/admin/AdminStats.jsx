@@ -107,7 +107,12 @@ export default function AdminStats() {
           tone="emerald"
           label="Buổi đã hoàn thành"
           value={stats.finishedSessions}
-          hint={stats.totalSessions ? `${Math.round((stats.finishedSessions / stats.totalSessions) * 100)}% tổng số buổi` : undefined}
+          hint={
+            [
+              stats.totalSessions ? `${Math.round((stats.finishedSessions / stats.totalSessions) * 100)}% tổng số buổi` : null,
+              stats.totalAnswers != null ? `${stats.totalAnswers} câu đã trả lời` : null,
+            ].filter(Boolean).join(' · ') || undefined
+          }
         />
         <StatCard icon="target" tone="amber" label="Điểm TB hệ thống" value={stats.avgScore} hint="trên thang 100" />
       </div>

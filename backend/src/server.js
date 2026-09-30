@@ -17,10 +17,10 @@ const app = express();
 // Header bảo mật cơ bản. crossOriginResourcePolicy nới ra để API phục vụ frontend khác cổng.
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-// Dev: cho phép mọi origin localhost (Vite có thể nhảy cổng khi cổng bận)
 app.use(cors({
   origin(origin, cb) {
-    if (!origin || /^http:\/\/localhost:\d+$/.test(origin)) return cb(null, true);
+    if (!origin) return cb(null, true);
+    if (!env.isProd && /^http:\/\/localhost:\d+$/.test(origin)) return cb(null, true);
     return cb(null, env.clientOrigin === origin);
   },
   credentials: true,

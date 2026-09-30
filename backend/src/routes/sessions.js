@@ -14,6 +14,9 @@ function handle(fn) {
       res.json(data);
     } catch (err) {
       if (err instanceof ServiceError) return res.status(err.status).json({ message: err.message });
+      if (err?.code === 'P2002') {
+        return res.status(409).json({ message: 'Câu hỏi này vừa được trả lời ở một yêu cầu khác, hãy tải lại trang.' });
+      }
       console.error(err);
       res.status(500).json({ message: 'Lỗi máy chủ.' });
     }

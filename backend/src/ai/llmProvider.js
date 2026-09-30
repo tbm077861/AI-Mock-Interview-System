@@ -9,6 +9,12 @@ const DEFAULT_MODELS = {
 };
 
 const LLM_TIMEOUT_MS = 25000;
+const MAX_ANSWER_CHARS_IN_PROMPT = 800;
+
+function truncate(text, max) {
+  const value = String(text || '').trim();
+  return value.length > max ? `${value.slice(0, max)}…` : value;
+}
 
 async function fetchWithTimeout(url, options) {
   const controller = new AbortController();
@@ -169,12 +175,21 @@ export const llmProvider = {
   async generateNextQuestion({ session, history }) {
     try {
       const language = languageOfType(session.type);
-      const asked = (history || []).map((q, i) => `${i + 1}. ${q.content}`).join('\n') || '(chưa có)';
+      const transcript = (history || [])
+        .map((q, i) => `${i + 1}. Hỏi: ${q.content}` + (q.answer ? `\n   Ứng viên trả lời: ${truncate(q.answer, MAX_ANSWER_CHARS_IN_PROMPT)}` : ''))
+        .join('\n') || '(chưa có)';
+      const hasAnswer = (history || []).some((q) => q.answer);
       const system = language === 'en'
         ? 'You are a professional interviewer conducting an English-speaking interview practice for a Vietnamese candidate. Ask questions in natural English only.'
         : 'Bạn là một người phỏng vấn chuyên nghiệp tại Việt Nam. Luôn đặt câu hỏi bằng tiếng Việt có dấu, tự nhiên như phỏng vấn thật.';
+      const followUpRule = hasAnswer
+        ? (language === 'en'
+          ? 'Read the candidate\'s latest answer: if it is vague, missing a key point or mentions something worth probing (a project, a technology, a decision), ask a follow-up question that digs into it; otherwise move to a new topic. '
+          : 'Đọc câu trả lời gần nhất của ứng viên: nếu còn mơ hồ, thiếu ý quan trọng hoặc nhắc tới điều đáng khai thác (dự án, công nghệ, quyết định đã đưa ra) thì hỏi dồn để đào sâu chính điểm đó; nếu đã đầy đủ thì chuyển sang chủ đề mới. ')
+        : '';
       const user = `Vị trí ứng tuyển: ${session.position}. Cấp độ: ${session.level}. Hình thức phỏng vấn: ${session.type}.\n` +
-        `Các câu đã hỏi trong buổi:\n${asked}\n\n` +
+        `Diễn biến buổi phỏng vấn:\n${transcript}\n\n` +
+        followUpRule +
         (language === 'en'
           ? 'Ask exactly ONE next interview question in English, suited to the position and level, not overlapping with the questions already asked. Return only the question text, no preamble.'
           : 'Hãy đặt đúng MỘT câu hỏi phỏng vấn tiếp theo bằng tiếng Việt, bám sát vị trí và cấp độ, không trùng hoặc gần trùng các câu đã hỏi. Chỉ trả về đúng nội dung câu hỏi, không thêm lời dẫn, không đánh số.');

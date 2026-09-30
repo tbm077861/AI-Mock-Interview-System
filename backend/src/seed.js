@@ -6,7 +6,8 @@ import { CRITERIA, POSITIONS, LEVELS } from './ai/constants.js';
 import { listAllBankEntries } from './ai/questionBank.js';
 
 const DEMO_EMAIL = 'demo@phongvan.ai';
-const ADMIN_EMAIL = 'admin@phongvan.ai';
+const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || 'admin@phongvan.ai';
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || 'Admin@123';
 
 // Bộ điểm mẫu cho 3 câu trả lời (theo thứ tự CRITERIA: 30/20/20/15/15)
 const SAMPLE = [
@@ -25,13 +26,14 @@ function totalOf(scores) {
 }
 
 async function seedAdmin() {
-  const adminPasswordHash = await bcrypt.hash('Admin@123', 10);
+  const adminPasswordHash = await bcrypt.hash(ADMIN_PASSWORD, 10);
   await prisma.user.upsert({
     where: { email: ADMIN_EMAIL },
     update: { role: 'admin' },
     create: { email: ADMIN_EMAIL, passwordHash: adminPasswordHash, fullName: 'Quản trị viên', role: 'admin' },
   });
-  console.log('[seed] Tai khoan admin:', ADMIN_EMAIL, '/ Admin@123');
+  const passwordHint = process.env.SEED_ADMIN_PASSWORD ? '(mat khau lay tu SEED_ADMIN_PASSWORD)' : '/ Admin@123 (mat khau demo, dat SEED_ADMIN_PASSWORD khi trien khai that)';
+  console.log('[seed] Tai khoan admin:', ADMIN_EMAIL, passwordHint);
 }
 
 async function seedBankQuestions() {
