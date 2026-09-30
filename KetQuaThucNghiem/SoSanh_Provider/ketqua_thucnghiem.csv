@@ -1,0 +1,46 @@
+﻿itemId,position,type,quality,reference_scoreKnowledge,reference_scoreLogic,reference_scoreCommunication,reference_scoreConfidence,reference_scorePractical,reference_total,gpt_scoreKnowledge,gpt_scoreLogic,gpt_scoreCommunication,gpt_scoreConfidence,gpt_scorePractical,gpt_total,mock_scoreKnowledge,mock_scoreLogic,mock_scoreCommunication,mock_scoreConfidence,mock_scorePractical,mock_total
+BE-TECH-01,Backend,Technical,tot,26,17,16,12,13,84,28,18,18,12,15,91,30,20,15.2,11.4,15,91.6
+BE-TECH-02,Backend,Technical,tot,25,16,16,13,12,82,28,18,18,14,12,90,26.6,12,15.2,11.4,9.7,74.9
+BE-TECH-03,Backend,Technical,trung_binh,16,11,12,9,6,54,24,16,16,12,8,76,24.2,10.4,14,9.9,5.4,63.9
+BE-TECH-04,Backend,Technical,trung_binh,17,12,12,9,8,58,24,16,16,10,8,74,15.6,10.4,17.2,12.6,9.5,65.3
+BE-TECH-05,Backend,Technical,kem,6,5,6,3,3,23,5,5,6,2,2,20,11.6,10.4,9,4.5,3.8,39.3
+BE-HR-01,Backend,HR,tot,24,16,17,13,12,82,24,18,18,12,10,82,26.6,20,15.2,11.4,15,88.2
+BE-HR-02,Backend,HR,tot,23,16,17,12,11,79,24,18,17,12,10,81,19.9,20,15.2,11.4,9.7,76.2
+BE-HR-03,Backend,HR,trung_binh,15,11,12,8,7,53,16,15,15,10,10,66,10.5,12,12.3,7.6,8.1,50.5
+BE-HR-04,Backend,HR,trung_binh,18,12,13,9,8,60,24,16,18,12,12,82,16.5,20,13,9.8,9.7,69
+BE-HR-05,Backend,HR,kem,6,4,6,4,3,23,3,5,4,2,0,14,7.3,10.4,8.6,3.9,3.6,33.8
+BE-BEH-01,Backend,Behavioral,tot,26,18,16,12,14,86,28,18,16,14,12,88,19.9,20,15.2,11.4,6.1,72.6
+BE-BEH-02,Backend,Behavioral,tot,24,17,16,12,13,82,26,18,18,13,12,87,23.3,20,15.2,11.4,6.1,76
+BE-BEH-03,Backend,Behavioral,trung_binh,16,12,12,8,9,57,20,16,15,11,12,74,16,12,15.7,10.8,8.7,63.2
+BE-BEH-04,Backend,Behavioral,trung_binh,17,13,13,9,11,63,24,18,18,12,15,87,16.5,20,15.2,11.4,6.1,69.2
+BE-BEH-05,Backend,Behavioral,kem,5,5,6,4,2,22,0,0,3,2,0,5,8.3,12,9,4.5,3.8,37.6
+FE-TECH-01,Frontend,Technical,tot,26,17,16,12,12,83,28,18,18,14,12,90,30,16,15.2,11.4,15,87.6
+FE-TECH-02,Frontend,Technical,tot,27,17,16,13,13,86,30,20,20,15,15,100,19.9,20,15.2,11.4,9.7,76.2
+FE-TECH-03,Frontend,Technical,trung_binh,17,11,12,9,6,55,24,16,16,12,10,78,12.5,12,13.2,8.8,5,51.5
+FE-TECH-04,Frontend,Technical,trung_binh,17,12,13,9,8,59,28,18,18,12,12,88,15.4,10.4,14.7,10.7,9.5,60.7
+FE-TECH-05,Frontend,Technical,kem,6,4,6,4,3,23,3,2,5,1,0,11,14.8,10.4,8.9,4.4,3.8,42.3
+FE-HR-01,Frontend,HR,tot,23,15,16,12,12,78,24,16,18,13,10,81,19.9,20,15.2,11.4,6.1,72.6
+FE-HR-02,Frontend,HR,tot,25,17,17,13,13,85,24,18,17,12,12,83,16.5,12,15.2,11.4,6.1,61.2
+FE-HR-03,Frontend,HR,trung_binh,17,12,13,10,9,61,24,16,18,12,10,80,16.8,13.3,12.1,11.2,8.9,62.3
+FE-HR-04,Frontend,HR,trung_binh,15,11,11,8,7,52,16,15,15,10,8,64,11.2,12,12.6,8,4.6,48.4
+FE-HR-05,Frontend,HR,kem,6,5,7,4,3,25,0,0,5,2,0,7,7.7,10.4,8.7,4.2,3.7,34.7
+FE-BEH-01,Frontend,Behavioral,tot,26,18,17,13,13,87,28,18,18,14,12,90,19.9,20,15.2,11.4,9.7,76.2
+FE-BEH-02,Frontend,Behavioral,tot,23,16,16,12,13,80,24,18,18,12,13,85,16.5,12,15.2,11.4,9.7,64.8
+FE-BEH-03,Frontend,Behavioral,trung_binh,16,11,12,9,8,56,24,16,18,12,15,85,22.3,16,17.2,12.6,9.5,77.6
+FE-BEH-04,Frontend,Behavioral,trung_binh,18,13,13,10,10,64,28,18,17,13,14,90,19.9,12,15.2,11.4,9.7,68.2
+FE-BEH-05,Frontend,Behavioral,kem,6,5,6,4,3,24,3,5,6,2,1,17,7.5,10.4,8.6,4,3.6,34.1
+DA-TECH-01,Data Analyst,Technical,tot,26,17,16,12,13,84,28,18,18,14,12,90,16.5,16,17.6,13.2,15,78.3
+DA-TECH-02,Data Analyst,Technical,tot,27,18,16,13,13,87,28,18,17,14,12,89,23.3,20,15.2,11.4,15,84.9
+DA-TECH-03,Data Analyst,Technical,trung_binh,17,12,12,9,7,57,28,18,16,12,10,84,19.5,12,15,11.2,9.7,67.4
+DA-TECH-04,Data Analyst,Technical,trung_binh,17,12,13,10,9,61,24,16,16,12,12,80,16.5,16,15.2,11.4,15,74.1
+DA-TECH-05,Data Analyst,Technical,kem,5,4,5,4,3,21,5,3,5,2,2,17,7.7,10.4,8.7,4.2,3.7,34.7
+DA-HR-01,Data Analyst,HR,tot,24,16,16,13,12,81,24,18,16,12,12,82,26.6,12,15.2,11.4,9.7,74.9
+DA-HR-02,Data Analyst,HR,tot,23,15,16,12,11,77,28,18,16,12,13,87,19.9,12,15.2,11.4,6.1,64.6
+DA-HR-03,Data Analyst,HR,trung_binh,16,12,12,9,9,58,20,16,16,12,12,76,16.2,10.4,15.8,10.9,5.1,58.4
+DA-HR-04,Data Analyst,HR,trung_binh,15,11,12,8,7,53,24,16,18,12,10,80,17.1,10.4,13.9,9.7,5.3,56.4
+DA-HR-05,Data Analyst,HR,kem,7,5,7,5,3,27,5,4,6,3,2,20,7.7,10.4,8.7,4.2,3.7,34.7
+DA-BEH-01,Data Analyst,Behavioral,tot,27,18,17,13,13,88,28,18,19,14,12,91,19.9,12,15.2,11.4,6.1,64.6
+DA-BEH-02,Data Analyst,Behavioral,tot,24,17,16,12,12,81,28,18,18,14,13,91,19.9,12,15.2,11.4,6.1,64.6
+DA-BEH-03,Data Analyst,Behavioral,trung_binh,16,11,12,8,8,55,24,18,18,13,12,85,15,10.4,14.5,10.5,9.4,59.8
+DA-BEH-04,Data Analyst,Behavioral,trung_binh,17,13,13,10,9,62,24,18,18,12,13,85,16.5,16,15.2,11.4,15,74.1
+DA-BEH-05,Data Analyst,Behavioral,kem,5,4,6,4,4,23,3,3,5,2,1,14,11.8,10.4,9.1,4.6,3.9,39.8

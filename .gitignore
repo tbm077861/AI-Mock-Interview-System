@@ -3,6 +3,8 @@
 *.md
 !taikhoan.txt
 !README.md
+!backend/experiments/**/*.md
+!backend/experiments/*.md
 
 node_modules/
 vendor/
@@ -59,4 +61,5 @@ generate_*.py
 
 test-results/
 playwright-report/
+e2e-report/
 screenshots/
