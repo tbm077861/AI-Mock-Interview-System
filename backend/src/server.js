@@ -1,4 +1,6 @@
 import express from 'express';
+import path from 'path';
+import { existsSync } from 'fs';
 import cors from 'cors';
 import helmet from 'helmet';
 import { env, validateEnv } from './config/env.js';
@@ -38,6 +40,12 @@ app.use('/api/dashboard', dashboardRouter);
 app.use('/api/meta', metaRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/bookmarks', bookmarksRouter);
+
+const frontendDist = process.env.FRONTEND_DIST;
+if (frontendDist && existsSync(path.join(frontendDist, 'index.html'))) {
+  app.use(express.static(frontendDist));
+  app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(path.join(frontendDist, 'index.html')));
+}
 
 app.use((req, res) => {
   console.warn(`[404] ${req.method} ${req.path}`);

@@ -5,6 +5,7 @@
 !README.md
 !backend/experiments/**/*.md
 !backend/experiments/*.md
+.orca-preparing
 
 node_modules/
 vendor/
@@ -63,3 +64,6 @@ test-results/
 playwright-report/
 e2e-report/
 screenshots/
+
+# Câu trả lời thật của sinh viên: chỉ đưa lên git khi GVHD đồng ý công bố
+backend/experiments/cau-tra-loi-that/

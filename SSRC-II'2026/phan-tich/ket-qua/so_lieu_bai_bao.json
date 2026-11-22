@@ -1,0 +1,4720 @@
+{
+  "generatedAt": "2026-11-21T09:24:20.686Z",
+  "reference": "người chấm 1 (tác giả)",
+  "settings": {
+    "bootstrapResamples": 2000,
+    "seed": 20261010,
+    "qwkTotalBands": "[0,20],(20,40],(40,60],(60,80],(80,100]",
+    "rubricLevelCuts": {
+      "scoreKnowledge": [
+        8,
+        16,
+        24
+      ],
+      "scoreLogic": [
+        6,
+        11,
+        16
+      ],
+      "scoreCommunication": [
+        6,
+        11,
+        16
+      ],
+      "scoreConfidence": [
+        4,
+        8,
+        12
+      ],
+      "scorePractical": [
+        4,
+        8,
+        12
+      ]
+    }
+  },
+  "reproductionChecks": {
+    "allOk": true,
+    "checks": [
+      {
+        "label": "GPT r",
+        "got": 0.904,
+        "want": 0.904,
+        "ok": true
+      },
+      {
+        "label": "GPT rho",
+        "got": 0.865,
+        "want": 0.865,
+        "ok": true
+      },
+      {
+        "label": "GPT MAE",
+        "got": 12.711,
+        "want": 12.711,
+        "ok": true
+      },
+      {
+        "label": "GPT QWK",
+        "got": 0.74,
+        "want": 0.74,
+        "ok": true
+      },
+      {
+        "label": "GPT CI r thấp",
+        "got": 0.836,
+        "want": 0.836,
+        "ok": true
+      },
+      {
+        "label": "GPT CI r cao",
+        "got": 0.944,
+        "want": 0.944,
+        "ok": true
+      },
+      {
+        "label": "GPT bias",
+        "got": 8.8,
+        "want": 8.8,
+        "ok": true
+      },
+      {
+        "label": "GPT MAE hiệu chỉnh LOO",
+        "got": 8.747,
+        "want": 8.747,
+        "ok": true
+      },
+      {
+        "label": "GPT r nhóm Tốt",
+        "got": 0.554,
+        "want": 0.554,
+        "ok": true
+      },
+      {
+        "label": "GPT r nhóm TB",
+        "got": 0.658,
+        "want": 0.658,
+        "ok": true
+      },
+      {
+        "label": "GPT r nhóm Kém",
+        "got": 0.221,
+        "want": 0.221,
+        "ok": true
+      },
+      {
+        "label": "GPT điểm nhóm Tốt",
+        "got": 87.7,
+        "want": 87.7,
+        "ok": true
+      },
+      {
+        "label": "GPT điểm nhóm TB",
+        "got": 79.7,
+        "want": 79.7,
+        "ok": true
+      },
+      {
+        "label": "GPT điểm nhóm Kém",
+        "got": 13.9,
+        "want": 13.9,
+        "ok": true
+      },
+      {
+        "label": "Tham chiếu nhóm Tốt",
+        "got": 82.9,
+        "want": 82.9,
+        "ok": true
+      },
+      {
+        "label": "Tham chiếu nhóm TB",
+        "got": 57.7,
+        "want": 57.7,
+        "ok": true
+      },
+      {
+        "label": "Tham chiếu nhóm Kém",
+        "got": 23.4,
+        "want": 23.4,
+        "ok": true
+      },
+      {
+        "label": "GPT r Kiến thức",
+        "got": 0.901,
+        "want": 0.901,
+        "ok": true
+      },
+      {
+        "label": "GPT MAE Kiến thức",
+        "got": 4.022,
+        "want": 4.022,
+        "ok": true
+      },
+      {
+        "label": "GPT r Thực tế",
+        "got": 0.848,
+        "want": 0.848,
+        "ok": true
+      },
+      {
+        "label": "Gemini r",
+        "got": 0.899,
+        "want": 0.899,
+        "ok": true
+      },
+      {
+        "label": "Gemini MAE",
+        "got": 14.467,
+        "want": 14.467,
+        "ok": true
+      },
+      {
+        "label": "Gemini QWK",
+        "got": 0.695,
+        "want": 0.695,
+        "ok": true
+      },
+      {
+        "label": "Gemini CI r thấp",
+        "got": 0.822,
+        "want": 0.822,
+        "ok": true
+      },
+      {
+        "label": "Gemini CI r cao",
+        "got": 0.941,
+        "want": 0.941,
+        "ok": true
+      },
+      {
+        "label": "Gemini MAE hiệu chỉnh LOO",
+        "got": 8.654,
+        "want": 8.654,
+        "ok": true
+      },
+      {
+        "label": "Gemini điểm nhóm TB",
+        "got": 81.6,
+        "want": 81.6,
+        "ok": true
+      },
+      {
+        "label": "Heuristic r",
+        "got": 0.9,
+        "want": 0.9,
+        "ok": true
+      },
+      {
+        "label": "Heuristic MAE",
+        "got": 11.344,
+        "want": 11.344,
+        "ok": true
+      },
+      {
+        "label": "Heuristic QWK",
+        "got": 0.762,
+        "want": 0.762,
+        "ok": true
+      },
+      {
+        "label": "Heuristic CI r thấp",
+        "got": 0.827,
+        "want": 0.827,
+        "ok": true
+      },
+      {
+        "label": "Heuristic CI r cao",
+        "got": 0.948,
+        "want": 0.948,
+        "ok": true
+      },
+      {
+        "label": "Heuristic MAE hiệu chỉnh LOO",
+        "got": 8.014,
+        "want": 8.014,
+        "ok": true
+      },
+      {
+        "label": "Heuristic r nhóm Kém",
+        "got": -0.256,
+        "want": -0.256,
+        "ok": true
+      },
+      {
+        "label": "GPT với Gemini r",
+        "got": 0.987,
+        "want": 0.987,
+        "ok": true
+      },
+      {
+        "label": "GPT với Gemini MAE",
+        "got": 3.889,
+        "want": 3.889,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini A r",
+        "got": 0.908,
+        "want": 0.908,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini A MAE",
+        "got": 12.363,
+        "want": 12.363,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini A QWK",
+        "got": 0.762,
+        "want": 0.762,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini A ICC",
+        "got": 0.996,
+        "want": 0.996,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini B r",
+        "got": 0.904,
+        "want": 0.904,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini B MAE",
+        "got": 12.2,
+        "want": 12.2,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini B QWK",
+        "got": 0.738,
+        "want": 0.738,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini B ICC",
+        "got": 0.999,
+        "want": 0.999,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini C r",
+        "got": 0.911,
+        "want": 0.911,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini C MAE",
+        "got": 11.659,
+        "want": 11.659,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini C QWK",
+        "got": 0.724,
+        "want": 0.724,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini C ICC",
+        "got": 0.998,
+        "want": 0.998,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini D r",
+        "got": 0.942,
+        "want": 0.942,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini D MAE",
+        "got": 11.585,
+        "want": 11.585,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini D QWK",
+        "got": 0.826,
+        "want": 0.826,
+        "ok": true
+      },
+      {
+        "label": "gpt-4o-mini D ICC",
+        "got": 0.988,
+        "want": 0.988,
+        "ok": true
+      },
+      {
+        "label": "gpt-6.1-sol A r",
+        "got": 0.902,
+        "want": 0.902,
+        "ok": true
+      },
+      {
+        "label": "gpt-6.1-sol A MAE",
+        "got": 10.941,
+        "want": 10.941,
+        "ok": true
+      },
+      {
+        "label": "gpt-6.1-sol A QWK",
+        "got": 0.721,
+        "want": 0.721,
+        "ok": true
+      },
+      {
+        "label": "gpt-6.1-sol A ICC",
+        "got": 0.999,
+        "want": 0.999,
+        "ok": true
+      },
+      {
+        "label": "gpt-6.1-sol C r",
+        "got": 0.922,
+        "want": 0.922,
+        "ok": true
+      },
+      {
+        "label": "gpt-6.1-sol C MAE",
+        "got": 8.311,
+        "want": 8.311,
+        "ok": true
+      },
+      {
+        "label": "gpt-6.1-sol C QWK",
+        "got": 0.813,
+        "want": 0.813,
+        "ok": true
+      },
+      {
+        "label": "gpt-6.1-sol C ICC",
+        "got": 0.998,
+        "want": 0.998,
+        "ok": true
+      },
+      {
+        "label": "gpt-6-astra A r",
+        "got": 0.9,
+        "want": 0.9,
+        "ok": true
+      },
+      {
+        "label": "gpt-6-astra A MAE",
+        "got": 10.467,
+        "want": 10.467,
+        "ok": true
+      },
+      {
+        "label": "gpt-6-astra A QWK",
+        "got": 0.728,
+        "want": 0.728,
+        "ok": true
+      },
+      {
+        "label": "gpt-6-astra A ICC",
+        "got": 0.998,
+        "want": 0.998,
+        "ok": true
+      },
+      {
+        "label": "A MAE nhóm TB",
+        "got": 21.2,
+        "want": 21.2,
+        "ok": true
+      },
+      {
+        "label": "D MAE nhóm TB",
+        "got": 12.6,
+        "want": 12.6,
+        "ok": true
+      },
+      {
+        "label": "A điểm nhóm TB",
+        "got": 78.9,
+        "want": 78.9,
+        "ok": true
+      },
+      {
+        "label": "D điểm nhóm TB",
+        "got": 70.3,
+        "want": 70.3,
+        "ok": true
+      }
+    ]
+  },
+  "dataset": {
+    "n": 45,
+    "byTier": {
+      "tot": {
+        "n": 18,
+        "answerWordsMean": 132.6,
+        "answerWordsMedian": 131,
+        "answerWordsMin": 116,
+        "answerWordsMax": 161,
+        "refMean": 82.9,
+        "refSd": 3.2,
+        "refMin": 77,
+        "refMax": 88
+      },
+      "trung_binh": {
+        "n": 18,
+        "answerWordsMean": 84.1,
+        "answerWordsMedian": 83,
+        "answerWordsMin": 57,
+        "answerWordsMax": 131,
+        "refMean": 57.7,
+        "refSd": 3.6,
+        "refMin": 52,
+        "refMax": 64
+      },
+      "kem": {
+        "n": 9,
+        "answerWordsMean": 43,
+        "answerWordsMedian": 42,
+        "answerWordsMin": 40,
+        "answerWordsMax": 46,
+        "refMean": 23.4,
+        "refSd": 1.7,
+        "refMin": 21,
+        "refMax": 27
+      }
+    },
+    "byType": {
+      "Technical": {
+        "n": 15,
+        "answerWordsMean": 98.5
+      },
+      "HR": {
+        "n": 15,
+        "answerWordsMean": 86.1
+      },
+      "Behavioral": {
+        "n": 15,
+        "answerWordsMean": 101.3
+      }
+    },
+    "byPosition": {
+      "Backend": {
+        "n": 15,
+        "answerWordsMean": 92.7
+      },
+      "Frontend": {
+        "n": 15,
+        "answerWordsMean": 89.7
+      },
+      "Data Analyst": {
+        "n": 15,
+        "answerWordsMean": 103.4
+      }
+    },
+    "level": [
+      "Junior"
+    ],
+    "answerWordsMean": 95.3,
+    "questionWordsMean": 14.9,
+    "note": "Đếm theo khoảng trắng; với tiếng Việt đây là số âm tiết."
+  },
+  "results": {
+    "gpt-4o-mini (E1, P0)": {
+      "source": "gpt-4o-mini/ketqua_cham.json",
+      "runs": 1,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.904,
+          "ci": [
+            0.836,
+            0.944
+          ]
+        },
+        "rho": {
+          "value": 0.865,
+          "ci": [
+            0.738,
+            0.93
+          ]
+        },
+        "mae": {
+          "value": 12.711,
+          "ci": [
+            10.111,
+            15.422
+          ]
+        },
+        "qwk": {
+          "value": 0.74,
+          "ci": [
+            0.591,
+            0.833
+          ]
+        },
+        "bias": {
+          "value": 8.8,
+          "ci": [
+            4.956,
+            12.533
+          ]
+        },
+        "icc": {
+          "value": 0.828,
+          "ci": [
+            0.702,
+            0.897
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 87.7,
+          "meanRef": 82.9,
+          "bias": 4.8,
+          "mae": 5,
+          "r": 0.554,
+          "rCi": [
+            0.269,
+            0.774
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 79.7,
+          "meanRef": 57.7,
+          "bias": 22,
+          "mae": 22,
+          "r": 0.658,
+          "rCi": [
+            0.303,
+            0.859
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 13.9,
+          "meanRef": 23.4,
+          "bias": -9.6,
+          "mae": 9.6,
+          "r": 0.221,
+          "rCi": [
+            -0.718,
+            0.862
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.901,
+          "mae": 4.022,
+          "bias": 2.867,
+          "qwk4": 0.817,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": 1.7,
+            "trung_binh": 6.8,
+            "kem": -2.8
+          },
+          "biasByTierPctOfMax": {
+            "tot": 5.7,
+            "trung_binh": 22.8,
+            "kem": -9.3
+          }
+        },
+        "scoreLogic": {
+          "r": 0.897,
+          "mae": 2.778,
+          "bias": 2.111,
+          "qwk4": 0.854,
+          "exactLevelAgreement": 0.6,
+          "biasByTier": {
+            "tot": 1.3,
+            "trung_binh": 4.8,
+            "kem": -1.6
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.4,
+            "trung_binh": 23.9,
+            "kem": -7.8
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.897,
+          "mae": 2.556,
+          "bias": 2.111,
+          "qwk4": 0.761,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": 1.4,
+            "trung_binh": 4.4,
+            "kem": -1.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.9,
+            "trung_binh": 22.2,
+            "kem": -5.6
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.907,
+          "mae": 1.933,
+          "bias": 1,
+          "qwk4": 0.763,
+          "exactLevelAgreement": 0.511,
+          "biasByTier": {
+            "tot": 0.7,
+            "trung_binh": 2.8,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4.8,
+            "trung_binh": 18.5,
+            "kem": -13.3
+          }
+        },
+        "scorePractical": {
+          "r": 0.848,
+          "mae": 2.133,
+          "bias": 0.711,
+          "qwk4": 0.831,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": -0.3,
+            "trung_binh": 3.2,
+            "kem": -2.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": -2.2,
+            "trung_binh": 21.1,
+            "kem": -14.1
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 3,
+            "Excellent": 87
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 21,
+            "Excellent": 69
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 42,
+            "Basic": 3,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 8.8,
+        "sd": 13.027,
+        "loa": [
+          -16.733,
+          34.333
+        ],
+        "slopeDiffOnMean": 0.274,
+        "rDiffMean": 0.528
+      },
+      "calibration": {
+        "maeRaw": 12.711,
+        "maeLinearLoo": 8.747,
+        "maeIsotonicLoo": 6.769,
+        "linearOnAll": {
+          "slope": 0.695,
+          "intercept": 12.462
+        }
+      }
+    },
+    "gemini-3.1-flash-lite (E1, P0)": {
+      "source": "gemini/ketqua_cham.json",
+      "runs": 1,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.899,
+          "ci": [
+            0.822,
+            0.941
+          ]
+        },
+        "rho": {
+          "value": 0.841,
+          "ci": [
+            0.688,
+            0.926
+          ]
+        },
+        "mae": {
+          "value": 14.467,
+          "ci": [
+            11.644,
+            17.2
+          ]
+        },
+        "qwk": {
+          "value": 0.695,
+          "ci": [
+            0.523,
+            0.802
+          ]
+        },
+        "bias": {
+          "value": 10.289,
+          "ci": [
+            6.333,
+            14.156
+          ]
+        },
+        "icc": {
+          "value": 0.801,
+          "ci": [
+            0.659,
+            0.879
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 89.9,
+          "meanRef": 82.9,
+          "bias": 7.1,
+          "mae": 7.1,
+          "r": 0.443,
+          "rCi": [
+            0.206,
+            0.652
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 81.6,
+          "meanRef": 57.7,
+          "bias": 23.9,
+          "mae": 23.9,
+          "r": 0.517,
+          "rCi": [
+            0.238,
+            0.744
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 13,
+          "meanRef": 23.4,
+          "bias": -10.4,
+          "mae": 10.4,
+          "r": 0.75,
+          "rCi": [
+            -0.157,
+            0.986
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.888,
+          "mae": 4.133,
+          "bias": 2.222,
+          "qwk4": 0.837,
+          "exactLevelAgreement": 0.644,
+          "biasByTier": {
+            "tot": 1.1,
+            "trung_binh": 6.3,
+            "kem": -3.7
+          },
+          "biasByTierPctOfMax": {
+            "tot": 3.5,
+            "trung_binh": 21.1,
+            "kem": -12.2
+          }
+        },
+        "scoreLogic": {
+          "r": 0.877,
+          "mae": 2.933,
+          "bias": 2.356,
+          "qwk4": 0.868,
+          "exactLevelAgreement": 0.644,
+          "biasByTier": {
+            "tot": 1.4,
+            "trung_binh": 5.2,
+            "kem": -1.4
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.9,
+            "trung_binh": 26.1,
+            "kem": -7.2
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.89,
+          "mae": 3.044,
+          "bias": 2.511,
+          "qwk4": 0.747,
+          "exactLevelAgreement": 0.489,
+          "biasByTier": {
+            "tot": 1.8,
+            "trung_binh": 5.1,
+            "kem": -1.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": 9.2,
+            "trung_binh": 25.6,
+            "kem": -6.7
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.902,
+          "mae": 2.356,
+          "bias": 1.644,
+          "qwk4": 0.746,
+          "exactLevelAgreement": 0.467,
+          "biasByTier": {
+            "tot": 1.3,
+            "trung_binh": 3.7,
+            "kem": -1.8
+          },
+          "biasByTierPctOfMax": {
+            "tot": 8.9,
+            "trung_binh": 24.4,
+            "kem": -11.9
+          }
+        },
+        "scorePractical": {
+          "r": 0.897,
+          "mae": 2.489,
+          "bias": 1.556,
+          "qwk4": 0.818,
+          "exactLevelAgreement": 0.622,
+          "biasByTier": {
+            "tot": 1.4,
+            "trung_binh": 3.6,
+            "kem": -2.2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 9.6,
+            "trung_binh": 23.7,
+            "kem": -14.8
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 2,
+            "Excellent": 88
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 3,
+            "Proficient": 20,
+            "Excellent": 67
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 44,
+            "Basic": 1,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 10.289,
+        "sd": 14.244,
+        "loa": [
+          -17.629,
+          38.207
+        ],
+        "slopeDiffOnMean": 0.323,
+        "rDiffMean": 0.583
+      },
+      "calibration": {
+        "maeRaw": 14.467,
+        "maeLinearLoo": 8.654,
+        "maeIsotonicLoo": 7.228,
+        "linearOnAll": {
+          "slope": 0.66,
+          "intercept": 13.932
+        }
+      }
+    },
+    "heuristic": {
+      "source": "gpt-4o-mini/ketqua_cham.json (mock)",
+      "runs": 1,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.9,
+          "ci": [
+            0.827,
+            0.948
+          ]
+        },
+        "rho": {
+          "value": 0.837,
+          "ci": [
+            0.684,
+            0.918
+          ]
+        },
+        "mae": {
+          "value": 11.344,
+          "ci": [
+            9.413,
+            13.336
+          ]
+        },
+        "qwk": {
+          "value": 0.762,
+          "ci": [
+            0.607,
+            0.869
+          ]
+        },
+        "bias": {
+          "value": 8.7,
+          "ci": [
+            5.8,
+            11.556
+          ]
+        },
+        "icc": {
+          "value": 0.803,
+          "ci": [
+            0.714,
+            0.856
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 83.2,
+          "meanRef": 82.9,
+          "bias": 0.3,
+          "mae": 6.9,
+          "r": 0.171,
+          "rCi": [
+            -0.26,
+            0.576
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 70.8,
+          "meanRef": 57.7,
+          "bias": 13.1,
+          "mae": 13.1,
+          "r": 0.655,
+          "rCi": [
+            0.324,
+            0.857
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 40.2,
+          "meanRef": 23.4,
+          "bias": 16.7,
+          "mae": 16.7,
+          "r": -0.256,
+          "rCi": [
+            -0.699,
+            0.228
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.796,
+          "mae": 3.491,
+          "bias": -0.451,
+          "qwk4": 0.776,
+          "exactLevelAgreement": 0.578,
+          "biasByTier": {
+            "tot": -3,
+            "trung_binh": 0.1,
+            "kem": 3.6
+          },
+          "biasByTierPctOfMax": {
+            "tot": -10,
+            "trung_binh": 0.2,
+            "kem": 12
+          }
+        },
+        "scoreLogic": {
+          "r": 0.61,
+          "mae": 3.424,
+          "bias": 1.62,
+          "qwk4": 0.635,
+          "exactLevelAgreement": 0.4,
+          "biasByTier": {
+            "tot": -0.3,
+            "trung_binh": 1.3,
+            "kem": 6
+          },
+          "biasByTierPctOfMax": {
+            "tot": -1.4,
+            "trung_binh": 6.6,
+            "kem": 30.1
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.908,
+          "mae": 5.011,
+          "bias": 5.011,
+          "qwk4": 0.654,
+          "exactLevelAgreement": 0.533,
+          "biasByTier": {
+            "tot": 3.7,
+            "trung_binh": 6.5,
+            "kem": 4.7
+          },
+          "biasByTierPctOfMax": {
+            "tot": 18.6,
+            "trung_binh": 32.4,
+            "kem": 23.3
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.912,
+          "mae": 3.282,
+          "bias": 3.282,
+          "qwk4": 0.735,
+          "exactLevelAgreement": 0.622,
+          "biasByTier": {
+            "tot": 2.6,
+            "trung_binh": 4.8,
+            "kem": 1.7
+          },
+          "biasByTierPctOfMax": {
+            "tot": 17,
+            "trung_binh": 31.9,
+            "kem": 11.5
+          }
+        },
+        "scorePractical": {
+          "r": 0.592,
+          "mae": 2.633,
+          "bias": -0.762,
+          "qwk4": 0.643,
+          "exactLevelAgreement": 0.578,
+          "biasByTier": {
+            "tot": -2.7,
+            "trung_binh": 0.5,
+            "kem": 0.7
+          },
+          "biasByTierPctOfMax": {
+            "tot": -18.2,
+            "trung_binh": 3,
+            "kem": 4.9
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 7,
+            "Proficient": 26,
+            "Excellent": 57
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 18,
+            "Proficient": 31,
+            "Excellent": 41
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 14,
+            "Basic": 27,
+            "Proficient": 4,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 8.7,
+        "sd": 10.026,
+        "loa": [
+          -10.952,
+          28.352
+        ],
+        "slopeDiffOnMean": -0.245,
+        "rDiffMean": -0.476
+      },
+      "calibration": {
+        "maeRaw": 11.344,
+        "maeLinearLoo": 8.014,
+        "maeIsotonicLoo": 6.425,
+        "linearOnAll": {
+          "slope": 1.137,
+          "intercept": -18.247
+        }
+      }
+    },
+    "gpt-4o-mini A (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.909,
+          "ci": [
+            0.847,
+            0.945
+          ]
+        },
+        "rho": {
+          "value": 0.883,
+          "ci": [
+            0.773,
+            0.938
+          ]
+        },
+        "mae": {
+          "value": 12.333,
+          "ci": [
+            9.83,
+            14.837
+          ]
+        },
+        "qwk": {
+          "value": 0.758,
+          "ci": [
+            0.613,
+            0.849
+          ]
+        },
+        "bias": {
+          "value": 8.378,
+          "ci": [
+            4.63,
+            12.015
+          ]
+        },
+        "icc": {
+          "value": 0.838,
+          "ci": [
+            0.712,
+            0.902
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 87.4,
+          "meanRef": 82.9,
+          "bias": 4.6,
+          "mae": 4.7,
+          "r": 0.676,
+          "rCi": [
+            0.407,
+            0.857
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 78.9,
+          "meanRef": 57.7,
+          "bias": 21.2,
+          "mae": 21.2,
+          "r": 0.731,
+          "rCi": [
+            0.408,
+            0.881
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 13.7,
+          "meanRef": 23.4,
+          "bias": -9.7,
+          "mae": 9.7,
+          "r": 0.086,
+          "rCi": [
+            -0.768,
+            0.806
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.906,
+          "mae": 3.837,
+          "bias": 2.756,
+          "qwk4": 0.848,
+          "exactLevelAgreement": 0.578,
+          "biasByTier": {
+            "tot": 1.4,
+            "trung_binh": 6.8,
+            "kem": -2.6
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4.8,
+            "trung_binh": 22.5,
+            "kem": -8.6
+          }
+        },
+        "scoreLogic": {
+          "r": 0.906,
+          "mae": 2.652,
+          "bias": 1.896,
+          "qwk4": 0.875,
+          "exactLevelAgreement": 0.667,
+          "biasByTier": {
+            "tot": 1.2,
+            "trung_binh": 4.5,
+            "kem": -1.9
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6,
+            "trung_binh": 22.4,
+            "kem": -9.4
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.898,
+          "mae": 2.511,
+          "bias": 1.933,
+          "qwk4": 0.768,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": 1.2,
+            "trung_binh": 4.3,
+            "kem": -1.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.2,
+            "trung_binh": 21.3,
+            "kem": -6.7
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.904,
+          "mae": 1.844,
+          "bias": 0.881,
+          "qwk4": 0.791,
+          "exactLevelAgreement": 0.578,
+          "biasByTier": {
+            "tot": 0.5,
+            "trung_binh": 2.7,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 3.2,
+            "trung_binh": 18.1,
+            "kem": -13.3
+          }
+        },
+        "scorePractical": {
+          "r": 0.881,
+          "mae": 1.978,
+          "bias": 0.911,
+          "qwk4": 0.844,
+          "exactLevelAgreement": 0.6,
+          "biasByTier": {
+            "tot": 0.2,
+            "trung_binh": 3,
+            "kem": -1.9
+          },
+          "biasByTierPctOfMax": {
+            "tot": 1.4,
+            "trung_binh": 20.1,
+            "kem": -12.6
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 3,
+            "Excellent": 87
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 1,
+            "Proficient": 30,
+            "Excellent": 59
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 43,
+            "Basic": 2,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 8.378,
+        "sd": 12.659,
+        "loa": [
+          -16.433,
+          33.189
+        ],
+        "slopeDiffOnMean": 0.269,
+        "rDiffMean": 0.532
+      },
+      "calibration": {
+        "maeRaw": 12.333,
+        "maeLinearLoo": 8.642,
+        "maeIsotonicLoo": 6.73,
+        "linearOnAll": {
+          "slope": 0.702,
+          "intercept": 12.243
+        }
+      },
+      "perRun": {
+        "r": 0.908,
+        "rho": 0.888,
+        "mae": 12.363,
+        "qwk": 0.762,
+        "bias": 8.378,
+        "maeLinearLoo": 8.686,
+        "maeIsotonicLoo": 6.997
+      }
+    },
+    "gpt-4o-mini B (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.904,
+          "ci": [
+            0.836,
+            0.942
+          ]
+        },
+        "rho": {
+          "value": 0.875,
+          "ci": [
+            0.752,
+            0.94
+          ]
+        },
+        "mae": {
+          "value": 12.2,
+          "ci": [
+            9.526,
+            14.83
+          ]
+        },
+        "qwk": {
+          "value": 0.743,
+          "ci": [
+            0.588,
+            0.841
+          ]
+        },
+        "bias": {
+          "value": 8.378,
+          "ci": [
+            4.459,
+            12.096
+          ]
+        },
+        "icc": {
+          "value": 0.834,
+          "ci": [
+            0.709,
+            0.9
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 87.1,
+          "meanRef": 82.9,
+          "bias": 4.2,
+          "mae": 4.3,
+          "r": 0.696,
+          "rCi": [
+            0.482,
+            0.868
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 79.1,
+          "meanRef": 57.7,
+          "bias": 21.5,
+          "mae": 21.5,
+          "r": 0.65,
+          "rCi": [
+            0.27,
+            0.848
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 14,
+          "meanRef": 23.4,
+          "bias": -9.4,
+          "mae": 9.4,
+          "r": 0.046,
+          "rCi": [
+            -0.767,
+            0.707
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.895,
+          "mae": 3.904,
+          "bias": 2.837,
+          "qwk4": 0.817,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": 1.4,
+            "trung_binh": 7,
+            "kem": -2.6
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4.6,
+            "trung_binh": 23.3,
+            "kem": -8.5
+          }
+        },
+        "scoreLogic": {
+          "r": 0.904,
+          "mae": 2.681,
+          "bias": 1.97,
+          "qwk4": 0.861,
+          "exactLevelAgreement": 0.622,
+          "biasByTier": {
+            "tot": 1.2,
+            "trung_binh": 4.6,
+            "kem": -1.7
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6,
+            "trung_binh": 22.9,
+            "kem": -8.5
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.9,
+          "mae": 2.652,
+          "bias": 2.148,
+          "qwk4": 0.761,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": 1.5,
+            "trung_binh": 4.4,
+            "kem": -1.2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 7.7,
+            "trung_binh": 22.2,
+            "kem": -6.1
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.905,
+          "mae": 1.844,
+          "bias": 0.911,
+          "qwk4": 0.773,
+          "exactLevelAgreement": 0.533,
+          "biasByTier": {
+            "tot": 0.6,
+            "trung_binh": 2.7,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4,
+            "trung_binh": 17.8,
+            "kem": -13.1
+          }
+        },
+        "scorePractical": {
+          "r": 0.856,
+          "mae": 1.919,
+          "bias": 0.511,
+          "qwk4": 0.831,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": -0.5,
+            "trung_binh": 2.8,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": -3.5,
+            "trung_binh": 18.6,
+            "kem": -13.3
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 3,
+            "Excellent": 87
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 23,
+            "Excellent": 67
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 42,
+            "Basic": 3,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 8.378,
+        "sd": 12.857,
+        "loa": [
+          -16.822,
+          33.578
+        ],
+        "slopeDiffOnMean": 0.266,
+        "rDiffMean": 0.516
+      },
+      "calibration": {
+        "maeRaw": 12.2,
+        "maeLinearLoo": 8.81,
+        "maeIsotonicLoo": 6.427,
+        "linearOnAll": {
+          "slope": 0.701,
+          "intercept": 12.348
+        }
+      },
+      "perRun": {
+        "r": 0.904,
+        "rho": 0.874,
+        "mae": 12.2,
+        "qwk": 0.738,
+        "bias": 8.378,
+        "maeLinearLoo": 8.819,
+        "maeIsotonicLoo": 7.203
+      }
+    },
+    "gpt-4o-mini C (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.912,
+          "ci": [
+            0.849,
+            0.949
+          ]
+        },
+        "rho": {
+          "value": 0.864,
+          "ci": [
+            0.729,
+            0.935
+          ]
+        },
+        "mae": {
+          "value": 11.659,
+          "ci": [
+            9.163,
+            14.356
+          ]
+        },
+        "qwk": {
+          "value": 0.733,
+          "ci": [
+            0.576,
+            0.833
+          ]
+        },
+        "bias": {
+          "value": 9.259,
+          "ci": [
+            5.844,
+            12.674
+          ]
+        },
+        "icc": {
+          "value": 0.838,
+          "ci": [
+            0.709,
+            0.909
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 87.7,
+          "meanRef": 82.9,
+          "bias": 4.8,
+          "mae": 5.5,
+          "r": 0.519,
+          "rCi": [
+            0.144,
+            0.838
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 78.6,
+          "meanRef": 57.7,
+          "bias": 21,
+          "mae": 21,
+          "r": 0.706,
+          "rCi": [
+            0.391,
+            0.881
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 18.1,
+          "meanRef": 23.4,
+          "bias": -5.3,
+          "mae": 5.3,
+          "r": -0.022,
+          "rCi": [
+            -0.854,
+            0.738
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.897,
+          "mae": 3.822,
+          "bias": 2.726,
+          "qwk4": 0.838,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": 1.4,
+            "trung_binh": 6.3,
+            "kem": -1.9
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4.8,
+            "trung_binh": 21,
+            "kem": -6.2
+          }
+        },
+        "scoreLogic": {
+          "r": 0.911,
+          "mae": 2.481,
+          "bias": 2.17,
+          "qwk4": 0.861,
+          "exactLevelAgreement": 0.622,
+          "biasByTier": {
+            "tot": 1.2,
+            "trung_binh": 4.6,
+            "kem": -0.8
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.2,
+            "trung_binh": 22.9,
+            "kem": -3.9
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.898,
+          "mae": 2.23,
+          "bias": 1.889,
+          "qwk4": 0.738,
+          "exactLevelAgreement": 0.533,
+          "biasByTier": {
+            "tot": 0.9,
+            "trung_binh": 4.1,
+            "kem": -0.7
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4.7,
+            "trung_binh": 20.6,
+            "kem": -3.3
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.899,
+          "mae": 1.533,
+          "bias": 1,
+          "qwk4": 0.785,
+          "exactLevelAgreement": 0.578,
+          "biasByTier": {
+            "tot": 0.2,
+            "trung_binh": 2.7,
+            "kem": -0.9
+          },
+          "biasByTierPctOfMax": {
+            "tot": 1.6,
+            "trung_binh": 18.1,
+            "kem": -6.2
+          }
+        },
+        "scorePractical": {
+          "r": 0.902,
+          "mae": 2.067,
+          "bias": 1.474,
+          "qwk4": 0.808,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": 1,
+            "trung_binh": 3.3,
+            "kem": -1.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.5,
+            "trung_binh": 21.7,
+            "kem": -7.4
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 4,
+            "Excellent": 86
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 1,
+            "Proficient": 23,
+            "Excellent": 66
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 40,
+            "Basic": 5,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 9.259,
+        "sd": 11.551,
+        "loa": [
+          -13.38,
+          31.899
+        ],
+        "slopeDiffOnMean": 0.212,
+        "rDiffMean": 0.446
+      },
+      "calibration": {
+        "maeRaw": 11.659,
+        "maeLinearLoo": 8.239,
+        "maeIsotonicLoo": 6.35,
+        "linearOnAll": {
+          "slope": 0.744,
+          "intercept": 8.715
+        }
+      },
+      "perRun": {
+        "r": 0.911,
+        "rho": 0.86,
+        "mae": 11.659,
+        "qwk": 0.724,
+        "bias": 9.259,
+        "maeLinearLoo": 8.238,
+        "maeIsotonicLoo": 6.588
+      }
+    },
+    "gpt-4o-mini D (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.946,
+          "ci": [
+            0.891,
+            0.976
+          ]
+        },
+        "rho": {
+          "value": 0.892,
+          "ci": [
+            0.775,
+            0.942
+          ]
+        },
+        "mae": {
+          "value": 11.274,
+          "ci": [
+            9.689,
+            13.104
+          ]
+        },
+        "qwk": {
+          "value": 0.826,
+          "ci": [
+            0.743,
+            0.874
+          ]
+        },
+        "bias": {
+          "value": 5.363,
+          "ci": [
+            2.015,
+            8.652
+          ]
+        },
+        "icc": {
+          "value": 0.888,
+          "ci": [
+            0.808,
+            0.928
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 89.6,
+          "meanRef": 82.9,
+          "bias": 6.7,
+          "mae": 9.7,
+          "r": 0.451,
+          "rCi": [
+            0.101,
+            0.718
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 70.3,
+          "meanRef": 57.7,
+          "bias": 12.6,
+          "mae": 12.6,
+          "r": 0.813,
+          "rCi": [
+            0.643,
+            0.929
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 11.7,
+          "meanRef": 23.4,
+          "bias": -11.7,
+          "mae": 11.7,
+          "r": -0.366,
+          "rCi": [
+            -0.87,
+            0.299
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.933,
+          "mae": 3.489,
+          "bias": 2.304,
+          "qwk4": 0.916,
+          "exactLevelAgreement": 0.8,
+          "biasByTier": {
+            "tot": 2,
+            "trung_binh": 5,
+            "kem": -2.4
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.5,
+            "trung_binh": 16.6,
+            "kem": -7.9
+          }
+        },
+        "scoreLogic": {
+          "r": 0.943,
+          "mae": 2.4,
+          "bias": 1.348,
+          "qwk4": 0.935,
+          "exactLevelAgreement": 0.844,
+          "biasByTier": {
+            "tot": 1.5,
+            "trung_binh": 3.1,
+            "kem": -2.4
+          },
+          "biasByTierPctOfMax": {
+            "tot": 7.3,
+            "trung_binh": 15.5,
+            "kem": -11.9
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.935,
+          "mae": 2.296,
+          "bias": 1.215,
+          "qwk4": 0.836,
+          "exactLevelAgreement": 0.689,
+          "biasByTier": {
+            "tot": 1.6,
+            "trung_binh": 2.5,
+            "kem": -2.2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 8.1,
+            "trung_binh": 12.7,
+            "kem": -11.1
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.929,
+          "mae": 1.696,
+          "bias": 0.585,
+          "qwk4": 0.833,
+          "exactLevelAgreement": 0.689,
+          "biasByTier": {
+            "tot": 1.1,
+            "trung_binh": 1.4,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 7.2,
+            "trung_binh": 9.3,
+            "kem": -13.3
+          }
+        },
+        "scorePractical": {
+          "r": 0.929,
+          "mae": 2,
+          "bias": -0.089,
+          "qwk4": 0.882,
+          "exactLevelAgreement": 0.778,
+          "biasByTier": {
+            "tot": 0.6,
+            "trung_binh": 0.6,
+            "kem": -2.8
+          },
+          "biasByTierPctOfMax": {
+            "tot": 3.8,
+            "trung_binh": 4,
+            "kem": -18.5
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 1,
+            "Proficient": 15,
+            "Excellent": 74
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 5,
+            "Proficient": 68,
+            "Excellent": 17
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 45,
+            "Basic": 0,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 5.363,
+        "sd": 11.666,
+        "loa": [
+          -17.502,
+          28.228
+        ],
+        "slopeDiffOnMean": 0.31,
+        "rDiffMean": 0.69
+      },
+      "calibration": {
+        "maeRaw": 11.274,
+        "maeLinearLoo": 5.388,
+        "maeIsotonicLoo": 5.289,
+        "linearOnAll": {
+          "slope": 0.698,
+          "intercept": 14.663
+        }
+      },
+      "perRun": {
+        "r": 0.942,
+        "rho": 0.887,
+        "mae": 11.585,
+        "qwk": 0.826,
+        "bias": 5.363,
+        "maeLinearLoo": 5.535,
+        "maeIsotonicLoo": 5.262
+      }
+    },
+    "gpt-4o-mini E (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.929,
+          "ci": [
+            0.857,
+            0.971
+          ]
+        },
+        "rho": {
+          "value": 0.865,
+          "ci": [
+            0.728,
+            0.932
+          ]
+        },
+        "mae": {
+          "value": 13.696,
+          "ci": [
+            11.615,
+            16.074
+          ]
+        },
+        "qwk": {
+          "value": 0.788,
+          "ci": [
+            0.667,
+            0.86
+          ]
+        },
+        "bias": {
+          "value": 7.889,
+          "ci": [
+            4.022,
+            11.859
+          ]
+        },
+        "icc": {
+          "value": 0.842,
+          "ci": [
+            0.735,
+            0.905
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 92.5,
+          "meanRef": 82.9,
+          "bias": 9.6,
+          "mae": 12.6,
+          "r": 0.441,
+          "rCi": [
+            0.146,
+            0.713
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 73.5,
+          "meanRef": 57.7,
+          "bias": 15.9,
+          "mae": 15.9,
+          "r": 0.599,
+          "rCi": [
+            0.153,
+            0.843
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 11.9,
+          "meanRef": 23.4,
+          "bias": -11.5,
+          "mae": 11.5,
+          "r": 0.184,
+          "rCi": [
+            -0.79,
+            0.777
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.918,
+          "mae": 4.444,
+          "bias": 3.215,
+          "qwk4": 0.892,
+          "exactLevelAgreement": 0.733,
+          "biasByTier": {
+            "tot": 3,
+            "trung_binh": 6.2,
+            "kem": -2.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": 10.1,
+            "trung_binh": 20.6,
+            "kem": -7.7
+          }
+        },
+        "scoreLogic": {
+          "r": 0.937,
+          "mae": 2.793,
+          "bias": 1.77,
+          "qwk4": 0.928,
+          "exactLevelAgreement": 0.822,
+          "biasByTier": {
+            "tot": 2,
+            "trung_binh": 3.5,
+            "kem": -2.2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 10.2,
+            "trung_binh": 17.5,
+            "kem": -11.1
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.921,
+          "mae": 2.741,
+          "bias": 1.644,
+          "qwk4": 0.815,
+          "exactLevelAgreement": 0.644,
+          "biasByTier": {
+            "tot": 2.2,
+            "trung_binh": 3.1,
+            "kem": -2.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": 10.9,
+            "trung_binh": 15.4,
+            "kem": -11.5
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.92,
+          "mae": 2.037,
+          "bias": 1.015,
+          "qwk4": 0.825,
+          "exactLevelAgreement": 0.667,
+          "biasByTier": {
+            "tot": 1.6,
+            "trung_binh": 2,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 10.4,
+            "trung_binh": 13.2,
+            "kem": -13.3
+          }
+        },
+        "scorePractical": {
+          "r": 0.904,
+          "mae": 2.17,
+          "bias": 0.244,
+          "qwk4": 0.888,
+          "exactLevelAgreement": 0.778,
+          "biasByTier": {
+            "tot": 0.8,
+            "trung_binh": 1.1,
+            "kem": -2.7
+          },
+          "biasByTierPctOfMax": {
+            "tot": 5.6,
+            "trung_binh": 7.5,
+            "kem": -18
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 10,
+            "Excellent": 80
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 5,
+            "Proficient": 58,
+            "Excellent": 27
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 45,
+            "Basic": 0,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 7.889,
+        "sd": 13.772,
+        "loa": [
+          -19.103,
+          34.881
+        ],
+        "slopeDiffOnMean": 0.362,
+        "rDiffMean": 0.699
+      },
+      "calibration": {
+        "maeRaw": 13.696,
+        "maeLinearLoo": 5.761,
+        "maeIsotonicLoo": 6.372,
+        "linearOnAll": {
+          "slope": 0.653,
+          "intercept": 15.99
+        }
+      },
+      "perRun": {
+        "r": 0.928,
+        "rho": 0.865,
+        "mae": 13.696,
+        "qwk": 0.788,
+        "bias": 7.889,
+        "maeLinearLoo": 5.852,
+        "maeIsotonicLoo": 6.448
+      }
+    },
+    "gpt-6.1-sol A (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham_gpt-6.1-sol.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.902,
+          "ci": [
+            0.831,
+            0.942
+          ]
+        },
+        "rho": {
+          "value": 0.855,
+          "ci": [
+            0.714,
+            0.927
+          ]
+        },
+        "mae": {
+          "value": 10.926,
+          "ci": [
+            8.415,
+            13.526
+          ]
+        },
+        "qwk": {
+          "value": 0.727,
+          "ci": [
+            0.567,
+            0.829
+          ]
+        },
+        "bias": {
+          "value": 7.563,
+          "ci": [
+            4.148,
+            10.993
+          ]
+        },
+        "icc": {
+          "value": 0.849,
+          "ci": [
+            0.718,
+            0.915
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 85,
+          "meanRef": 82.9,
+          "bias": 2.1,
+          "mae": 3.3,
+          "r": 0.29,
+          "rCi": [
+            -0.036,
+            0.586
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 78.1,
+          "meanRef": 57.7,
+          "bias": 20.4,
+          "mae": 20.4,
+          "r": 0.666,
+          "rCi": [
+            0.366,
+            0.861
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 16.2,
+          "meanRef": 23.4,
+          "bias": -7.2,
+          "mae": 7.2,
+          "r": 0.484,
+          "rCi": [
+            -0.655,
+            0.994
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.874,
+          "mae": 3.519,
+          "bias": 1.119,
+          "qwk4": 0.824,
+          "exactLevelAgreement": 0.622,
+          "biasByTier": {
+            "tot": -1.1,
+            "trung_binh": 5.5,
+            "kem": -3.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": -3.8,
+            "trung_binh": 18.3,
+            "kem": -10.4
+          }
+        },
+        "scoreLogic": {
+          "r": 0.896,
+          "mae": 2.704,
+          "bias": 1.681,
+          "qwk4": 0.882,
+          "exactLevelAgreement": 0.689,
+          "biasByTier": {
+            "tot": 0.9,
+            "trung_binh": 4.5,
+            "kem": -2.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4.5,
+            "trung_binh": 22.3,
+            "kem": -11.7
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.899,
+          "mae": 3.363,
+          "bias": 3.363,
+          "qwk4": 0.688,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": 2,
+            "trung_binh": 5.3,
+            "kem": 2.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": 10,
+            "trung_binh": 26.3,
+            "kem": 11.5
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.885,
+          "mae": 2.704,
+          "bias": 1.874,
+          "qwk4": 0.737,
+          "exactLevelAgreement": 0.444,
+          "biasByTier": {
+            "tot": 1.5,
+            "trung_binh": 4.2,
+            "kem": -2.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": 10.2,
+            "trung_binh": 27.9,
+            "kem": -13.8
+          }
+        },
+        "scorePractical": {
+          "r": 0.903,
+          "mae": 1.585,
+          "bias": -0.474,
+          "qwk4": 0.866,
+          "exactLevelAgreement": 0.711,
+          "biasByTier": {
+            "tot": -1.2,
+            "trung_binh": 1,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": -8,
+            "trung_binh": 6.8,
+            "kem": -13.3
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 21,
+            "Excellent": 69
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 4,
+            "Proficient": 35,
+            "Excellent": 51
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 35,
+            "Basic": 9,
+            "Proficient": 1,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 7.563,
+        "sd": 11.833,
+        "loa": [
+          -15.631,
+          30.756
+        ],
+        "slopeDiffOnMean": 0.199,
+        "rDiffMean": 0.404
+      },
+      "calibration": {
+        "maeRaw": 10.926,
+        "maeLinearLoo": 8.728,
+        "maeIsotonicLoo": 6.275,
+        "linearOnAll": {
+          "slope": 0.746,
+          "intercept": 9.824
+        }
+      },
+      "perRun": {
+        "r": 0.902,
+        "rho": 0.848,
+        "mae": 10.941,
+        "qwk": 0.721,
+        "bias": 7.563,
+        "maeLinearLoo": 8.728,
+        "maeIsotonicLoo": 6.657
+      }
+    },
+    "gpt-6.1-sol C (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham_gpt-6.1-sol.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.923,
+          "ci": [
+            0.864,
+            0.956
+          ]
+        },
+        "rho": {
+          "value": 0.881,
+          "ci": [
+            0.748,
+            0.943
+          ]
+        },
+        "mae": {
+          "value": 8.311,
+          "ci": [
+            6.437,
+            10.378
+          ]
+        },
+        "qwk": {
+          "value": 0.805,
+          "ci": [
+            0.711,
+            0.859
+          ]
+        },
+        "bias": {
+          "value": 3.644,
+          "ci": [
+            0.711,
+            6.57
+          ]
+        },
+        "icc": {
+          "value": 0.904,
+          "ci": [
+            0.82,
+            0.946
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 82,
+          "meanRef": 82.9,
+          "bias": -0.9,
+          "mae": 2.9,
+          "r": 0.391,
+          "rCi": [
+            -0.025,
+            0.689
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 71.6,
+          "meanRef": 57.7,
+          "bias": 13.9,
+          "mae": 13.9,
+          "r": 0.708,
+          "rCi": [
+            0.405,
+            0.892
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 15.6,
+          "meanRef": 23.4,
+          "bias": -7.9,
+          "mae": 7.9,
+          "r": 0.389,
+          "rCi": [
+            -0.598,
+            0.966
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.903,
+          "mae": 2.956,
+          "bias": 0.985,
+          "qwk4": 0.855,
+          "exactLevelAgreement": 0.667,
+          "biasByTier": {
+            "tot": -0.6,
+            "trung_binh": 4.5,
+            "kem": -2.8
+          },
+          "biasByTierPctOfMax": {
+            "tot": -2.1,
+            "trung_binh": 14.9,
+            "kem": -9.3
+          }
+        },
+        "scoreLogic": {
+          "r": 0.921,
+          "mae": 1.867,
+          "bias": 0.8,
+          "qwk4": 0.886,
+          "exactLevelAgreement": 0.711,
+          "biasByTier": {
+            "tot": 0.2,
+            "trung_binh": 2.8,
+            "kem": -2.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": 1.2,
+            "trung_binh": 14,
+            "kem": -10.4
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.928,
+          "mae": 1.548,
+          "bias": 1.444,
+          "qwk4": 0.843,
+          "exactLevelAgreement": 0.778,
+          "biasByTier": {
+            "tot": 0.5,
+            "trung_binh": 3,
+            "kem": 0.2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 2.6,
+            "trung_binh": 14.9,
+            "kem": 1.1
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.89,
+          "mae": 1.696,
+          "bias": 1.015,
+          "qwk4": 0.785,
+          "exactLevelAgreement": 0.578,
+          "biasByTier": {
+            "tot": 0.3,
+            "trung_binh": 3,
+            "kem": -1.5
+          },
+          "biasByTierPctOfMax": {
+            "tot": 2.1,
+            "trung_binh": 19.8,
+            "kem": -9.9
+          }
+        },
+        "scorePractical": {
+          "r": 0.917,
+          "mae": 1.37,
+          "bias": -0.6,
+          "qwk4": 0.86,
+          "exactLevelAgreement": 0.689,
+          "biasByTier": {
+            "tot": -1.3,
+            "trung_binh": 0.7,
+            "kem": -1.8
+          },
+          "biasByTierPctOfMax": {
+            "tot": -8.8,
+            "trung_binh": 4.7,
+            "kem": -11.9
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 19,
+            "Excellent": 71
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 5,
+            "Proficient": 49,
+            "Excellent": 36
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 36,
+            "Basic": 9,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 3.644,
+        "sd": 10.096,
+        "loa": [
+          -16.143,
+          23.432
+        ],
+        "slopeDiffOnMean": 0.154,
+        "rDiffMean": 0.36
+      },
+      "calibration": {
+        "maeRaw": 8.311,
+        "maeLinearLoo": 7.491,
+        "maeIsotonicLoo": 5.747,
+        "linearOnAll": {
+          "slope": 0.796,
+          "intercept": 9.536
+        }
+      },
+      "perRun": {
+        "r": 0.922,
+        "rho": 0.885,
+        "mae": 8.311,
+        "qwk": 0.813,
+        "bias": 3.644,
+        "maeLinearLoo": 7.503,
+        "maeIsotonicLoo": 5.515
+      }
+    },
+    "gpt-6-astra A (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham_gpt-6-astra.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.901,
+          "ci": [
+            0.829,
+            0.941
+          ]
+        },
+        "rho": {
+          "value": 0.842,
+          "ci": [
+            0.695,
+            0.921
+          ]
+        },
+        "mae": {
+          "value": 10.437,
+          "ci": [
+            7.696,
+            13.259
+          ]
+        },
+        "qwk": {
+          "value": 0.729,
+          "ci": [
+            0.566,
+            0.838
+          ]
+        },
+        "bias": {
+          "value": 8.852,
+          "ci": [
+            5.689,
+            12.067
+          ]
+        },
+        "icc": {
+          "value": 0.838,
+          "ci": [
+            0.697,
+            0.911
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 85.4,
+          "meanRef": 82.9,
+          "bias": 2.5,
+          "mae": 3.2,
+          "r": 0.301,
+          "rCi": [
+            -0.089,
+            0.7
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 78.9,
+          "meanRef": 57.7,
+          "bias": 21.2,
+          "mae": 21.2,
+          "r": 0.688,
+          "rCi": [
+            0.396,
+            0.871
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 20.3,
+          "meanRef": 23.4,
+          "bias": -3.1,
+          "mae": 3.3,
+          "r": 0.484,
+          "rCi": [
+            -0.458,
+            0.926
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.87,
+          "mae": 3.548,
+          "bias": 1.415,
+          "qwk4": 0.808,
+          "exactLevelAgreement": 0.578,
+          "biasByTier": {
+            "tot": -1,
+            "trung_binh": 5.8,
+            "kem": -2.7
+          },
+          "biasByTierPctOfMax": {
+            "tot": -3.2,
+            "trung_binh": 19.4,
+            "kem": -8.9
+          }
+        },
+        "scoreLogic": {
+          "r": 0.896,
+          "mae": 2.585,
+          "bias": 1.726,
+          "qwk4": 0.875,
+          "exactLevelAgreement": 0.667,
+          "biasByTier": {
+            "tot": 0.9,
+            "trung_binh": 4.5,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4.3,
+            "trung_binh": 22.3,
+            "kem": -10
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.911,
+          "mae": 3.904,
+          "bias": 3.904,
+          "qwk4": 0.591,
+          "exactLevelAgreement": 0.467,
+          "biasByTier": {
+            "tot": 2.1,
+            "trung_binh": 5.4,
+            "kem": 4.6
+          },
+          "biasByTierPctOfMax": {
+            "tot": 10.6,
+            "trung_binh": 26.8,
+            "kem": 22.8
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.881,
+          "mae": 2.644,
+          "bias": 2.022,
+          "qwk4": 0.739,
+          "exactLevelAgreement": 0.489,
+          "biasByTier": {
+            "tot": 1.6,
+            "trung_binh": 4.2,
+            "kem": -1.5
+          },
+          "biasByTierPctOfMax": {
+            "tot": 10.4,
+            "trung_binh": 28.3,
+            "kem": -9.9
+          }
+        },
+        "scorePractical": {
+          "r": 0.896,
+          "mae": 1.578,
+          "bias": -0.215,
+          "qwk4": 0.854,
+          "exactLevelAgreement": 0.689,
+          "biasByTier": {
+            "tot": -1.1,
+            "trung_binh": 1.3,
+            "kem": -1.5
+          },
+          "biasByTierPctOfMax": {
+            "tot": -7.3,
+            "trung_binh": 8.8,
+            "kem": -10.1
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 22,
+            "Excellent": 68
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 4,
+            "Proficient": 32,
+            "Excellent": 54
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 33,
+            "Basic": 7,
+            "Proficient": 5,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 8.852,
+        "sd": 11.121,
+        "loa": [
+          -12.945,
+          30.649
+        ],
+        "slopeDiffOnMean": 0.143,
+        "rDiffMean": 0.3
+      },
+      "calibration": {
+        "maeRaw": 10.437,
+        "maeLinearLoo": 8.789,
+        "maeIsotonicLoo": 7.207,
+        "linearOnAll": {
+          "slope": 0.787,
+          "intercept": 6.04
+        }
+      },
+      "perRun": {
+        "r": 0.9,
+        "rho": 0.837,
+        "mae": 10.467,
+        "qwk": 0.728,
+        "bias": 8.852,
+        "maeLinearLoo": 8.81,
+        "maeIsotonicLoo": 7.126
+      }
+    },
+    "qwen2.5-7b-ctx8k A (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham_qwen2.5-7b-ctx8k.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.875,
+          "ci": [
+            0.782,
+            0.928
+          ]
+        },
+        "rho": {
+          "value": 0.745,
+          "ci": [
+            0.533,
+            0.872
+          ]
+        },
+        "mae": {
+          "value": 9.178,
+          "ci": [
+            7.178,
+            11.141
+          ]
+        },
+        "qwk": {
+          "value": 0.766,
+          "ci": [
+            0.625,
+            0.849
+          ]
+        },
+        "bias": {
+          "value": 2.067,
+          "ci": [
+            -1.222,
+            5.415
+          ]
+        },
+        "icc": {
+          "value": 0.874,
+          "ci": [
+            0.77,
+            0.926
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 77,
+          "meanRef": 82.9,
+          "bias": -5.9,
+          "mae": 7.3,
+          "r": 0.274,
+          "rCi": [
+            -0.123,
+            0.688
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 70.3,
+          "meanRef": 57.7,
+          "bias": 12.6,
+          "mae": 12.7,
+          "r": 0.606,
+          "rCi": [
+            0.135,
+            0.848
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 20.4,
+          "meanRef": 23.4,
+          "bias": -3,
+          "mae": 5.9,
+          "r": -0.115,
+          "rCi": [
+            -0.83,
+            0.485
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.823,
+          "mae": 3.304,
+          "bias": 0.444,
+          "qwk4": 0.83,
+          "exactLevelAgreement": 0.689,
+          "biasByTier": {
+            "tot": -2.7,
+            "trung_binh": 3.7,
+            "kem": 0.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": -8.9,
+            "trung_binh": 12.4,
+            "kem": 0.4
+          }
+        },
+        "scoreLogic": {
+          "r": 0.867,
+          "mae": 2.296,
+          "bias": 1.378,
+          "qwk4": 0.85,
+          "exactLevelAgreement": 0.644,
+          "biasByTier": {
+            "tot": 0,
+            "trung_binh": 3.7,
+            "kem": -0.6
+          },
+          "biasByTierPctOfMax": {
+            "tot": 0.2,
+            "trung_binh": 18.5,
+            "kem": -3
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.88,
+          "mae": 1.711,
+          "bias": 0.807,
+          "qwk4": 0.75,
+          "exactLevelAgreement": 0.644,
+          "biasByTier": {
+            "tot": -0.3,
+            "trung_binh": 2.5,
+            "kem": -0.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": -1.4,
+            "trung_binh": 12.3,
+            "kem": -1.7
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.876,
+          "mae": 1.252,
+          "bias": -0.274,
+          "qwk4": 0.614,
+          "exactLevelAgreement": 0.489,
+          "biasByTier": {
+            "tot": -1.6,
+            "trung_binh": 1.1,
+            "kem": -0.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": -10.9,
+            "trung_binh": 7.3,
+            "kem": -2
+          }
+        },
+        "scorePractical": {
+          "r": 0.851,
+          "mae": 1.815,
+          "bias": -0.289,
+          "qwk4": 0.798,
+          "exactLevelAgreement": 0.556,
+          "biasByTier": {
+            "tot": -1.4,
+            "trung_binh": 1.6,
+            "kem": -1.9
+          },
+          "biasByTierPctOfMax": {
+            "tot": -9.3,
+            "trung_binh": 10.7,
+            "kem": -12.6
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 1,
+            "Proficient": 50,
+            "Excellent": 39
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 3,
+            "Proficient": 66,
+            "Excellent": 21
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 33,
+            "Basic": 12,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 2.067,
+        "sd": 11.372,
+        "loa": [
+          -20.222,
+          24.355
+        ],
+        "slopeDiffOnMean": 0.037,
+        "rDiffMean": 0.072
+      },
+      "calibration": {
+        "maeRaw": 9.178,
+        "maeLinearLoo": 9.269,
+        "maeIsotonicLoo": 9.164,
+        "linearOnAll": {
+          "slope": 0.846,
+          "intercept": 7.662
+        }
+      },
+      "perRun": {
+        "r": 0.862,
+        "rho": 0.735,
+        "mae": 9.444,
+        "qwk": 0.759,
+        "bias": 2.067,
+        "maeLinearLoo": 9.782,
+        "maeIsotonicLoo": 9.29
+      }
+    },
+    "qwen2.5-7b-ctx8k E (3-run mean)": {
+      "source": "bien-the-prompt/ketqua_cham_qwen2.5-7b-ctx8k.json",
+      "runs": 3,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.871,
+          "ci": [
+            0.768,
+            0.931
+          ]
+        },
+        "rho": {
+          "value": 0.75,
+          "ci": [
+            0.548,
+            0.878
+          ]
+        },
+        "mae": {
+          "value": 8.933,
+          "ci": [
+            7.156,
+            10.815
+          ]
+        },
+        "qwk": {
+          "value": 0.691,
+          "ci": [
+            0.499,
+            0.812
+          ]
+        },
+        "bias": {
+          "value": -2.074,
+          "ci": [
+            -5.259,
+            0.985
+          ]
+        },
+        "icc": {
+          "value": 0.857,
+          "ci": [
+            0.745,
+            0.915
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 70.6,
+          "meanRef": 82.9,
+          "bias": -12.3,
+          "mae": 12.6,
+          "r": 0.301,
+          "rCi": [
+            -0.135,
+            0.738
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 64,
+          "meanRef": 57.7,
+          "bias": 6.4,
+          "mae": 8.1,
+          "r": 0.477,
+          "rCi": [
+            0.028,
+            0.765
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 25,
+          "meanRef": 23.4,
+          "bias": 1.6,
+          "mae": 3.1,
+          "r": -0.477,
+          "rCi": [
+            -0.827,
+            -0.22
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.804,
+          "mae": 3.548,
+          "bias": -1.667,
+          "qwk4": 0.754,
+          "exactLevelAgreement": 0.644,
+          "biasByTier": {
+            "tot": -4.9,
+            "trung_binh": 0.2,
+            "kem": 1.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": -16.5,
+            "trung_binh": 0.7,
+            "kem": 3.7
+          }
+        },
+        "scoreLogic": {
+          "r": 0.825,
+          "mae": 1.8,
+          "bias": -0.63,
+          "qwk4": 0.785,
+          "exactLevelAgreement": 0.667,
+          "biasByTier": {
+            "tot": -2.4,
+            "trung_binh": 0.9,
+            "kem": -0.3
+          },
+          "biasByTierPctOfMax": {
+            "tot": -11.9,
+            "trung_binh": 4.6,
+            "kem": -1.3
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.847,
+          "mae": 1.719,
+          "bias": 0.859,
+          "qwk4": 0.648,
+          "exactLevelAgreement": 0.6,
+          "biasByTier": {
+            "tot": -1,
+            "trung_binh": 2.8,
+            "kem": 0.6
+          },
+          "biasByTierPctOfMax": {
+            "tot": -4.8,
+            "trung_binh": 14.1,
+            "kem": 3
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.816,
+          "mae": 1.474,
+          "bias": 0.304,
+          "qwk4": 0.575,
+          "exactLevelAgreement": 0.533,
+          "biasByTier": {
+            "tot": -1.4,
+            "trung_binh": 2.1,
+            "kem": 0.1
+          },
+          "biasByTierPctOfMax": {
+            "tot": -9,
+            "trung_binh": 13.7,
+            "kem": 0.7
+          }
+        },
+        "scorePractical": {
+          "r": 0.774,
+          "mae": 1.741,
+          "bias": -0.941,
+          "qwk4": 0.753,
+          "exactLevelAgreement": 0.6,
+          "biasByTier": {
+            "tot": -2.7,
+            "trung_binh": 0.3,
+            "kem": 0
+          },
+          "biasByTierPctOfMax": {
+            "tot": -17.9,
+            "trung_binh": 2.2,
+            "kem": 0
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 6,
+            "Proficient": 52,
+            "Excellent": 32
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 13,
+            "Proficient": 60,
+            "Excellent": 17
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 22,
+            "Basic": 22,
+            "Proficient": 1,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": -2.074,
+        "sd": 10.987,
+        "loa": [
+          -23.609,
+          19.461
+        ],
+        "slopeDiffOnMean": -0.182,
+        "rDiffMean": -0.33
+      },
+      "calibration": {
+        "maeRaw": 8.933,
+        "maeLinearLoo": 9.286,
+        "maeIsotonicLoo": 9.396,
+        "linearOnAll": {
+          "slope": 1.033,
+          "intercept": 0.115
+        }
+      },
+      "perRun": {
+        "r": 0.87,
+        "rho": 0.745,
+        "mae": 8.948,
+        "qwk": 0.688,
+        "bias": -2.074,
+        "maeLinearLoo": 9.346,
+        "maeIsotonicLoo": 9.632
+      }
+    },
+    "Second rater": {
+      "source": "nguoi-cham-2/phieu_cham_mu_da_cham.csv",
+      "runs": 1,
+      "overall": {
+        "n": 45,
+        "r": {
+          "value": 0.965,
+          "ci": [
+            0.935,
+            0.983
+          ]
+        },
+        "rho": {
+          "value": 0.947,
+          "ci": [
+            0.886,
+            0.974
+          ]
+        },
+        "mae": {
+          "value": 8.644,
+          "ci": [
+            7.378,
+            9.978
+          ]
+        },
+        "qwk": {
+          "value": 0.848,
+          "ci": [
+            0.784,
+            0.89
+          ]
+        },
+        "bias": {
+          "value": 3.4,
+          "ci": [
+            0.689,
+            6.022
+          ]
+        },
+        "icc": {
+          "value": 0.929,
+          "ci": [
+            0.883,
+            0.952
+          ]
+        }
+      },
+      "tiers": {
+        "tot": {
+          "n": 18,
+          "meanScorer": 88,
+          "meanRef": 82.9,
+          "bias": 5.1,
+          "mae": 6.4,
+          "r": 0.401,
+          "rCi": [
+            0.019,
+            0.853
+          ]
+        },
+        "trung_binh": {
+          "n": 18,
+          "meanScorer": 66.2,
+          "meanRef": 57.7,
+          "bias": 8.6,
+          "mae": 10,
+          "r": 0.819,
+          "rCi": [
+            0.616,
+            0.925
+          ]
+        },
+        "kem": {
+          "n": 9,
+          "meanScorer": 13.1,
+          "meanRef": 23.4,
+          "bias": -10.3,
+          "mae": 10.3,
+          "r": -0.365,
+          "rCi": [
+            -0.756,
+            0.25
+          ]
+        }
+      },
+      "criteria": {
+        "scoreKnowledge": {
+          "r": 0.957,
+          "mae": 2.311,
+          "bias": 0.311,
+          "qwk4": 0.935,
+          "exactLevelAgreement": 0.844,
+          "biasByTier": {
+            "tot": 0.5,
+            "trung_binh": 2,
+            "kem": -3.4
+          },
+          "biasByTierPctOfMax": {
+            "tot": 1.7,
+            "trung_binh": 6.7,
+            "kem": -11.5
+          }
+        },
+        "scoreLogic": {
+          "r": 0.957,
+          "mae": 1.978,
+          "bias": 0.778,
+          "qwk4": 0.919,
+          "exactLevelAgreement": 0.8,
+          "biasByTier": {
+            "tot": 1.2,
+            "trung_binh": 1.8,
+            "kem": -2.2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.1,
+            "trung_binh": 9.2,
+            "kem": -11.1
+          }
+        },
+        "scoreCommunication": {
+          "r": 0.959,
+          "mae": 1.733,
+          "bias": 1.333,
+          "qwk4": 0.863,
+          "exactLevelAgreement": 0.756,
+          "biasByTier": {
+            "tot": 1.4,
+            "trung_binh": 2.4,
+            "kem": -0.9
+          },
+          "biasByTierPctOfMax": {
+            "tot": 6.9,
+            "trung_binh": 11.9,
+            "kem": -4.4
+          }
+        },
+        "scoreConfidence": {
+          "r": 0.957,
+          "mae": 1.622,
+          "bias": 0.867,
+          "qwk4": 0.851,
+          "exactLevelAgreement": 0.711,
+          "biasByTier": {
+            "tot": 1.3,
+            "trung_binh": 1.7,
+            "kem": -1.8
+          },
+          "biasByTierPctOfMax": {
+            "tot": 8.9,
+            "trung_binh": 11.5,
+            "kem": -11.9
+          }
+        },
+        "scorePractical": {
+          "r": 0.959,
+          "mae": 1.4,
+          "bias": 0.111,
+          "qwk4": 0.92,
+          "exactLevelAgreement": 0.8,
+          "biasByTier": {
+            "tot": 0.7,
+            "trung_binh": 0.6,
+            "kem": -2
+          },
+          "biasByTierPctOfMax": {
+            "tot": 4.4,
+            "trung_binh": 4.1,
+            "kem": -13.3
+          }
+        }
+      },
+      "levelCountsByTier": {
+        "tot": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 7,
+            "Excellent": 83
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 0,
+            "Proficient": 8,
+            "Excellent": 82
+          }
+        },
+        "trung_binh": {
+          "n": 90,
+          "scorer": {
+            "Weak": 0,
+            "Basic": 12,
+            "Proficient": 60,
+            "Excellent": 18
+          },
+          "reference": {
+            "Weak": 0,
+            "Basic": 9,
+            "Proficient": 81,
+            "Excellent": 0
+          }
+        },
+        "kem": {
+          "n": 45,
+          "scorer": {
+            "Weak": 43,
+            "Basic": 2,
+            "Proficient": 0,
+            "Excellent": 0
+          },
+          "reference": {
+            "Weak": 28,
+            "Basic": 17,
+            "Proficient": 0,
+            "Excellent": 0
+          }
+        }
+      },
+      "blandAltman": {
+        "meanDiff": 3.4,
+        "sd": 9.198,
+        "loa": [
+          -14.629,
+          21.429
+        ],
+        "slopeDiffOnMean": 0.252,
+        "rDiffMean": 0.692
+      },
+      "calibration": {
+        "maeRaw": 8.644,
+        "maeLinearLoo": 4.785,
+        "maeIsotonicLoo": 3.857,
+        "linearOnAll": {
+          "slope": 0.752,
+          "intercept": 12.528
+        }
+      }
+    }
+  },
+  "stability": {
+    "gpt-4o-mini A": {
+      "icc21": 0.996,
+      "meanSdAcrossRuns": 1.491,
+      "itemsChanged": 40,
+      "maxRange": 10,
+      "responseModels": []
+    },
+    "gpt-4o-mini B": {
+      "icc21": 0.999,
+      "meanSdAcrossRuns": 0.457,
+      "itemsChanged": 17,
+      "maxRange": 6,
+      "responseModels": []
+    },
+    "gpt-4o-mini C": {
+      "icc21": 0.998,
+      "meanSdAcrossRuns": 0.65,
+      "itemsChanged": 19,
+      "maxRange": 7,
+      "responseModels": []
+    },
+    "gpt-4o-mini D": {
+      "icc21": 0.988,
+      "meanSdAcrossRuns": 1.969,
+      "itemsChanged": 33,
+      "maxRange": 21,
+      "responseModels": []
+    },
+    "gpt-4o-mini E": {
+      "icc21": 0.994,
+      "meanSdAcrossRuns": 1.55,
+      "itemsChanged": 29,
+      "maxRange": 19,
+      "responseModels": [
+        "gpt-4o-mini-2024-07-18"
+      ]
+    },
+    "gpt-6.1-sol A": {
+      "icc21": 0.999,
+      "meanSdAcrossRuns": 0.78,
+      "itemsChanged": 36,
+      "maxRange": 6,
+      "responseModels": []
+    },
+    "gpt-6.1-sol C": {
+      "icc21": 0.998,
+      "meanSdAcrossRuns": 0.837,
+      "itemsChanged": 38,
+      "maxRange": 4,
+      "responseModels": []
+    },
+    "gpt-6-astra A": {
+      "icc21": 0.998,
+      "meanSdAcrossRuns": 0.93,
+      "itemsChanged": 39,
+      "maxRange": 6,
+      "responseModels": []
+    },
+    "qwen2.5-7b-ctx8k A": {
+      "icc21": 0.951,
+      "meanSdAcrossRuns": 4.211,
+      "itemsChanged": 44,
+      "maxRange": 20,
+      "responseModels": [
+        "qwen2.5-7b-ctx8k"
+      ]
+    },
+    "qwen2.5-7b-ctx8k E": {
+      "icc21": 0.995,
+      "meanSdAcrossRuns": 0.539,
+      "itemsChanged": 8,
+      "maxRange": 8,
+      "responseModels": [
+        "qwen2.5-7b-ctx8k"
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "label": "Phân tích từng tiêu chí + neo + T=0 (D) so với prompt gốc (A)",
+      "a": "gpt-4o-mini D (3-run mean)",
+      "b": "gpt-4o-mini A (3-run mean)",
+      "maeDelta": {
+        "delta": -1.059,
+        "ci": [
+          -3.415,
+          1.341
+        ],
+        "pTwoSided": 0.39
+      },
+      "rDelta": {
+        "delta": 0.036,
+        "ci": [
+          0.005,
+          0.076
+        ],
+        "pTwoSided": 0.027
+      },
+      "qwkDelta": {
+        "delta": 0.068,
+        "ci": [
+          0.007,
+          0.155
+        ],
+        "pTwoSided": 0.021
+      },
+      "williams": {
+        "rA": 0.946,
+        "rB": 0.909,
+        "rAB": 0.965,
+        "t": 2.756,
+        "df": 42,
+        "p": 0.009,
+        "pRaw": 0.008617815026626266
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 1,
+        "williamsP": 0.069,
+        "qwkP": 0.168
+      }
+    },
+    {
+      "label": "Thêm 3 ví dụ neo (C) so với T=0 (B)",
+      "a": "gpt-4o-mini C (3-run mean)",
+      "b": "gpt-4o-mini B (3-run mean)",
+      "maeDelta": {
+        "delta": -0.541,
+        "ci": [
+          -1.519,
+          0.437
+        ],
+        "pTwoSided": 0.294
+      },
+      "rDelta": {
+        "delta": 0.007,
+        "ci": [
+          -0.003,
+          0.019
+        ],
+        "pTwoSided": 0.167
+      },
+      "qwkDelta": {
+        "delta": -0.01,
+        "ci": [
+          -0.039,
+          0.013
+        ],
+        "pTwoSided": 0.43
+      },
+      "williams": {
+        "rA": 0.912,
+        "rB": 0.904,
+        "rAB": 0.994,
+        "t": 1.071,
+        "df": 42,
+        "p": 0.29,
+        "pRaw": 0.29006600213726375
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 1,
+        "williamsP": 0.87,
+        "qwkP": 1
+      }
+    },
+    {
+      "label": "Thêm phân tích từng tiêu chí (D) so với C",
+      "a": "gpt-4o-mini D (3-run mean)",
+      "b": "gpt-4o-mini C (3-run mean)",
+      "maeDelta": {
+        "delta": -0.385,
+        "ci": [
+          -2.837,
+          2.037
+        ],
+        "pTwoSided": 0.775
+      },
+      "rDelta": {
+        "delta": 0.034,
+        "ci": [
+          0.005,
+          0.075
+        ],
+        "pTwoSided": 0.023
+      },
+      "qwkDelta": {
+        "delta": 0.093,
+        "ci": [
+          0.029,
+          0.189
+        ],
+        "pTwoSided": 0.001
+      },
+      "williams": {
+        "rA": 0.946,
+        "rB": 0.912,
+        "rAB": 0.969,
+        "t": 2.742,
+        "df": 42,
+        "p": 0.009,
+        "pRaw": 0.00894325172422134
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 1,
+        "williamsP": 0.069,
+        "qwkP": 0.009
+      }
+    },
+    {
+      "label": "Bọc thẻ answer (E, cấu hình triển khai) so với D",
+      "a": "gpt-4o-mini E (3-run mean)",
+      "b": "gpt-4o-mini D (3-run mean)",
+      "maeDelta": {
+        "delta": 2.422,
+        "ci": [
+          0.889,
+          4.215
+        ],
+        "pTwoSided": 0.001
+      },
+      "rDelta": {
+        "delta": -0.017,
+        "ci": [
+          -0.055,
+          0.009
+        ],
+        "pTwoSided": 0.229
+      },
+      "qwkDelta": {
+        "delta": -0.038,
+        "ci": [
+          -0.098,
+          0
+        ],
+        "pTwoSided": 0.092
+      },
+      "williams": {
+        "rA": 0.929,
+        "rB": 0.946,
+        "rAB": 0.98,
+        "t": -1.679,
+        "df": 42,
+        "p": 0.101,
+        "pRaw": 0.10064847317626369
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 0.007,
+        "williamsP": 0.403,
+        "qwkP": 0.405
+      }
+    },
+    {
+      "label": "Ví dụ neo trên gpt-6.1-sol (C) so với A",
+      "a": "gpt-6.1-sol C (3-run mean)",
+      "b": "gpt-6.1-sol A (3-run mean)",
+      "maeDelta": {
+        "delta": -2.615,
+        "ci": [
+          -3.852,
+          -1.407
+        ],
+        "pTwoSided": 0
+      },
+      "rDelta": {
+        "delta": 0.021,
+        "ci": [
+          0.01,
+          0.039
+        ],
+        "pTwoSided": 0
+      },
+      "qwkDelta": {
+        "delta": 0.078,
+        "ci": [
+          0.005,
+          0.173
+        ],
+        "pTwoSided": 0.029
+      },
+      "williams": {
+        "rA": 0.923,
+        "rB": 0.902,
+        "rAB": 0.994,
+        "t": 3.49,
+        "df": 42,
+        "p": 0.001,
+        "pRaw": 0.0011489652077358273
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 0,
+        "williamsP": 0.01,
+        "qwkP": 0.203
+      }
+    },
+    {
+      "label": "GPT so với Gemini (lượt gốc)",
+      "a": "gpt-4o-mini (E1, P0)",
+      "b": "gemini-3.1-flash-lite (E1, P0)",
+      "maeDelta": {
+        "delta": -1.756,
+        "ci": [
+          -3.133,
+          -0.4
+        ],
+        "pTwoSided": 0.01
+      },
+      "rDelta": {
+        "delta": 0.005,
+        "ci": [
+          -0.011,
+          0.025
+        ],
+        "pTwoSided": 0.548
+      },
+      "qwkDelta": {
+        "delta": 0.045,
+        "ci": [
+          0,
+          0.106
+        ],
+        "pTwoSided": 0.053
+      },
+      "williams": {
+        "rA": 0.904,
+        "rB": 0.899,
+        "rAB": 0.987,
+        "t": 0.486,
+        "df": 42,
+        "p": 0.63,
+        "pRaw": 0.629752754470823
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 0.06,
+        "williamsP": 1,
+        "qwkP": 0.318
+      }
+    },
+    {
+      "label": "GPT so với bộ chấm heuristic",
+      "a": "gpt-4o-mini (E1, P0)",
+      "b": "heuristic",
+      "maeDelta": {
+        "delta": 1.367,
+        "ci": [
+          -1.398,
+          4.013
+        ],
+        "pTwoSided": 0.355
+      },
+      "rDelta": {
+        "delta": 0.004,
+        "ci": [
+          -0.042,
+          0.047
+        ],
+        "pTwoSided": 0.878
+      },
+      "qwkDelta": {
+        "delta": -0.022,
+        "ci": [
+          -0.107,
+          0.065
+        ],
+        "pTwoSided": 0.588
+      },
+      "williams": {
+        "rA": 0.904,
+        "rB": 0.9,
+        "rAB": 0.891,
+        "t": 0.14,
+        "df": 42,
+        "p": 0.889,
+        "pRaw": 0.889288608379152
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 1,
+        "williamsP": 1,
+        "qwkP": 1
+      }
+    },
+    {
+      "label": "Mô hình mở so với gpt-4o-mini (prompt gốc A)",
+      "a": "qwen2.5-7b-ctx8k A (3-run mean)",
+      "b": "gpt-4o-mini A (3-run mean)",
+      "maeDelta": {
+        "delta": -3.156,
+        "ci": [
+          -5.548,
+          -0.459
+        ],
+        "pTwoSided": 0.021
+      },
+      "rDelta": {
+        "delta": -0.034,
+        "ci": [
+          -0.084,
+          0
+        ],
+        "pTwoSided": 0.051
+      },
+      "qwkDelta": {
+        "delta": 0.008,
+        "ci": [
+          -0.074,
+          0.083
+        ],
+        "pTwoSided": 0.844
+      },
+      "williams": {
+        "rA": 0.875,
+        "rB": 0.909,
+        "rAB": 0.966,
+        "t": -2.044,
+        "df": 42,
+        "p": 0.047,
+        "pRaw": 0.04722846770304653
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 0.105,
+        "williamsP": 0.236,
+        "qwkP": 1
+      }
+    },
+    {
+      "label": "Mô hình mở so với gpt-4o-mini (cấu hình E)",
+      "a": "qwen2.5-7b-ctx8k E (3-run mean)",
+      "b": "gpt-4o-mini E (3-run mean)",
+      "maeDelta": {
+        "delta": -4.763,
+        "ci": [
+          -7.844,
+          -2.059
+        ],
+        "pTwoSided": 0
+      },
+      "rDelta": {
+        "delta": -0.058,
+        "ci": [
+          -0.132,
+          -0.001
+        ],
+        "pTwoSided": 0.049
+      },
+      "qwkDelta": {
+        "delta": -0.097,
+        "ci": [
+          -0.231,
+          0.007
+        ],
+        "pTwoSided": 0.081
+      },
+      "williams": {
+        "rA": 0.871,
+        "rB": 0.929,
+        "rAB": 0.916,
+        "t": -2.508,
+        "df": 42,
+        "p": 0.016,
+        "pRaw": 0.01609400223102318
+      },
+      "holm": {
+        "family": 9,
+        "maeP": 0,
+        "williamsP": 0.097,
+        "qwkP": 0.405
+      }
+    }
+  ],
+  "interRater": {
+    "overall": {
+      "n": 45,
+      "r": {
+        "value": 0.965,
+        "ci": [
+          0.935,
+          0.983
+        ]
+      },
+      "rho": {
+        "value": 0.947,
+        "ci": [
+          0.886,
+          0.974
+        ]
+      },
+      "mae": {
+        "value": 8.644,
+        "ci": [
+          7.378,
+          9.978
+        ]
+      },
+      "qwk": {
+        "value": 0.848,
+        "ci": [
+          0.784,
+          0.89
+        ]
+      },
+      "bias": {
+        "value": 3.4,
+        "ci": [
+          0.689,
+          6.022
+        ]
+      },
+      "icc": {
+        "value": 0.929,
+        "ci": [
+          0.883,
+          0.952
+        ]
+      }
+    },
+    "tiers": {
+      "tot": {
+        "n": 18,
+        "meanRater1": 82.9,
+        "meanRater2": 88,
+        "diff2minus1": 5.1
+      },
+      "trung_binh": {
+        "n": 18,
+        "meanRater1": 57.7,
+        "meanRater2": 66.2,
+        "diff2minus1": 8.6
+      },
+      "kem": {
+        "n": 9,
+        "meanRater1": 23.4,
+        "meanRater2": 13.1,
+        "diff2minus1": -10.3
+      }
+    },
+    "criteria": {
+      "scoreKnowledge": {
+        "r": 0.957,
+        "mae": 2.311,
+        "qwk4": 0.935
+      },
+      "scoreLogic": {
+        "r": 0.957,
+        "mae": 1.978,
+        "qwk4": 0.919
+      },
+      "scoreCommunication": {
+        "r": 0.959,
+        "mae": 1.733,
+        "qwk4": 0.863
+      },
+      "scoreConfidence": {
+        "r": 0.957,
+        "mae": 1.622,
+        "qwk4": 0.851
+      },
+      "scorePractical": {
+        "r": 0.959,
+        "mae": 1.4,
+        "qwk4": 0.92
+      }
+    },
+    "largeDisagreements": [
+      {
+        "id": "BE-BEH-04",
+        "tier": "trung_binh",
+        "rater1": 63,
+        "rater2": 79
+      },
+      {
+        "id": "DA-BEH-04",
+        "tier": "trung_binh",
+        "rater1": 62,
+        "rater2": 84
+      },
+      {
+        "id": "DA-TECH-04",
+        "tier": "trung_binh",
+        "rater1": 61,
+        "rater2": 78
+      },
+      {
+        "id": "FE-BEH-04",
+        "tier": "trung_binh",
+        "rater1": 64,
+        "rater2": 82
+      }
+    ]
+  },
+  "topDeviations": [
+    {
+      "id": "DA-BEH-03",
+      "tier": "trung_binh",
+      "ref": 55,
+      "gpt": 85,
+      "diff": 30,
+      "answerWords": 82,
+      "criterionDiff": {
+        "scoreKnowledge": 8,
+        "scoreLogic": 7,
+        "scoreCommunication": 6,
+        "scoreConfidence": 5,
+        "scorePractical": 4
+      }
+    },
+    {
+      "id": "FE-BEH-03",
+      "tier": "trung_binh",
+      "ref": 56,
+      "gpt": 85,
+      "diff": 29,
+      "answerWords": 85,
+      "criterionDiff": {
+        "scoreKnowledge": 8,
+        "scoreLogic": 5,
+        "scoreCommunication": 6,
+        "scoreConfidence": 3,
+        "scorePractical": 7
+      }
+    },
+    {
+      "id": "FE-TECH-04",
+      "tier": "trung_binh",
+      "ref": 59,
+      "gpt": 88,
+      "diff": 29,
+      "answerWords": 84,
+      "criterionDiff": {
+        "scoreKnowledge": 11,
+        "scoreLogic": 6,
+        "scoreCommunication": 5,
+        "scoreConfidence": 3,
+        "scorePractical": 4
+      }
+    },
+    {
+      "id": "DA-HR-04",
+      "tier": "trung_binh",
+      "ref": 53,
+      "gpt": 80,
+      "diff": 27,
+      "answerWords": 75,
+      "criterionDiff": {
+        "scoreKnowledge": 9,
+        "scoreLogic": 5,
+        "scoreCommunication": 6,
+        "scoreConfidence": 4,
+        "scorePractical": 3
+      }
+    },
+    {
+      "id": "DA-TECH-03",
+      "tier": "trung_binh",
+      "ref": 57,
+      "gpt": 84,
+      "diff": 27,
+      "answerWords": 88,
+      "criterionDiff": {
+        "scoreKnowledge": 11,
+        "scoreLogic": 6,
+        "scoreCommunication": 4,
+        "scoreConfidence": 3,
+        "scorePractical": 3
+      }
+    }
+  ],
+  "variantCost": {
+    "gpt-4o-mini A": {
+      "latencyMeanMs": 1787,
+      "latencyMedianMs": 1696,
+      "tokensIn": 1108,
+      "tokensOut": 115,
+      "usdPer1000Calls": 0.235
+    },
+    "gpt-4o-mini B": {
+      "latencyMeanMs": 1775,
+      "latencyMedianMs": 1715,
+      "tokensIn": 1108,
+      "tokensOut": 114,
+      "usdPer1000Calls": 0.235
+    },
+    "gpt-4o-mini C": {
+      "latencyMeanMs": 1807,
+      "latencyMedianMs": 1734,
+      "tokensIn": 1799,
+      "tokensOut": 116,
+      "usdPer1000Calls": 0.339
+    },
+    "gpt-4o-mini D": {
+      "latencyMeanMs": 2737,
+      "latencyMedianMs": 2667,
+      "tokensIn": 1864,
+      "tokensOut": 231,
+      "usdPer1000Calls": 0.418
+    },
+    "gpt-4o-mini E": {
+      "latencyMeanMs": 3915,
+      "latencyMedianMs": 3762,
+      "tokensIn": 1953,
+      "tokensOut": 225,
+      "usdPer1000Calls": 0.428
+    },
+    "gpt-6.1-sol A": {
+      "latencyMeanMs": 6515,
+      "latencyMedianMs": 6469,
+      "tokensIn": 1107,
+      "tokensOut": 250,
+      "usdPer1000Calls": 4.719
+    },
+    "gpt-6.1-sol C": {
+      "latencyMeanMs": 6697,
+      "latencyMedianMs": 6717,
+      "tokensIn": 1798,
+      "tokensOut": 254,
+      "usdPer1000Calls": 6.14
+    },
+    "gpt-6-astra A": {
+      "latencyMeanMs": 9789,
+      "latencyMedianMs": 9445,
+      "tokensIn": 1107,
+      "tokensOut": 259,
+      "usdPer1000Calls": 24.037
+    },
+    "qwen2.5-7b-ctx8k A": {
+      "latencyMeanMs": 3511,
+      "latencyMedianMs": 2991,
+      "tokensIn": 1120,
+      "tokensOut": 151,
+      "usdPer1000Calls": 0
+    },
+    "qwen2.5-7b-ctx8k E": {
+      "latencyMeanMs": 3882,
+      "latencyMedianMs": 3711,
+      "tokensIn": 1993,
+      "tokensOut": 190,
+      "usdPer1000Calls": 0
+    }
+  },
+  "realAnswers": null,
+  "sus": null
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 512" role="img" aria-label="Phỏng vấn thử bằng AI">
+  <rect width="512" height="512" rx="112" fill="#115e59"/>
+  <path d="M132 118h248a44 44 0 0 1 44 44v156a44 44 0 0 1-44 44H236l-78 66a10 10 0 0 1-16.5-7.6V362H132a44 44 0 0 1-44-44V162a44 44 0 0 1 44-44z" fill="#ffffff"/>
+  <rect x="156" y="252" width="44" height="62" rx="12" fill="#5eead4"/>
+  <rect x="222" y="212" width="44" height="102" rx="12" fill="#0f766e"/>
+  <rect x="288" y="168" width="44" height="146" rx="12" fill="#115e59"/>
+  <path d="M398 62c5 26 14 35 40 40-26 5-35 14-40 40-5-26-14-35-40-40 26-5 35-14 40-40z" fill="#5eead4"/>
+  <text x="580" y="236" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" font-size="132" font-weight="800" fill="#042f2e">Phỏng vấn thử</text>
+  <text x="584" y="372" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" font-size="92" font-weight="600" fill="#0f766e">bằng AI</text>
+</svg>

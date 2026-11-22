@@ -1,0 +1,50 @@
+{
+  "model": "gpt-6-astra",
+  "soLanLap": 3,
+  "thamChieu": {
+    "tot": 82.9,
+    "trung_binh": 57.7,
+    "kem": 23.4,
+    "toanBo": 60.9
+  },
+  "cauHinh": [
+    {
+      "cauHinh": "A",
+      "label": "A. Gốc, temperature 0,7",
+      "options": {
+        "temperature": 0.7,
+        "fewShot": false,
+        "reasoning": false,
+        "wrapAnswer": false
+      },
+      "soLoiGoi": 135,
+      "r": 0.9,
+      "rho": 0.837,
+      "mae": 10.467,
+      "kappa": 0.728,
+      "rTrungBinhBaLan": 0.901,
+      "maeTrungBinhBaLan": 10.437,
+      "diemNhom": {
+        "tot": 85.4,
+        "trung_binh": 78.9,
+        "kem": 20.3
+      },
+      "maeNhom": {
+        "tot": 3.2,
+        "trung_binh": 21.2,
+        "kem": 3.3
+      },
+      "diemToanBo": 69.8,
+      "sdGiuaCacLan": 0.93,
+      "bienDoLonNhat": 6,
+      "soMauDoiDiem": 39,
+      "icc": 0.998,
+      "doTreTrungBinhMs": 9789,
+      "doTreTrungViMs": 9445,
+      "tokenVao": 1107,
+      "tokenRa": 259,
+      "chiPhiMoiLoiGoiUsd": 0.024037,
+      "chiPhiNghinLoiGoiUsd": 24.037
+    }
+  ]
+}

@@ -109,6 +109,8 @@ model Evaluation {
   scorePractical      Float    @map("score_practical")
   total               Float
   feedback            String   @db.Text
+  scoredBy            String?  @map("scored_by")
+  isFallback          Boolean  @default(false) @map("is_fallback")
   createdAt           DateTime @default(now()) @map("created_at")
 
   answer Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)

@@ -1,0 +1,52 @@
+{
+  "llm": {
+    "r": 0.904,
+    "ciLow": 0.836,
+    "ciHigh": 0.944,
+    "bias": 8.8,
+    "mae": 12.711,
+    "maeCalibrated": 8.747,
+    "withinGroup": {
+      "tot": {
+        "n": 18,
+        "r": 0.554,
+        "bias": 4.8
+      },
+      "trung_binh": {
+        "n": 18,
+        "r": 0.658,
+        "bias": 22
+      },
+      "kem": {
+        "n": 9,
+        "r": 0.221,
+        "bias": -9.6
+      }
+    }
+  },
+  "mock": {
+    "r": 0.9,
+    "ciLow": 0.827,
+    "ciHigh": 0.948,
+    "bias": 8.7,
+    "mae": 11.344,
+    "maeCalibrated": 8.014,
+    "withinGroup": {
+      "tot": {
+        "n": 18,
+        "r": 0.171,
+        "bias": 0.3
+      },
+      "trung_binh": {
+        "n": 18,
+        "r": 0.655,
+        "bias": 13.1
+      },
+      "kem": {
+        "n": 9,
+        "r": -0.256,
+        "bias": 16.7
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:5173';
+const FRONTEND_PORT = new URL(BASE_URL).port || '5173';
 
 export default defineConfig({
   testDir: './e2e',
@@ -25,7 +26,7 @@ export default defineConfig({
       timeout: 60000,
     },
     {
-      command: 'npm run dev -- --port 5173 --strictPort',
+      command: `npm run dev -- --port ${FRONTEND_PORT} --strictPort`,
       url: BASE_URL,
       reuseExistingServer: true,
       timeout: 60000,

@@ -1,0 +1,88 @@
+{
+  "model": "qwen2.5-7b-ctx8k",
+  "soLanLap": 3,
+  "thamChieu": {
+    "tot": 82.9,
+    "trung_binh": 57.7,
+    "kem": 23.4,
+    "toanBo": 60.9
+  },
+  "cauHinh": [
+    {
+      "cauHinh": "A",
+      "label": "A. Gốc, temperature 0,7",
+      "options": {
+        "temperature": 0.7,
+        "fewShot": false,
+        "reasoning": false,
+        "wrapAnswer": false
+      },
+      "soLoiGoi": 135,
+      "r": 0.862,
+      "rho": 0.735,
+      "mae": 9.444,
+      "kappa": 0.759,
+      "rTrungBinhBaLan": 0.875,
+      "maeTrungBinhBaLan": 9.178,
+      "diemNhom": {
+        "tot": 77,
+        "trung_binh": 70.3,
+        "kem": 20.4
+      },
+      "maeNhom": {
+        "tot": 7.3,
+        "trung_binh": 12.7,
+        "kem": 5.9
+      },
+      "diemToanBo": 63,
+      "sdGiuaCacLan": 4.211,
+      "bienDoLonNhat": 20,
+      "soMauDoiDiem": 44,
+      "icc": 0.951,
+      "doTreTrungBinhMs": 3511,
+      "doTreTrungViMs": 2991,
+      "tokenVao": 1120,
+      "tokenRa": 151,
+      "chiPhiMoiLoiGoiUsd": 0,
+      "chiPhiNghinLoiGoiUsd": 0
+    },
+    {
+      "cauHinh": "E",
+      "label": "E. D + bọc thẻ answer (mặc định)",
+      "options": {
+        "temperature": 0,
+        "fewShot": true,
+        "reasoning": true,
+        "wrapAnswer": true
+      },
+      "soLoiGoi": 135,
+      "r": 0.87,
+      "rho": 0.745,
+      "mae": 8.948,
+      "kappa": 0.688,
+      "rTrungBinhBaLan": 0.871,
+      "maeTrungBinhBaLan": 8.933,
+      "diemNhom": {
+        "tot": 70.6,
+        "trung_binh": 64,
+        "kem": 25
+      },
+      "maeNhom": {
+        "tot": 12.6,
+        "trung_binh": 8.1,
+        "kem": 3.1
+      },
+      "diemToanBo": 58.8,
+      "sdGiuaCacLan": 0.539,
+      "bienDoLonNhat": 8,
+      "soMauDoiDiem": 8,
+      "icc": 0.995,
+      "doTreTrungBinhMs": 3882,
+      "doTreTrungViMs": 3711,
+      "tokenVao": 1993,
+      "tokenRa": 190,
+      "chiPhiMoiLoiGoiUsd": 0,
+      "chiPhiNghinLoiGoiUsd": 0
+    }
+  ]
+}

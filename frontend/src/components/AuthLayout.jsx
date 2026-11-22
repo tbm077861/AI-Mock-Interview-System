@@ -1,4 +1,4 @@
-import { BrandMark, Icon } from './ui.jsx';
+﻿import { BrandMark, Icon } from './ui.jsx';
 
 const features = [
   {
@@ -23,7 +23,7 @@ export default function AuthLayout({ children }) {
     <div className="min-h-screen lg:grid lg:grid-cols-[5fr_7fr]">
       <aside className="hidden flex-col justify-between bg-brand-700 p-12 text-white lg:flex">
         <div className="flex items-center gap-3">
-          <BrandMark className="h-10 w-10 bg-white/10" iconClassName="h-5 w-5" />
+          <BrandMark className="h-10 w-10 bg-white/10" iconClassName="h-7 w-7" />
           <span className="font-display text-lg font-bold">Phỏng vấn thử bằng AI</span>
         </div>
 

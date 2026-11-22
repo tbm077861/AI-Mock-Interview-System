@@ -13,7 +13,15 @@
     "test:api": "node src/tests/apiFlow.test.js",
     "test:admin": "node src/tests/adminFlow.test.js",
     "test:fallback": "node src/tests/fallback.test.js",
-    "test:fixes": "node src/tests/fixesFlow.test.js"
+    "test:fixes": "node src/tests/fixesFlow.test.js",
+    "test:security": "node src/tests/securityConfig.test.js",
+    "exp:phantich": "node experiments/phan_tich.mjs",
+    "exp:bienthe": "node experiments/thu_nghiem_prompt.mjs && node experiments/phan_tich_bien_the.mjs",
+    "exp:doben": "node experiments/kiem_tra_do_ben.mjs && node experiments/phan_tich_do_ben.mjs",
+    "exp:hoidon": "node experiments/hoi_don_gpt.mjs",
+    "exp:phieucham": "node experiments/xuat_phieu_cham_mu.mjs",
+    "exp:nguoicham": "node experiments/phan_tich_nguoi_cham.mjs",
+    "exp:banghi": "node experiments/xuat_ban_ghi.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

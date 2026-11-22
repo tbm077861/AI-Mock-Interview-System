@@ -26,6 +26,7 @@ const answer = 'Đầu tiên tôi phân tích truy vấn chậm, sau đó đánh
 const evaluation = await llmProvider.evaluateAnswer({ question: 'Vì sao cần đánh index?', answer, session });
 check('evaluateAnswer vẫn trả về điểm khi LLM lỗi', typeof evaluation.total === 'number' && evaluation.total > 0);
 check('điểm đủ 5 tiêu chí và nằm trong khoảng cho phép', CRITERIA.every((c) => evaluation[c.key] >= 0 && evaluation[c.key] <= c.max));
+check('điểm dự phòng được đánh dấu isFallback và ghi bộ chấm mock', evaluation.isFallback === true && evaluation.scoredBy === 'mock');
 check('có log "[ai] evaluateAnswer ... dùng mock thay thế"', warnings.some((w) => w.includes('[ai] evaluateAnswer') && w.includes('dùng mock thay thế')));
 
 const next = await llmProvider.generateNextQuestion({ session, history: [{ content: 'Vì sao cần đánh index?', answer }] });

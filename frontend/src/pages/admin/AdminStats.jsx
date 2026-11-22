@@ -111,6 +111,7 @@ export default function AdminStats() {
             [
               stats.totalSessions ? `${Math.round((stats.finishedSessions / stats.totalSessions) * 100)}% tổng số buổi` : null,
               stats.totalAnswers != null ? `${stats.totalAnswers} câu đã trả lời` : null,
+              stats.fallbackEvaluations != null ? `${stats.fallbackEvaluations} câu chấm dự phòng` : null,
             ].filter(Boolean).join(' · ') || undefined
           }
         />

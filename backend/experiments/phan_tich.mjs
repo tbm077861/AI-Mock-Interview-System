@@ -2,89 +2,14 @@ import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { CRITERIA } from '../src/ai/constants.js';
 import { readArgs, resolveRun, RUNS, EXPERIMENTS_DIR, TESTSET_PATH } from './thamso.mjs';
+import {
+  mean, pearson, spearman, mae, meanBias, weightedKappaQuadratic, r3, r1,
+  bootstrapInterval, leaveOneOutCalibratedMae,
+} from './thongke.mjs';
 
 const QUALITIES = ['tot', 'trung_binh', 'kem'];
 const QUALITY_LABELS = { tot: 'Tốt', trung_binh: 'Trung bình', kem: 'Kém' };
 const BAND_LABELS = '[0;20], (20;40], (40;60], (60;80], (80;100]';
-
-function mean(xs) {
-  return xs.reduce((s, v) => s + v, 0) / xs.length;
-}
-
-function pearson(xs, ys) {
-  const n = xs.length;
-  const mx = mean(xs);
-  const my = mean(ys);
-  let num = 0;
-  let dx = 0;
-  let dy = 0;
-  for (let i = 0; i < n; i++) {
-    num += (xs[i] - mx) * (ys[i] - my);
-    dx += (xs[i] - mx) ** 2;
-    dy += (ys[i] - my) ** 2;
-  }
-  if (dx === 0 || dy === 0) return 0;
-  return num / Math.sqrt(dx * dy);
-}
-
-function averageRanks(values) {
-  const order = values.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
-  const ranks = Array(values.length);
-  let i = 0;
-  while (i < order.length) {
-    let j = i;
-    while (j + 1 < order.length && order[j + 1][0] === order[i][0]) j++;
-    const rank = (i + j) / 2 + 1;
-    for (let k = i; k <= j; k++) ranks[order[k][1]] = rank;
-    i = j + 1;
-  }
-  return ranks;
-}
-
-function spearman(xs, ys) {
-  return pearson(averageRanks(xs), averageRanks(ys));
-}
-
-function mae(xs, ys) {
-  return xs.reduce((s, v, i) => s + Math.abs(v - ys[i]), 0) / xs.length;
-}
-
-function toBand(total) {
-  if (total <= 20) return 0;
-  if (total <= 40) return 1;
-  if (total <= 60) return 2;
-  if (total <= 80) return 3;
-  return 4;
-}
-
-function weightedKappaQuadratic(xs, ys) {
-  const K = 5;
-  const n = xs.length;
-  const observed = Array.from({ length: K }, () => Array(K).fill(0));
-  for (let i = 0; i < n; i++) observed[toBand(xs[i])][toBand(ys[i])]++;
-  const rowSum = observed.map((row) => row.reduce((s, v) => s + v, 0));
-  const colSum = Array(K).fill(0);
-  for (let i = 0; i < K; i++) for (let j = 0; j < K; j++) colSum[j] += observed[i][j];
-  let numer = 0;
-  let denom = 0;
-  for (let i = 0; i < K; i++) {
-    for (let j = 0; j < K; j++) {
-      const w = ((i - j) ** 2) / ((K - 1) ** 2);
-      numer += w * observed[i][j];
-      denom += w * (rowSum[i] * colSum[j]) / n;
-    }
-  }
-  if (denom === 0) return 1;
-  return 1 - numer / denom;
-}
-
-function r3(v) {
-  return Math.round(v * 1000) / 1000;
-}
-
-function r1(v) {
-  return Math.round(v * 10) / 10;
-}
 
 function comparePair(results, keyA, keyB) {
   const totalsA = results.map((r) => r[keyA].total);
@@ -138,6 +63,54 @@ function pairTable(name, stats) {
     const s = stats.perCriterion[c.key];
     lines.push(`| ${c.label} (${c.key}, tối đa ${c.max}) | ${s.r} | ${s.mae} |`);
   }
+  lines.push('');
+  return lines.join('\n');
+}
+
+function extendedStats(results, key) {
+  const xs = results.map((r) => r[key].total);
+  const ys = results.map((r) => r.reference.total);
+  const ci = bootstrapInterval(xs, ys, pearson);
+  const withinGroup = {};
+  for (const q of QUALITIES) {
+    const subset = results.filter((r) => r.quality === q);
+    withinGroup[q] = {
+      n: subset.length,
+      r: r3(pearson(subset.map((r) => r[key].total), subset.map((r) => r.reference.total))),
+      bias: r1(meanBias(subset.map((r) => r[key].total), subset.map((r) => r.reference.total))),
+    };
+  }
+  return {
+    r: r3(pearson(xs, ys)),
+    ciLow: r3(ci.low),
+    ciHigh: r3(ci.high),
+    bias: r1(meanBias(xs, ys)),
+    mae: r3(mae(xs, ys)),
+    maeCalibrated: r3(leaveOneOutCalibratedMae(xs, ys)),
+    withinGroup,
+  };
+}
+
+function extendedSection(label, llm, mock) {
+  const lines = [];
+  lines.push('## 6. Khoảng tin cậy bootstrap, tương quan trong từng nhóm và hiệu chỉnh tuyến tính');
+  lines.push('');
+  lines.push('- Khoảng tin cậy 95% của Pearson r: bootstrap phân vị, 2000 lần lấy mẫu lại có hoàn lại, hạt giống 20261010.');
+  lines.push('- MAE sau hiệu chỉnh: hồi quy tuyến tính điểm tham chiếu theo điểm bộ chấm, đánh giá bằng kiểm định chéo leave-one-out.');
+  lines.push('');
+  lines.push(`| Chỉ số | ${label} | Mock |`);
+  lines.push('|---|---|---|');
+  lines.push(`| Pearson r (45 mẫu) | ${llm.r} | ${mock.r} |`);
+  lines.push(`| Khoảng tin cậy 95% của r | [${llm.ciLow}; ${llm.ciHigh}] | [${mock.ciLow}; ${mock.ciHigh}] |`);
+  for (const q of QUALITIES) {
+    lines.push(`| r trong nhóm ${QUALITY_LABELS[q]} (${llm.withinGroup[q].n} mẫu) | ${llm.withinGroup[q].r} | ${mock.withinGroup[q].r} |`);
+  }
+  for (const q of QUALITIES) {
+    lines.push(`| Độ lệch trung bình nhóm ${QUALITY_LABELS[q]} | ${llm.withinGroup[q].bias} | ${mock.withinGroup[q].bias} |`);
+  }
+  lines.push(`| Độ lệch trung bình so với tham chiếu | ${llm.bias} | ${mock.bias} |`);
+  lines.push(`| MAE gốc | ${llm.mae} | ${mock.mae} |`);
+  lines.push(`| MAE sau hiệu chỉnh tuyến tính (leave-one-out) | ${llm.maeCalibrated} | ${mock.maeCalibrated} |`);
   lines.push('');
   return lines.join('\n');
 }
@@ -229,7 +202,11 @@ function analyzeRun(run) {
     md.push('');
   }
 
+  const extended = { llm: extendedStats(results, key), mock: extendedStats(results, 'mock') };
+  md.push(extendedSection(label, extended.llm, extended.mock));
+
   writeFileSync(run.reportPath, md.join('\n'), 'utf8');
+  writeFileSync(join(run.dir, 'phan_tich_bo_sung.json'), JSON.stringify(extended, null, 2), 'utf8');
 
   const criteriaCols = CRITERIA.map((c) => c.key);
   const sources = ['reference', key, 'mock'];
@@ -245,7 +222,7 @@ function analyzeRun(run) {
 
   console.log(`Đã ghi ${run.reportPath}`);
   console.log(`Đã ghi ${run.csvPath}`);
-  return { run, results, llmVsRef, mockVsRef, llmVsMock };
+  return { run, results, llmVsRef, mockVsRef, llmVsMock, extended };
 }
 
 function writeCombinedReport(analyses) {
@@ -262,6 +239,22 @@ function writeCombinedReport(analyses) {
   md.push('');
   md.push('Ghi chú: mock là heuristic tất định nên cho cùng một điểm ở mọi lượt chạy.');
   md.push('');
+  const between = {};
+  if (analyses.length === 2) {
+    const [a, b] = analyses;
+    const byId = new Map(b.results.map((r) => [r.itemId, r]));
+    const xs = a.results.map((r) => r[a.run.key].total);
+    const ys = a.results.map((r) => byId.get(r.itemId)[b.run.key].total);
+    between.r = r3(pearson(xs, ys));
+    between.mae = r3(mae(xs, ys));
+    md.push(`Tương quan giữa điểm ${a.run.label} và ${b.run.label} trên cùng 45 mẫu: r = ${between.r}, MAE = ${between.mae}.`);
+    md.push('');
+  }
+  writeFileSync(join(EXPERIMENTS_DIR, 'so_sanh_bo_cham.json'), JSON.stringify({
+    between,
+    runs: Object.fromEntries(analyses.map((a) => [a.run.name, { tong: a.llmVsRef, boSung: a.extended.llm }])),
+    mock: { tong: mockRef, boSung: analyses[0].extended.mock },
+  }, null, 2), 'utf8');
   const path = join(EXPERIMENTS_DIR, 'SO_SANH_BO_CHAM.md');
   writeFileSync(path, md.join('\n'), 'utf8');
   console.log(`Đã ghi ${path}`);

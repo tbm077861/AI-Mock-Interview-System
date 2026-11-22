@@ -7,3 +7,5 @@
 | Mock (heuristic) | chấm lại offline | 0.9 | 0.837 | 11.344 | 0.762 | 69.6 |
 
 Ghi chú: mock là heuristic tất định nên cho cùng một điểm ở mọi lượt chạy.
+
+Tương quan giữa điểm GPT và Gemini trên cùng 45 mẫu: r = 0.987, MAE = 3.889.

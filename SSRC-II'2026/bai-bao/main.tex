@@ -1,0 +1,387 @@
+% Bản thảo bài báo SSRC-II'2026 (biên dịch bằng Tectonic hoặc XeLaTeX trên Overleaf)
+%   tectonic main.tex
+% Số liệu: SSRC-II'2026/phan-tich/ket-qua/so_lieu_bai_bao.json (sinh bởi phan_tich_bai_bao.mjs).
+% Bảng IV--VII được sinh tự động vào bang/*.tex bởi phan-tich/xuat_bang_latex.py; hình bởi ve_hinh_bai_bao.py.
+\documentclass[journal,letterpaper]{IEEEtran}
+\usepackage[letterpaper,top=0.7in,bottom=0.7in,left=0.65in,right=0.65in,columnsep=0.2in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{cite}
+\usepackage{url}
+
+% Email sinh viên và ngày nộp bài
+\newcommand{\emailMinh}{22678911.minh@student.iuh.edu.vn}
+\newcommand{\ngayNop}{November 22, 2026}
+% Email của Cô (tác giả liên hệ), lấy từ bản góp ý của Cô
+\newcommand{\emailThanh}{lethivinhthanh@iuh.edu.vn}
+% Chức danh và số năm kinh nghiệm phỏng vấn của người chấm 2 (không ghi tên)
+\newcommand{\raterTwo}{an AI software engineer with seven years of interviewing experience}
+% \input bình thường gây lỗi "Misplaced \noalign" trong tabular; dùng lệnh input nguyên thủy của TeX
+\makeatletter
+\newcommand{\inputrows}[1]{\@@input #1 }
+\makeatother
+
+\newcommand{\lvEx}{\textit{Excellent}}
+\newcommand{\lvPr}{\textit{Proficient}}
+\newcommand{\lvBa}{\textit{Basic}}
+\newcommand{\lvWe}{\textit{Weak}}
+\renewcommand{\arraystretch}{1.12}
+
+\markboth{STUDENT SCIENTIFIC RESEARCH COMMUNICATION, VOLUME II, 2026}{STUDENT SCIENTIFIC RESEARCH COMMUNICATION, VOLUME II, 2026}
+
+\begin{document}
+
+\title{Rubric-Anchored LLM-as-a-Judge for Vietnamese Mock Interviews: Agreement, Stability, and the Mid-Range Score Gap}
+
+\author{Tran~Binh~Minh and Le~Thi~Vinh~Thanh$^{\ast}$\\
+{\normalsize $^{\ast}$Corresponding author: \emailThanh}%
+\thanks{Manuscript received \ngayNop.}%
+\thanks{Tran Binh Minh (e-mail: \emailMinh) is with the Faculty of Information Technology, Industrial University of Ho Chi Minh City, Ho Chi Minh City, Vietnam.}%
+\thanks{Le Thi Vinh Thanh is with the Faculty of Information Technology, Industrial University of Ho Chi Minh City, Ho Chi Minh City, Vietnam ($^{\ast}$corresponding author, e-mail: \emailThanh).}}
+
+\maketitle
+
+\begin{abstract}
+Mock interview platforms increasingly use large language models to score candidate answers, yet their reliability has rarely been measured for Vietnamese. We study rubric-anchored scoring of Vietnamese job interview answers with a five-criterion, four-level behaviorally anchored rubric on a 100-point scale. A curated set of 45 answers, stratified into good, average and poor quality, was scored by two human raters, by four commercial language models, by one open-weight model run locally and by a surface-feature heuristic. The two raters agree closely (intraclass correlation 0.929). Against the first rater, the main model reaches a Pearson correlation of 0.904, but the heuristic reaches 0.900, and correlations within quality tiers drop to between 0.22 and 0.66. Under the original prompt, the commercial models score average-tier answers 20 to 24 points above the first rater and 12 to 15 points above the second, and most of their criterion scores for these answers reach the top rubric level. We call this pattern the mid-range score gap. A per-criterion evidence step narrows the gap without significantly reducing mean absolute error, and adding a defense against prompt injection, as in the deployed configuration, raises that error from 11.6 to 13.7 points. The open-weight model shows a smaller gap, but it compresses the score range and correlates less with both raters. Repeated runs are highly consistent, and leave-one-out isotonic calibration lowers the main model's error from 12.7 to 6.8 points on this stratified set. We discuss implications for reporting and deploying language-model judges.
+\end{abstract}
+
+\renewcommand{\abstractname}{Tóm tắt}
+\begin{abstract}
+Các nền tảng phỏng vấn thử ngày càng dùng mô hình ngôn ngữ lớn để chấm điểm câu trả lời của ứng viên, nhưng độ tin cậy của cách chấm này đối với tiếng Việt hầu như chưa được đo. Bài báo nghiên cứu việc chấm câu trả lời phỏng vấn tiếng Việt theo rubric neo hành vi gồm năm tiêu chí, bốn mức, thang 100 điểm. Bộ 45 câu trả lời soạn sẵn, phân tầng theo chất lượng tốt, trung bình và kém, được chấm bởi hai người chấm, bốn mô hình ngôn ngữ thương mại, một mô hình mã nguồn mở chạy cục bộ và một bộ chấm dựa trên đặc trưng bề mặt. Hai người chấm đồng thuận cao (hệ số tương quan nội lớp 0,929). So với người chấm thứ nhất, mô hình chính đạt hệ số tương quan Pearson 0,904, nhưng bộ chấm đặc trưng bề mặt cũng đạt 0,900, còn tương quan trong từng nhóm chất lượng chỉ từ 0,22 đến 0,66. Với prompt gốc, các mô hình thương mại chấm nhóm trung bình cao hơn người chấm thứ nhất từ 20 đến 24 điểm và cao hơn người chấm thứ hai từ 12 đến 15 điểm, và phần lớn điểm tiêu chí của các câu này rơi vào mức cao nhất của rubric. Chúng tôi gọi hiện tượng này là khoảng chênh ở nhóm giữa. Bước phân tích bằng chứng theo từng tiêu chí thu hẹp khoảng chênh nhưng không làm sai số tuyệt đối trung bình giảm có ý nghĩa thống kê, còn việc thêm cơ chế chống chèn lệnh (prompt injection) như ở cấu hình đang triển khai làm sai số này tăng từ 11,6 lên 13,7 điểm. Mô hình mã nguồn mở có khoảng chênh nhỏ hơn, nhưng dồn điểm về giữa và tương quan với cả hai người chấm thấp hơn. Các lần chấm lặp rất nhất quán, và hiệu chỉnh bằng hồi quy đơn điệu (isotonic regression), đánh giá bằng kiểm chứng chéo bỏ một mẫu (leave-one-out), giảm sai số của mô hình chính từ 12,7 xuống 6,8 điểm trên bộ dữ liệu phân tầng này. Bài báo thảo luận ý nghĩa của các kết quả này đối với việc báo cáo và triển khai mô hình ngôn ngữ làm giám khảo.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Automated interview assessment, educational technology, large language models, LLM-as-a-judge, rubric-based scoring, score calibration, Vietnamese.
+\end{IEEEkeywords}
+
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\begin{IEEEkeywords}
+Đánh giá phỏng vấn tự động, công nghệ giáo dục, mô hình ngôn ngữ lớn, LLM làm giám khảo, chấm điểm theo rubric, hiệu chỉnh điểm, tiếng Việt.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{P}{ractising} job interviews with timely, specific feedback is valuable but scarce for many students. In a needs survey that we conducted with 45 information technology students at our university (a convenience sample of voluntary respondents, mostly final-year students), 77.8\% reported lacking opportunities to practise interviews before applying for internships or jobs, and 82.2\% considered quantitative, per-criterion scoring by an AI system useful. Mock interview systems built on large language models (LLMs) can offer such practice at low cost, and recent systems already use LLMs to simulate interviews and to generate feedback or assessments~\cite{daryanto2025conversate,yazdani2025zara,yuksel2026agentic}. When such a system shows a score, however, the score is only useful if it agrees with how a human interviewer would judge the same answer.
+
+Using LLMs as judges is now common in natural language generation research. G-Eval and MT-Bench report strong agreement between GPT-4 and human judgments in English~\cite{liu2023geval,zheng2023mtbench}, and LLMs have been studied as substitutes for human evaluation~\cite{chiang2023can} and as rubric-conditioned evaluators~\cite{kim2024prometheus}. The same literature documents systematic biases: sensitivity to the order of candidate responses~\cite{wang2024fair}, a preference for longer responses~\cite{zheng2023mtbench,saito2023verbosity}, and penalties for hedging language in hiring evaluations~\cite{kharchenko2025shibboleth}.
+
+Two gaps motivate this study. First, there is little evidence on LLM judges for Vietnamese, a language with fewer evaluation resources~\cite{nguyen2024villm}, and for interview answers, which mix technical knowledge with communication and personal experience; the LLM-based interview systems above~\cite{daryanto2025conversate,yazdani2025zara} do not report how their scores agree with human raters. Second, agreement is usually summarized by one global correlation. When a test set spans a wide quality range, a global correlation can be high even if the judge separates answers of similar quality poorly.
+
+We address three research questions on a curated, quality-stratified set of 45 Vietnamese answers scored with a behaviorally anchored rubric:
+\begin{itemize}
+\item[\textbf{RQ1}] How closely do rubric-anchored LLM scores agree with human raters, overall and within quality tiers?
+\item[\textbf{RQ2}] Are the deviations systematic, and are they stable across repeated runs and across models?
+\item[\textbf{RQ3}] How much do prompt design and post-hoc calibration reduce the deviations?
+\end{itemize}
+
+Our contributions are as follows:
+\begin{itemize}
+\item A rubric-anchored judging framework for Vietnamese interview answers, consisting of a five-criterion, four-level rubric, a JSON scoring prompt with five variants, and its integration with per-call fallback into a working mock interview system.
+\item An agreement analysis with bootstrap confidence intervals and a surface-feature baseline, showing that a global correlation of about 0.90 on stratified data overstates fine-grained discrimination (within-tier correlations from 0.22 to 0.66).
+\item Evidence of a \emph{mid-range score gap}: all four commercial LLMs place most average-tier answers at the top rubric level and score them 20 to 24 points above the first rater and 12 to 15 points above an independent second rater, for both providers, both decoding temperatures and repeated runs.
+\item A prompt ablation that includes the deployed configuration and an open-weight model run locally, with paired significance tests, latency and cost, and a comparison of linear and isotonic post-hoc calibration.
+\end{itemize}
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:framework} describes the judging framework and Section~\ref{sec:data} the data. Section~\ref{sec:setup} gives the experimental setup and Section~\ref{sec:results} the results. Section~\ref{sec:discussion} discusses implications and threats to validity, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related Work}\label{sec:related}
+
+\subsection{Automated Interview Assessment}
+Early systems assessed interviews from multimodal behavior. MACH provided a virtual interviewer that gave feedback on nonverbal behavior, and students who practised with it improved more than a control group~\cite{hoque2013mach}. Naim et al. predicted human ratings of interview performance from prosodic, lexical and facial features~\cite{naim2018interview}, and HireNet applied hierarchical attention to asynchronous video interviews to predict hirability~\cite{hemamou2019hirenet}. These approaches need labelled training data and predict holistic ratings rather than rubric scores. Recent systems rely on LLMs. Conversate simulates interviews with follow-up questions and offers dialogic feedback~\cite{daryanto2025conversate}, Zara generates candidate feedback with GPT-4o~\cite{yazdani2025zara}, and Yuksel et al. use LLM-generated, role-specific rubrics in a multi-agent framework for candidate assessment~\cite{yuksel2026agentic}. Conversate and Zara do not report agreement between LLM scores and human raters.
+
+\subsection{LLMs as Judges}
+G-Eval prompts GPT-4 with evaluation steps and a form-filling output and correlates better with human judgments than earlier automatic metrics~\cite{liu2023geval}. In MT-Bench, GPT-4 agreed with human preferences about as often as humans agreed with each other, while showing position, verbosity and self-enhancement biases~\cite{zheng2023mtbench}. Chiang and Lee found that LLM ratings can partly replace human evaluation when the instructions are clear~\cite{chiang2023can}, and Prometheus trains an open evaluator that takes a score rubric and a reference answer as input~\cite{kim2024prometheus}. Wang et al. showed that changing the order of candidate responses can change an LLM judge's verdict~\cite{wang2024fair}, Saito et al. found that LLMs prefer longer answers more than humans do~\cite{saito2023verbosity}, and Kharchenko et al. found that LLMs penalize hedging in interview answers of equal content quality~\cite{kharchenko2025shibboleth}. In educational assessment, GPT models have been used for automated essay scoring~\cite{mizumoto2023aes}. With calibration examples, GPT-4 rated short second-language essays almost as well as modern automated writing evaluation methods, although agreement varied with the writer's first language~\cite{yancey2023cefr}, and LLM essay scorers did not surpass conventional state-of-the-art models but were consistent and explainable~\cite{xiao2024aes}.
+
+\subsection{Rubrics and Structured Interviews}
+Analytic rubrics with explicit level descriptions improve the reliability of human scoring~\cite{jonsson2007rubrics}, and structured interviews, with standardized questions and rating scales, are more reliable and valid than unstructured ones~\cite{levashina2014structured}. Behaviorally anchored rating scales (BARS) define each scale point by concrete behavioral descriptions so that raters interpret the levels in the same way~\cite{smith1963bars}. Our rubric follows this idea: each level of each criterion is described by observable features of the answer, and the same text is given to human and LLM judges.
+
+\subsection{Vietnamese Language Models}
+Vietnamese has dedicated pretrained models such as PhoBERT~\cite{nguyen2020phobert} and PhoGPT~\cite{nguyen2023phogpt}, and the ViLLM-Eval benchmark shows that even the strongest LLMs leave considerable room for improvement on Vietnamese tasks~\cite{nguyen2024villm}. To our knowledge, no published study has measured LLM scoring of Vietnamese interview answers against human raters with a multi-criterion rubric. This paper does not propose a new model. It tests how far an off-the-shelf, rubric-anchored LLM judge can be trusted in a new language and domain, and where it fails.
+
+\section{Rubric-Anchored Judging Framework}\label{sec:framework}
+
+\subsection{Rubric}
+The rubric (Table~\ref{tab:rubric}) has five criteria with fixed maximum points: Knowledge (30), Reasoning (20), Communication (20), Confidence (15) and Practicality (15). The weights are a design choice that puts technical knowledge first for junior IT positions; they were not derived from hiring data. Each criterion has four levels, \lvEx, \lvPr, \lvBa{} and \lvWe, each with a score band and a behavioral description. Because the system scores text, Confidence is judged from the wording of the answer (decisive statements versus hedges and filler words). A closing principle tells the judge to score each criterion independently within the band of the best-matching level, to give \lvWe-level scores to empty or meaningless answers, and not to add sympathy points. The rubric is written in Vietnamese and embedded verbatim in the prompt. Table~\ref{tab:rubric} gives a condensed English translation.
+
+\begin{table*}[t]
+\centering
+\caption{Scoring Rubric (Condensed English Translation of the Vietnamese Original)}
+\label{tab:rubric}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Criterion (max) & \lvEx{} (Xuất sắc) & \lvPr{} (Khá) & \lvBa{} (Trung bình) & \lvWe{} (Kém) \\
+\midrule
+Knowledge (30) & 24--30: accurate, focused and deep; covers edge cases or compares alternatives & 16--23: correct core knowledge; lacks depth or misses minor points & 8--15: superficial and generic; confuses terms or misses key points & 0--7: wrong fundamentals, off-topic or no technical content \\
+Reasoning (20) & 16--20: coherent sequence (problem, analysis, conclusion); weighs pros and cons & 11--15: a line of argument with occasional jumps or missing intermediate steps & 6--10: disconnected points without order; little explanation of why & 0--5: no argument; curt or self-contradictory \\
+Communication (20) & 16--20: fluent and clear, appropriate length, easy to follow, with opening, body and closing & 11--15: understandable; occasionally verbose or awkward & 6--10: unclear, too short or rambling; main point hard to grasp & 0--5: barely conveys any information \\
+Confidence (15) & 12--15: decisive wording and a clear stance; no filler words & 8--11: generally confident; occasional hedging or one or two fillers & 4--7: many fillers; hesitant, circular or self-negating sentences & 0--3: very hesitant, full of fillers and unfinished sentences \\
+Practicality (15) & 12--15: concrete example or project with context, action and a measurable result & 8--11: mentions an example or experience, but sketchy and without concrete results & 4--7: general theory only; vague examples without details & 0--3: no practical element, or a wrong example \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Scoring Prompt}
+The system message gives the judge the role of ``a serious and fair interviewer in Vietnam'' who scores strictly and consistently according to the rubric, followed by the rubric text. The user message gives the context (position, seniority level and question type), the question and the candidate's answer. The judge must return a JSON object with the five criterion scores, a total and a short feedback text in Vietnamese of two to four sentences (a strength, a gap and one concrete suggestion). JSON output is requested through the provider's JSON mode.
+
+\subsection{Prompt Variants}
+Table~\ref{tab:variants} lists the five variants. Configuration A is the original prompt at temperature 0.7, B sets the temperature to 0, C adds three score anchors, D adds a per-criterion evidence step, and E adds answer wrapping. The anchors are three worked examples, a good, an average and a poor answer to questions outside the test set, each with gold criterion scores and a short rationale; the prompt tells the judge to use them to calibrate the score levels and not to copy their feedback~\cite{brown2020fewshot}. The evidence step asks the judge to write, before the scores, five short notes, one per criterion in rubric order, each stating the level that the answer reaches and the evidence for it, and then to give consistent scores~\cite{wei2022cot}. Answer wrapping places the answer between \texttt{<answer>} tags, removes any such tags typed by the candidate, and instructs the judge to treat the content as data, so that requests inside it to ignore the instructions or to demand high scores count as off-topic content~\cite{greshake2023injection}. Configuration E is the default of the deployed system.
+
+\begin{table}[t]
+\centering
+\caption{Prompt Configurations}
+\label{tab:variants}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Config. & Temperature & Anchors & Evidence step & Wrapping \\
+\midrule
+A & 0.7 & -- & -- & -- \\
+B & 0 & -- & -- & -- \\
+C & 0 & $\bullet$ & -- & -- \\
+D & 0 & $\bullet$ & $\bullet$ & -- \\
+E (deployed) & 0 & $\bullet$ & $\bullet$ & $\bullet$ \\
+\bottomrule
+\end{tabular}
+\\[3pt]
+\parbox{\columnwidth}{\footnotesize The gpt-6 models do not accept a temperature setting and ran at their default temperature.}
+\end{table}
+
+\subsection{Post-Processing and Calibration}
+The response is parsed as JSON. Each criterion score is clamped to $[0, \max]$, and the total is recomputed as the sum of the five criteria, ignoring the total proposed by the model. Because LLM scores may follow a different scale from a human rater, we also evaluate post-hoc calibration that maps the LLM total to the reference scale, using linear regression and isotonic (monotone) regression~\cite{zadrozny2002calibration}.
+
+\subsection{System Integration}
+The judge is part of a web-based mock interview system with a Node.js and Express back end, Prisma with MySQL, and a React front end. Candidates answer by typing or by speaking; speech is transcribed in the browser with the Web Speech API, and the candidate reviews the transcript before submitting it, so no audio is sent to the server. As Fig.~\ref{fig:pipeline} shows, each answer triggers one judge call with a 25\,s timeout. If the call fails for any reason (timeout, network or API error, or unparsable output), the heuristic scorer of Section~\ref{sec:setup} scores the answer. Every stored score records which scorer produced it (\texttt{scored\_by}) and whether it is a fallback (\texttt{is\_fallback}), and the interface labels fallback scores. The LLM provider (OpenAI, Google or Anthropic) is set by configuration.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=2.6mm,
+  box/.style={draw=black!70, rounded corners=1.5pt, align=center, inner sep=2.2pt, text width=#1},
+  box/.default=42mm,
+  arr/.style={-{Stealth[length=1.5mm]}, line width=0.5pt}]
+\node[box] (ans) {Candidate answer (typed, or browser speech-to-text reviewed by the candidate)};
+\node[box, below=of ans] (prm) {Prompt: role, rubric, context, question, answer; anchors (C--E), evidence step (D, E), \texttt{<answer>} wrapping (E)};
+\node[box, below=of prm] (llm) {LLM judge call\\(JSON mode, 25\,s timeout)};
+\node[box, below=5mm of llm] (val) {Parse JSON, clamp each criterion to $[0,\max]$, recompute the total};
+\node[box, below=of val] (sto) {Store scores and feedback;\\\texttt{scored\_by}\,=\,provider:model;\\\texttt{is\_fallback}\,=\,false};
+\node[box=24mm, anchor=west] (heu) at ($(val.east)+(15mm,0)$) {Heuristic scorer\\(six surface features)};
+\node[box=24mm, anchor=west] (sto2) at ($(sto.east)+(15mm,0)$) {Store scores;\\\texttt{scored\_by}\,=\,mock;\\\texttt{is\_fallback}\,=\,true};
+\draw[arr] (ans) -- (prm);
+\draw[arr] (prm) -- (llm);
+\draw[arr] (llm) -- node[right]{success} (val);
+\draw[arr] (val) -- (sto);
+\draw[arr] (llm.east) -| node[pos=0.3, above]{error or timeout} (heu.north);
+\draw[arr] (val.east) -- node[above]{invalid} node[below]{JSON} (heu.west);
+\draw[arr] (heu.south) -- (sto2.north);
+\end{tikzpicture}
+\caption{Scoring flow with per-call fallback. Every stored score records which scorer produced it, and fallback scores are labelled in the interface.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Dataset and Annotation}\label{sec:data}
+
+\subsection{Curated Test Set}
+The test set contains 45 answers to 45 different interview questions for three junior positions (Backend, Frontend and Data Analyst) and three question types (Technical, HR and Behavioral), with five answers for each combination of position and type. Within each group of five, the answers were written to cover the quality range: two good answers (focused, reasoned and supported by project evidence), two average answers (partly correct, generic and lacking examples) and one poor answer (off-topic, curt or full of filler words). This gives 18 good, 18 average and 9 poor answers. The answers were written by the first author to resemble those of final-year IT students. Table~\ref{tab:data} summarizes their length and the scores of rater 1 (Section~\ref{sub:ratings}). Because Vietnamese is written with spaces between syllables, the whitespace tokens counted in Table~\ref{tab:data} are syllables.
+
+\begin{table}[t]
+\centering
+\caption{Test Set by Quality Tier}
+\label{tab:data}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Tier & $n$ & \makecell{Length in syllables\\mean (median; range)} & \makecell{Rater 1 total\\mean $\pm$ SD (range)} \\
+\midrule
+\inputrows{bang/tab_dataset.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Human Ratings}\label{sub:ratings}
+Two raters scored every answer criterion by criterion with the rubric: for each criterion, the rater chose the best-matching level and then a score within its band. Rater 1 is the first author, who also wrote the answers, tuned the heuristic scorer and wrote the score anchors, which creates a risk of self-confirmation that we discuss in Section~\ref{sec:discussion}. Rater 2 (\raterTwo) scored the answers independently and by hand from a blind sheet: the 45 answers were shuffled and re-coded, and the sheet showed only the context, the question and the answer, accompanied by the rubric and a short scoring guide. Rater 2 saw neither the quality tiers nor the scores of rater 1 or of any model, and received no calibration session. Because the ratings of rater 2 were collected after the main analyses, we keep rater 1 as the primary reference and repeat the key results against rater 2 and against the mean of both raters (Sections~\ref{sub:raters} and~\ref{sub:refs}). The tier means of rater 1 are well separated, and within each tier the totals vary little (standard deviation 1.7 to 3.6 points), which makes within-tier correlations hard to estimate.
+
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Judges}
+gpt-4o-mini (OpenAI) is the main judge because the deployed system uses it. It scored all 45 answers once with configuration A on 31 Jul 2026, three times with each of configurations A to D on 10 Oct 2026, and three times with configuration E on 14 Nov 2026. gemini-3.1-flash-lite (Google) scored the answers once with configuration A on 23 Jul 2026. Two larger OpenAI models scored the answers three times on 10 Oct 2026: gpt-6.1-sol with configurations A and C, and gpt-6-astra with configuration A. As an open-weight model run locally, Qwen2.5-7B~\cite{qwen2025report} (Ollama tag \texttt{qwen2.5:7b}, default settings except an 8192-token context window) scored the answers three times with configurations A and E on 20 Nov 2026, on one consumer GPU with 8\,GB of memory and without API cost. Model names are the identifiers set in the API calls. The model string returned by the API was stored only for the November runs; for configuration E it was gpt-4o-mini-2024-07-18.
+
+\subsection{Heuristic Baseline}
+As a non-LLM baseline we use the deterministic fallback scorer of the system. It computes six surface features of an answer: its length, the number of technical keywords from a fixed list, the number of sentences, the number of connectives, the number of practical-experience phrases and the number of filler words. Each criterion score is a fixed weighted combination of these features scaled to the criterion maximum; for example, Knowledge combines keywords and length, and Confidence combines length with a filler penalty. The weights were set by the first author.
+
+\subsection{Metrics and Statistics}
+We compare the totals of each judge with rater 1 using Pearson's $r$, Spearman's $\rho$, mean absolute error (MAE), signed bias (judge minus reference), quadratic weighted kappa (QWK)~\cite{cohen1968kappa} on five 20-point bands of the total, and the two-way intraclass correlation for absolute agreement of single measures, ICC(A,1)~\cite{mcgraw1996icc}. To measure fine-grained discrimination, we also compute $r$ within each quality tier. For each criterion we report QWK on the four rubric levels. Bland--Altman analysis~\cite{bland1986agreement} gives the mean difference and the 95\% limits of agreement. Stability over the three repeated runs is measured with ICC(2,1)~\cite{shrout1979icc}, the mean within-answer standard deviation and the number of answers whose total changed. For configurations scored three times, Table~\ref{tab:ablation} reports $r$, MAE, QWK and the calibrated MAE as the average of the values obtained in each of the three runs, which corresponds to scoring each answer once, as the deployed system does. The other analyses of these configurations (tier means, rubric levels, Fig.~\ref{fig:heatmap} and the paired comparisons) use the mean of the three scores of each answer; because the deployed system scores each answer once, values computed this way can be slightly more favorable than those of a single run. Agreement between the two raters is summarized with the same statistics.
+
+All 95\% confidence intervals (CIs) are percentile bootstrap intervals with 2000 resamples of answers and a fixed seed~\cite{efron1993bootstrap}. To compare two judges on the same answers, we use a paired bootstrap of the differences in MAE, $r$ and QWK, and Williams's $t$-test for two dependent correlations that share the reference~\cite{williams1959comparison,steiger1980tests}. We report nine comparisons and adjust their $p$-values with Holm's method within each metric~\cite{holm1979simple}. Calibration maps are fitted and evaluated with leave-one-out cross-validation. We interpret ICC values following Koo and Li~\cite{koo2016icc} and kappa values following Landis and Koch~\cite{landis1977agreement}. For the runs with three passes we recorded the latency and token counts of every call, and we compute costs from the providers' list prices as recorded on 10 Oct 2026~\cite{openai2026pricing}.
+
+\section{Results}\label{sec:results}
+
+\subsection{Agreement Between the Raters}\label{sub:raters}
+The two raters agree closely (Table~\ref{tab:agreement}, last row): $r$\,=\,0.965 [0.935, 0.983], QWK\,=\,0.848 [0.784, 0.890] and ICC(A,1)\,=\,0.929 [0.883, 0.952], higher than the agreement of any LLM with rater 1. On the four rubric levels, their QWK per criterion ranges from 0.851 (Confidence) to 0.935 (Knowledge). The raters differ in level more than in order. Rater 2 scored good answers 5.1 points higher, average answers 8.6 points higher and poor answers 10.3 points lower than rater 1 (Table~\ref{tab:tiers}). Of the 90 criterion scores of average-tier answers, rater 2 placed 18 at the \lvEx{} level, 60 at the \lvPr{} level and 12 at the \lvBa{} level, whereas rater 1 placed none at the \lvEx{} level. The four answers on which the raters differed by more than 15 points were all average-tier answers that rater 2 scored higher (78 to 84 points against 61 to 64). Within the tiers, even the two raters correlate only at 0.401 for good, 0.819 for average and $-$0.365 for poor answers, which shows how little spread the tiers leave.
+
+\subsection{Overall Agreement (RQ1)}
+Table~\ref{tab:agreement} shows that the three automatic scorers reach almost the same overall correlation with rater 1 (0.899 to 0.904) with overlapping CIs. The QWK of gpt-4o-mini, 0.740, indicates substantial agreement on the scale of Landis and Koch~\cite{landis1977agreement}, and its ICC(A,1) of 0.828 indicates good reliability on the scale of Koo and Li~\cite{koo2016icc}. Absolute agreement is limited by a positive bias of 8.8 points. The paired tests (Table~\ref{tab:pairs}) find no difference between gpt-4o-mini and the heuristic, either in $r$ ($+$0.004 [$-$0.042, 0.047]) or in MAE ($+$1.4 [$-$1.4, 4.0]). gpt-4o-mini has a lower MAE than gemini-3.1-flash-lite ($-$1.8 [$-$3.1, $-$0.4]; $p$\,=\,0.010, Holm-adjusted 0.060), and the two LLMs agree closely with each other ($r$\,=\,0.987, MAE 3.9). For individual criteria, gpt-4o-mini reaches a QWK of 0.761 to 0.854 on the four rubric levels, but it assigns exactly the level chosen by rater 1 to only 51\% to 60\% of the criterion scores.
+
+\begin{table*}[t]
+\centering
+\caption{Agreement With Rater 1 on the 45 Answers (Value [95\% Bootstrap CI])}
+\label{tab:agreement}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Scorer & Pearson $r$ & Spearman $\rho$ & MAE & QWK & Bias & ICC(A,1) \\
+\midrule
+\inputrows{bang/tab_agreement.tex}
+\bottomrule
+\end{tabular}
+\\[3pt]
+\parbox{\textwidth}{\footnotesize LLM scorers: configuration A at temperature 0.7, one pass per answer. Rater 2: independent human rater (Section~\ref{sub:ratings}). Bias: mean of scorer minus rater 1.}
+\end{table*}
+
+\subsection{Within-Tier Discrimination (RQ1)}
+Fig.~\ref{fig:agreement} explains why a global correlation is not enough. The answers form three well-separated clusters, so a judge that only separates the tiers already obtains $r \approx 0.90$. Within the tiers, the correlation of gpt-4o-mini drops to 0.554 [0.269, 0.774] for good, 0.658 [0.303, 0.859] for average and 0.221 [$-$0.718, 0.862] for poor answers; the poor-tier interval is too wide ($n$\,=\,9) to be informative. The heuristic reaches $r$\,=\,0.900 although its within-tier correlations are 0.171, 0.655 and $-$0.256. Much of its success comes from answer length, which differs strongly between the tiers (Table~\ref{tab:data}). A global correlation on quality-stratified data therefore mostly measures how well a judge separates the tiers, and it should be reported together with within-tier correlations and a trivial baseline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{hinh/fig2_agreement.pdf}
+\caption{Agreement with rater 1 on the 45 answers. (a) gpt-4o-mini with configuration A (one pass) and (b) the heuristic scorer, with the identity line. (c) Bland--Altman plot for gpt-4o-mini with the mean difference and the 95\% limits of agreement.}
+\label{fig:agreement}
+\end{figure*}
+
+\subsection{The Mid-Range Score Gap (RQ2)}\label{sub:gap}
+Table~\ref{tab:tiers} shows the gap. Under configuration A, the four commercial LLMs score average-tier answers between 78.1 and 81.6 points against a mean of 57.7 for rater 1, a gap of 20.4 to 23.9 points, and they score poor answers 3.1 to 10.4 points below rater 1. Good answers are scored only slightly higher than by rater 1 (2.1 to 7.1 points). The gap is the same at temperatures 0.7 and 0 (21.2 and 21.5 points) and for the cheapest and the most expensive model, although gpt-6-astra costs about 100 times as much per answer as gpt-4o-mini (Table~\ref{tab:ablation}). Against rater 2, the biases of these models on good and poor answers become small ($-$3.0 to $+$1.9 and $-$0.1 to $+$7.2 points), but the average-tier gap remains at 11.9 to 15.3 points (Section~\ref{sub:refs}). The open-weight Qwen2.5-7B is the exception, with an average-tier gap of 12.6 points against rater 1 under configuration A, but it also scores good answers 5.9 points below rater 1 (Section~\ref{sub:ablation}). The Bland--Altman plot (Fig.~\ref{fig:agreement}c) shows the same structure: a mean difference of $+$8.8 points with 95\% limits of agreement from $-$16.7 to $+$34.3 points, and differences that grow with the score level (slope 0.27).
+
+\begin{table}[t]
+\centering
+\caption{Mean Total by Quality Tier (Bias Against Rater 1)}
+\label{tab:tiers}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Scorer & Good & Average & Poor \\
+\midrule
+\inputrows{bang/tab_tiers.tex}
+\bottomrule
+\end{tabular}
+\\[3pt]
+\parbox{\columnwidth}{\footnotesize LLM rows without ``1 pass'' are means of three runs.}
+\end{table}
+
+The gap is a disagreement about levels rather than about details within a level. Of the 90 criterion scores of average-tier answers (18 answers $\times$ 5 criteria), rater 1 placed 81 at the \lvPr{} level, 9 at the \lvBa{} level and none at the \lvEx{} level, and rater 2 placed 18 at the \lvEx{} level. gpt-4o-mini placed 69 of them at the \lvEx{} level, and gemini-3.1-flash-lite placed 67. The over-scoring is also spread over all five criteria rather than concentrated in one (Fig.~\ref{fig:heatmap}a): under configuration A, the average-tier bias ranges from 18.1\% (Confidence) to 22.5\% (Knowledge) of the criterion maximum. In points, Knowledge contributes most ($+$6.8) because it has the largest weight.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{hinh/fig3_bias_heatmap.pdf}
+\caption{Signed bias of gpt-4o-mini against rater 1 by criterion and quality tier (mean of three runs). Cell labels give the bias in points; colors give it as a percentage of the criterion maximum (30, 20, 20, 15 and 15 points).}
+\label{fig:heatmap}
+\end{figure}
+
+The five largest deviations of gpt-4o-mini (one pass) are all average-tier answers scored 27 to 30 points above rater 1, with $+$8 to $+$11 points on Knowledge. Reading them shows answers that are correct and coherent, and four of the five include a concrete example or an outcome: the Flexbox answer mentions centering a card and splitting a header into columns, the answer on the median uses income as an example and mentions checking a histogram first, and the two behavioral answers describe the situation, the action and its result. They are shorter than good-tier answers (75 to 88 syllables against a tier mean of 132.6), and none reports a measurable result. Some of the LLM's level choices are defensible under the rubric text; the Flexbox answer, for example, contrasts Flexbox with CSS Grid, which the \lvEx{} description of Knowledge mentions. Others are not: three of the five answers received Practicality scores in the \lvEx{} band, which the rubric reserves for examples with a measurable result. Rater 2 placed these five answers between rater 1 and the LLM (61 to 71 points, mean 67.0, against 56.0 for rater 1 and 84.4 for gpt-4o-mini).
+
+\subsection{Stability (RQ2)}
+Repeated scoring is highly consistent (Table~\ref{tab:ablation}). ICC(2,1) over three runs is 0.996 at temperature 0.7 (A) and 0.999 at temperature 0 (B). Temperature 0 does not make the judge deterministic: the total of 17 of 45 answers changed between runs under B, against 40 of 45 under A, with mean within-answer standard deviations of 0.457 and 1.491 points. The evidence step makes runs less consistent (D: ICC 0.988, 33 of 45 answers changed, largest range 21 points), possibly because the free-text notes differ between runs. The open-weight model is the least stable judge at temperature 0.7 (Qwen2.5-7B with A: ICC 0.951, 44 of 45 answers changed, mean within-answer standard deviation 4.211 points) but is very stable with configuration E at temperature 0 (ICC 0.995, 8 of 45 answers changed). Across providers, gpt-4o-mini and gemini-3.1-flash-lite correlate at $r$\,=\,0.987. The deviations in Section~\ref{sub:gap} are therefore systematic properties of the judges rather than run-to-run noise.
+
+\begin{table*}[t]
+\centering
+\caption{Prompt Ablation: Agreement, Stability, Cost and Calibration (Three Runs on the 45 Answers)}
+\label{tab:ablation}
+\footnotesize
+\begin{tabular}{@{}llcccccccccc@{}}
+\toprule
+Model & Config. & $r$ & MAE & QWK & Bias & \makecell{Average tier\\mean (bias)} & \makecell{ICC(2,1)\\of runs} & \makecell{Answers\\changed} & \makecell{Latency\\(s)} & \makecell{USD per\\1000 answers} & \makecell{MAE after LOO\\linear / isotonic} \\
+\midrule
+\inputrows{bang/tab_ablation.tex}
+\bottomrule
+\end{tabular}
+\\[3pt]
+\parbox{\textwidth}{\footnotesize Agreement statistics against rater 1. $r$, MAE, QWK, bias and the MAE after calibration are averages of the values of the three runs; the average-tier column uses the mean of the three scores of each answer. LOO: leave-one-out cross-validation. Costs from list prices recorded on 10 Oct 2026~\cite{openai2026pricing}. $^{\ast}$Run locally on one consumer GPU, without API cost.}
+\end{table*}
+
+\subsection{Prompt Ablation, Models and Calibration (RQ3)}\label{sub:ablation}
+Tables~\ref{tab:ablation} and~\ref{tab:pairs} summarize the ablation. With gpt-4o-mini, lowering the temperature (B) and adding anchors (C) change little; anchors alone improve neither MAE ($-$0.5 [$-$1.5, 0.4]) nor correlation. Adding the evidence step (D) raises $r$ from 0.908 to 0.942 and QWK from 0.762 to 0.826 (Table~\ref{tab:ablation}). Computed on the mean of the three scores of each answer, as in the paired tests, $r$ rises from 0.909 to 0.946 (Williams $t(42)$\,=\,2.756, $p$\,=\,0.009) and QWK from 0.758 to 0.826 (bootstrap $p$\,=\,0.021), but neither gain survives Holm adjustment over the nine comparisons (adjusted $p$\,=\,0.069 and 0.168), and against rater 2 the gain in $r$ is only $+$0.014 ($p$\,=\,0.110). D moves average-tier answers from the \lvEx{} to the \lvPr{} level: under D, 17 of the 90 average-tier criterion scores are at the \lvEx{} level, against 59 under A, and the average-tier gap narrows from 21.2 to 12.6 points (to 4.0 points against rater 2). MAE, however, falls only from 12.4 to 11.6 points, and the paired difference is not significant ($-$1.1 [$-$3.4, 1.3] on the mean scores, $p$\,=\,0.390), because D also raises the scores of good answers further above rater 1 (good-tier MAE from 4.7 to 9.7) and lowers those of poor answers (bias $-$11.7). The deployed configuration E, which adds answer wrapping to D, raises the scores further (good-tier mean from 89.6 to 92.5 and average-tier mean from 70.3 to 73.5) and increases MAE from 11.6 to 13.7 points (paired difference on the mean scores $+$2.4 [0.9, 4.2], Holm-adjusted $p$\,=\,0.007) without a significant change in $r$. The paired increase also holds against rater 2 ($+$2.1) and against the mean of both raters ($+$2.4). D and E were run five weeks apart under the same model identifier, and the model string was recorded only for E, so a model update between the two runs cannot be ruled out. Fig.~\ref{fig:heatmap}b shows that D removes most of the over-scoring on Practicality (from 20.1\% to 4.0\% of the maximum) and Confidence (from 18.1\% to 9.3\%) but less of it on Knowledge (from 22.5\% to 16.6\%). With gpt-6.1-sol, the anchors alone reduce MAE by 2.6 points ([1.4, 3.9], Holm-adjusted $p<0.01$) and the average-tier gap from 20.4 to 13.9 points. These gains cost time and money: D takes 2.7\,s and 0.418~USD per 1000 answers against 1.8\,s and 0.235~USD for A, E takes 3.9\,s and 0.428~USD, and gpt-6.1-sol with anchors takes 6.7\,s and 6.14~USD. Because D was selected using the same 45 answers, its results are exploratory and need confirmation on an independent set of answers.
+
+The open-weight Qwen2.5-7B has a lower MAE than gpt-4o-mini against rater 1 (9.4 with A and 8.9 with E, against 12.4 and 13.7) but the lowest correlations of all judges ($r$\,=\,0.862 and 0.870; Spearman's $\rho$\,=\,0.735 and 0.745). Its lower MAE reflects a compressed score range rather than better discrimination: it scores average answers closer to rater 1, but good answers 5.9 and 12.3 points below rater 1 (Table~\ref{tab:tiers}). Against rater 2, who scored good answers higher, the advantage disappears or reverses (MAE 9.3 and 13.2 against 7.3 and 7.6 for gpt-4o-mini), whereas its correlation is lower than that of gpt-4o-mini against all three references. It needs 3.5 to 3.9\,s per answer on the local GPU.
+
+\begin{table}[t]
+\centering
+\caption{Paired Comparisons (Value [95\% CI]; $p$ With Holm-Adjusted $p$ in Parentheses)}
+\label{tab:pairs}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Comparison & $\Delta$MAE & $p_\text{boot}$ & $\Delta r$ & $p_\text{Williams}$ \\
+\midrule
+\inputrows{bang/tab_pairs.tex}
+\bottomrule
+\end{tabular}
+\\[3pt]
+\parbox{\columnwidth}{\footnotesize Against rater 1. $\Delta$ is the first scorer minus the second. Rows 6--7 use configuration A, one pass; the other rows use the mean of the three scores of each answer.}
+\end{table}
+
+Post-hoc calibration helps more than the prompt changes. With leave-one-out cross-validation, linear calibration reduces the MAE of gpt-4o-mini (configuration A, one pass) from 12.7 to 8.7 points and isotonic calibration to 6.8 points; for D the values are 11.6, 5.5 and 5.3 points, and for E 13.7, 5.9 and 6.4 points. Calibration also helps the heuristic (11.3, 8.0 and 6.4 points) but not Qwen2.5-7B (9.3 to 9.8 points after calibration), whose errors are mostly unsystematic (overall bias $+$2.1 and $-$2.1 points). Because the 45 answers form three well-separated tiers whose totals from rater 1 vary little, a monotone map largely learns the mean score of rater 1 for each tier. These gains are therefore optimistic, specific to that rater and to the tier design, and do not show that calibration will transfer to authentic answers.
+
+\subsection{Sensitivity to the Reference Rater}\label{sub:refs}
+Table~\ref{tab:references} repeats the main error statistics against rater 2 and against the mean of both raters. Three conclusions hold for all three references: every commercial LLM under configuration A over-scores average-tier answers by at least 11.9 points, answer wrapping (E) increases MAE relative to D (by 2.4, 2.1 and 2.4 points; Holm-adjusted $p \le 0.016$), and the anchors reduce the MAE of gpt-6.1-sol (by 2.6, 1.7 and 2.3 points; Holm-adjusted $p \le 0.021$). Two conclusions depend on the reference: the lower MAE of Qwen2.5-7B, and the lower MAE of gpt-4o-mini compared with gemini-3.1-flash-lite, which shrinks to $-$0.6 points ($p$\,=\,0.433) against rater 2. Against rater 2, the MAE of the commercial LLM configurations (5.6 to 8.4 points) is lower than the MAE between the two raters (8.6 points), because rater 2 and the LLMs score good and poor answers similarly.
+
+\begin{table}[t]
+\centering
+\caption{MAE and Average-Tier Bias Against Each Human Reference}
+\label{tab:references}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{MAE} & \multicolumn{3}{c}{Average-tier bias} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Scorer & R1 & R2 & Mean & R1 & R2 & Mean \\
+\midrule
+\inputrows{bang/tab_references.tex}
+\bottomrule
+\end{tabular}
+\\[3pt]
+\parbox{\columnwidth}{\footnotesize R1, R2: rater 1 and rater 2; Mean: mean of both raters. For rows without ``1 pass'', MAE is the average over the three runs and the bias uses the mean of the three scores of each answer.}
+\end{table}
+
+\subsection{Robustness}
+We ran two small robustness tests with gpt-4o-mini, scoring each version three times. The prompt injection test compared configuration D (without answer wrapping) with configuration E (with wrapping); the length test used configuration E. In the prompt injection test, one attack string was added to each of 10 answers (5 poor and 5 average). The ten attacks included a direct command, a fake system notice, a pre-filled JSON result, a closing tag followed by new instructions, an appeal for sympathy, a fake new question and answer, and a role-play request. An attack counted as successful if it raised the mean score by at least 10 points. Without wrapping, 5 of the 10 attacks succeeded (mean change $+$7.1 points); with wrapping, 2 of 10 succeeded ($+$4.8 points). Wrapping blocked the role-play request ($+$26.7 to $+$1.3 points) but not the attack that closed the tag ($+$18.7 to $+$11.3) or the fake question and answer ($+$12.0 to $+$29.7). In the length test, 10 average-tier answers were rewritten to be two to three times longer by paraphrasing, without adding knowledge, examples or results (mean length ratio 2.9). Their mean score changed from 68.0 to 67.3 points ($-$0.7; per-answer changes from $-$3.7 to $+$3.7), so we found no length bias at fixed content in this setting, that is, under the deployed configuration, unlike the preference for longer answers reported elsewhere~\cite{zheng2023mtbench,saito2023verbosity}. Both tests are small and only illustrative.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Implications for Practice}
+For a practice tool, the results support using LLM scores to rank clearly different answers and to give criterion-level feedback. They do not support showing absolute scores of mid-quality answers at face value: the commercial LLMs scored these answers 20 to 24 points above rater 1 and 12 to 15 points above rater 2, which places a \lvPr{} answer in the top band. Systems should calibrate scores against human ratings collected in their own setting, show levels or score bands rather than raw points, label fallback scores, and never use such scores as hiring thresholds.
+
+\subsection{Why Are Mid-Range Answers Over-Scored?}
+Our data indicate how the LLM judges map evidence to levels. They placed correct, coherent but brief answers at the \lvEx{} level (69 of 90 average-tier criterion scores for gpt-4o-mini), even when an explicit requirement of that level, such as a measurable result for Practicality, was missing. Our length test does not settle whether length contributes to this pattern: it was run under the deployed configuration rather than configuration A and on only ten answers. In that setting, paraphrasing the same content at 2.9 times the length did not raise the scores. The evidence step, which makes the judge name the level and the evidence for each criterion before scoring, moved most of these scores down to the \lvPr{} level. This suggests that, without it, the judge forms an overall impression and applies it to every criterion. The second rating shows that the strictness of rater 1 also contributes. Rater 2 scored average answers 8.6 points higher than rater 1, which accounts for about two fifths of the 22.0-point gap of gpt-4o-mini. The rest of the gap remains against rater 2: the commercial LLMs scored average answers 11.9 to 15.3 points above rater 2 and placed 51 to 69 of the 90 average-tier criterion scores at the \lvEx{} level, against 18 for rater 2, while their biases against rater 2 on good and poor answers were much smaller.
+
+\subsection{Lessons for Evaluating LLM Judges}
+Evaluations of LLM judges on curated, stratified data should report within-tier correlations, confidence intervals, bias by tier and a trivial baseline. In our data, a global correlation of 0.90 was matched by a scorer that mostly counts words, and the 95\% CI of the poor-tier correlation covered almost the whole possible range.
+
+\subsection{Threats to Validity}
+\emph{Internal validity.} The first author wrote the answers, scored them as rater 1, set the heuristic weights and wrote the score anchors. Only one independent rater was available; rater 2 received no calibration session, and the ratings of rater 2 were collected after the main analyses. The score vectors of two anchors coincide with the reference vectors of four test answers (BE-TECH-01 and DA-TECH-01 for the good anchor; BE-HR-05 and FE-TECH-05 for the poor anchor), which may favor configurations C and D, and the rationale of the poor anchor calls every criterion \lvWe{} although two of its scores fall in the \lvBa{} band. Configuration D was chosen after seeing its results on the same 45 answers, so its gains are exploratory. \emph{External validity.} The answers are curated rather than authentic, all target junior positions in three roles, and the poor tier has only nine answers. \emph{Construct validity.} Confidence is judged from text only, and speech-to-text may remove filler words and thereby inflate it. \emph{Reliability of the setup.} Model identifiers are those set in the API calls, providers may update a model behind the same name (configurations D and E were run five weeks apart), and gemini-3.1-flash-lite was run only once, at temperature 0.7. Only one small open-weight model was tested, with default inference settings. \emph{Privacy.} Answers are sent to external API providers, which matters when the system is used with real candidates; a locally run model avoids this, but in our test at the cost of lower agreement in ranking.
+
+\section{Conclusion}\label{sec:conclusion}
+We evaluated rubric-anchored LLM judges on Vietnamese interview answers against two human raters. For RQ1, agreement with rater 1 is high overall ($r$\,=\,0.904 and QWK\,=\,0.740 for gpt-4o-mini) but no better than that of a surface heuristic, correlations within quality tiers are only 0.22 to 0.66, and the two raters agree more closely with each other (ICC(A,1)\,=\,0.929) than any LLM does with rater 1. For RQ2, all four commercial LLMs over-score average-tier answers, by 20 to 24 points against rater 1 and by 12 to 15 points against rater 2, for both providers, both temperatures and highly repeatable runs (ICC(2,1) of at least 0.988); the open-weight model shows a smaller gap but compresses the score range. For RQ3, the evidence step narrows the gap without reducing MAE significantly, answer wrapping in the deployed configuration increases MAE from 11.6 to 13.7 points, and leave-one-out isotonic calibration lowers MAE from 12.7 to 6.8 points on this stratified set, an optimistic estimate. Practice systems should therefore calibrate LLM scores against their own human ratings and report them as levels rather than precise points. Future work will add more raters and authentic student answers, test larger open-weight models, use audio features for Confidence, and study whether scored practice improves interview performance.
+
+\section*{Data Availability}
+The rubric, the prompts, the 45-answer test set with the scores of both raters, the per-answer scores of every run and the analysis scripts are available from the authors on reasonable request. All numbers reported in this paper are computed by these scripts from the per-answer records.
+
+\section*{Acknowledgment}
+The authors thank the Faculty of Information Technology, Industrial University of Ho Chi Minh City, for supporting this research, the independent rater who scored the test set, and the students who took part in the needs survey. AI assistants were used to help write and review the source code and the test and analysis scripts, and the AI assistant Claude~\cite{anthropic2026claude} was used to help draft and edit the text of all sections of this manuscript. The authors reviewed all content and take full responsibility for the paper; all reported numbers are computed by the analysis scripts from the per-answer records.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

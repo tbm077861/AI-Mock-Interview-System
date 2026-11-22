@@ -26,6 +26,8 @@ export const env = {
     provider: (process.env.AI_PROVIDER || 'mock').toLowerCase(),
     apiKey: process.env.AI_API_KEY || '',
     model: process.env.AI_MODEL || '',
+    // Chỉ dùng cho thực nghiệm với máy chủ tương thích OpenAI (ví dụ Ollama); để trống thì gọi OpenAI như cũ.
+    baseUrl: process.env.AI_BASE_URL || '',
   },
 };
 

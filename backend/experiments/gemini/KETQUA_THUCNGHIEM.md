@@ -85,3 +85,22 @@
 | DA-HR-04 | Trung bình | 53 | 85 | +32 | Bạn kỳ vọng gì ở vị trí này trong 6 tháng đầu tiên? |
 | FE-TECH-03 | Trung bình | 55 | 84 | +29 | Sự khác nhau giữa var, let và const trong JavaScript là gì? |
 | FE-BEH-03 | Trung bình | 56 | 85 | +29 | Kể về một lần bạn phối hợp với backend để xử lý một vấn đề tích hợp API. |
+
+## 6. Khoảng tin cậy bootstrap, tương quan trong từng nhóm và hiệu chỉnh tuyến tính
+
+- Khoảng tin cậy 95% của Pearson r: bootstrap phân vị, 2000 lần lấy mẫu lại có hoàn lại, hạt giống 20261010.
+- MAE sau hiệu chỉnh: hồi quy tuyến tính điểm tham chiếu theo điểm bộ chấm, đánh giá bằng kiểm định chéo leave-one-out.
+
+| Chỉ số | Gemini | Mock |
+|---|---|---|
+| Pearson r (45 mẫu) | 0.899 | 0.9 |
+| Khoảng tin cậy 95% của r | [0.822; 0.941] | [0.824; 0.945] |
+| r trong nhóm Tốt (18 mẫu) | 0.443 | 0.171 |
+| r trong nhóm Trung bình (18 mẫu) | 0.517 | 0.655 |
+| r trong nhóm Kém (9 mẫu) | 0.75 | -0.256 |
+| Độ lệch trung bình nhóm Tốt | 7.1 | 0.3 |
+| Độ lệch trung bình nhóm Trung bình | 23.9 | 13.1 |
+| Độ lệch trung bình nhóm Kém | -10.4 | 16.7 |
+| Độ lệch trung bình so với tham chiếu | 10.3 | 8.7 |
+| MAE gốc | 14.467 | 11.344 |
+| MAE sau hiệu chỉnh tuyến tính (leave-one-out) | 8.654 | 8.014 |

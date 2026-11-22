@@ -85,3 +85,22 @@
 | FE-BEH-03 | Trung bình | 56 | 85 | +29 | Kể về một lần bạn phối hợp với backend để xử lý một vấn đề tích hợp API. |
 | DA-TECH-03 | Trung bình | 57 | 84 | +27 | Khi nào nên dùng trung vị (median) thay vì trung bình (mean)? |
 | DA-HR-04 | Trung bình | 53 | 80 | +27 | Bạn kỳ vọng gì ở vị trí này trong 6 tháng đầu tiên? |
+
+## 6. Khoảng tin cậy bootstrap, tương quan trong từng nhóm và hiệu chỉnh tuyến tính
+
+- Khoảng tin cậy 95% của Pearson r: bootstrap phân vị, 2000 lần lấy mẫu lại có hoàn lại, hạt giống 20261010.
+- MAE sau hiệu chỉnh: hồi quy tuyến tính điểm tham chiếu theo điểm bộ chấm, đánh giá bằng kiểm định chéo leave-one-out.
+
+| Chỉ số | GPT | Mock |
+|---|---|---|
+| Pearson r (45 mẫu) | 0.904 | 0.9 |
+| Khoảng tin cậy 95% của r | [0.836; 0.944] | [0.827; 0.948] |
+| r trong nhóm Tốt (18 mẫu) | 0.554 | 0.171 |
+| r trong nhóm Trung bình (18 mẫu) | 0.658 | 0.655 |
+| r trong nhóm Kém (9 mẫu) | 0.221 | -0.256 |
+| Độ lệch trung bình nhóm Tốt | 4.8 | 0.3 |
+| Độ lệch trung bình nhóm Trung bình | 22 | 13.1 |
+| Độ lệch trung bình nhóm Kém | -9.6 | 16.7 |
+| Độ lệch trung bình so với tham chiếu | 8.8 | 8.7 |
+| MAE gốc | 12.711 | 11.344 |
+| MAE sau hiệu chỉnh tuyến tính (leave-one-out) | 8.747 | 8.014 |

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../api/client.js';
-import { Alert, Spinner, CriteriaBar, ScoreBadge, Icon } from '../components/ui.jsx';
+import { Alert, Spinner, CriteriaBar, ScoreBadge, FallbackNote, Icon } from '../components/ui.jsx';
 import BookmarkControl from '../components/BookmarkControl.jsx';
 import { useSpeechRecognition, useTextToSpeech } from '../hooks/useSpeech.js';
 
@@ -151,6 +151,7 @@ export default function InterviewRoom() {
             <Icon name="sparkles" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
             <p>{evaluation.feedback}</p>
           </div>
+          <FallbackNote evaluation={evaluation} />
           {answeredQuestion && <BookmarkControl key={answeredQuestion.id} questionId={answeredQuestion.id} />}
           {done ? (
             <button onClick={() => handleFinish()} disabled={busy} className="btn-primary w-full">

@@ -43,7 +43,7 @@ async function seedBankQuestions() {
     return;
   }
   const entries = listAllBankEntries(POSITIONS, LEVELS);
-  const result = await prisma.bankQuestion.createMany({ data: entries, skipDuplicates: true });
+  const result = await prisma.bankQuestion.createMany({ data: entries });
   console.log('[seed] Da them', result.count, 'cau hoi vao ngan hang.');
 }
 

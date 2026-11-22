@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/client.js';
-import { Spinner, Alert, CriteriaBar, ScoreBadge, ScoreRing, Icon } from '../components/ui.jsx';
+import { Spinner, Alert, CriteriaBar, ScoreBadge, ScoreRing, FallbackNote, Icon } from '../components/ui.jsx';
 import CriteriaRadar from '../components/CriteriaRadar.jsx';
 import BookmarkControl from '../components/BookmarkControl.jsx';
 
@@ -156,6 +156,7 @@ export default function SessionDetail() {
                         <Icon name="sparkles" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
                         <p>{ev.feedback}</p>
                       </div>
+                      <FallbackNote evaluation={ev} />
                     </>
                   )}
                 </>

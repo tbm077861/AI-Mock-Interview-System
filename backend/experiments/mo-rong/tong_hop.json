@@ -1,0 +1,218 @@
+{
+  "thamChieuMoHinhManh": "gpt-6.1-sol_A",
+  "luot": {
+    "gpt-4o-mini_A": {
+      "soMau": 360,
+      "diemNhom": {
+        "tot": 93.5,
+        "trung_binh": 74,
+        "kem": 31
+      },
+      "rhoVoiNhom": 0.928,
+      "doChinhXacXepCap": 0.998,
+      "doTreTrungBinhMs": 1969,
+      "chiPhiNghinLoiGoiUsd": 0.242,
+      "soMauChung": 360,
+      "soVoiMoHinhManh": {
+        "r": 0.961,
+        "rho": 0.915,
+        "mae": 6.011,
+        "kappa": 0.944,
+        "doLech": 3.9,
+        "doLechNhom": {
+          "tot": 3.8,
+          "trung_binh": 4.5,
+          "kem": 3.2
+        }
+      }
+    },
+    "gpt-4o-mini_B": {
+      "soMau": 360,
+      "diemNhom": {
+        "tot": 93.5,
+        "trung_binh": 73.8,
+        "kem": 31.1
+      },
+      "rhoVoiNhom": 0.93,
+      "doChinhXacXepCap": 0.999,
+      "doTreTrungBinhMs": 1886,
+      "chiPhiNghinLoiGoiUsd": 0.241,
+      "soMauChung": 360,
+      "soVoiMoHinhManh": {
+        "r": 0.961,
+        "rho": 0.916,
+        "mae": 5.922,
+        "kappa": 0.947,
+        "doLech": 3.9,
+        "doLechNhom": {
+          "tot": 3.8,
+          "trung_binh": 4.3,
+          "kem": 3.3
+        }
+      }
+    },
+    "gpt-4o-mini_D": {
+      "soMau": 360,
+      "diemNhom": {
+        "tot": 96.6,
+        "trung_binh": 66.1,
+        "kem": 24.9
+      },
+      "rhoVoiNhom": 0.933,
+      "doChinhXacXepCap": 1,
+      "doTreTrungBinhMs": 2915,
+      "chiPhiNghinLoiGoiUsd": 0.428,
+      "soMauChung": 360,
+      "soVoiMoHinhManh": {
+        "r": 0.942,
+        "rho": 0.884,
+        "mae": 7.9,
+        "kappa": 0.929,
+        "doLech": 0.8,
+        "doLechNhom": {
+          "tot": 6.9,
+          "trung_binh": -3.4,
+          "kem": -2.9
+        }
+      }
+    },
+    "gpt-6.1-sol_A": {
+      "soMau": 360,
+      "diemNhom": {
+        "tot": 89.7,
+        "trung_binh": 69.5,
+        "kem": 27.8
+      },
+      "rhoVoiNhom": 0.927,
+      "doChinhXacXepCap": 0.998,
+      "doTreTrungBinhMs": 6934,
+      "chiPhiNghinLoiGoiUsd": 4.968
+    }
+  },
+  "phanRa": {
+    "luot": "gpt-4o-mini_A",
+    "theoHinhThuc": {
+      "Behavioral": {
+        "soMau": 90,
+        "diemNhom": {
+          "tot": 94.6,
+          "trung_binh": 71.3,
+          "kem": 25.8
+        },
+        "doChinhXacXepCap": 1
+      },
+      "English": {
+        "soMau": 90,
+        "diemNhom": {
+          "tot": 93.8,
+          "trung_binh": 74.6,
+          "kem": 32.9
+        },
+        "doChinhXacXepCap": 0.997
+      },
+      "HR": {
+        "soMau": 90,
+        "diemNhom": {
+          "tot": 93.2,
+          "trung_binh": 74.1,
+          "kem": 30.4
+        },
+        "doChinhXacXepCap": 1
+      },
+      "Technical": {
+        "soMau": 90,
+        "diemNhom": {
+          "tot": 92.4,
+          "trung_binh": 75.9,
+          "kem": 34.9
+        },
+        "doChinhXacXepCap": 0.997
+      }
+    },
+    "theoCapDo": {
+      "Fresher": {
+        "soMau": 120,
+        "diemNhom": {
+          "tot": 91.4,
+          "trung_binh": 73.5,
+          "kem": 30.9
+        },
+        "doChinhXacXepCap": 0.996
+      },
+      "Junior": {
+        "soMau": 120,
+        "diemNhom": {
+          "tot": 91.6,
+          "trung_binh": 73.2,
+          "kem": 29.8
+        },
+        "doChinhXacXepCap": 0.999
+      },
+      "Senior": {
+        "soMau": 120,
+        "diemNhom": {
+          "tot": 97.5,
+          "trung_binh": 75.2,
+          "kem": 32.5
+        },
+        "doChinhXacXepCap": 1
+      }
+    },
+    "theoViTri": {
+      "Backend": {
+        "soMau": 60,
+        "diemNhom": {
+          "tot": 94.2,
+          "trung_binh": 75.5,
+          "kem": 31.3
+        },
+        "doChinhXacXepCap": 0.998
+      },
+      "Data Analyst": {
+        "soMau": 60,
+        "diemNhom": {
+          "tot": 92.5,
+          "trung_binh": 75,
+          "kem": 30.8
+        },
+        "doChinhXacXepCap": 0.996
+      },
+      "Frontend": {
+        "soMau": 60,
+        "diemNhom": {
+          "tot": 93.5,
+          "trung_binh": 70.7,
+          "kem": 29.7
+        },
+        "doChinhXacXepCap": 1
+      },
+      "Fullstack": {
+        "soMau": 60,
+        "diemNhom": {
+          "tot": 91.5,
+          "trung_binh": 74.7,
+          "kem": 33.9
+        },
+        "doChinhXacXepCap": 0.999
+      },
+      "Mobile": {
+        "soMau": 60,
+        "diemNhom": {
+          "tot": 94.3,
+          "trung_binh": 73.3,
+          "kem": 31.1
+        },
+        "doChinhXacXepCap": 0.996
+      },
+      "Tester": {
+        "soMau": 60,
+        "diemNhom": {
+          "tot": 95,
+          "trung_binh": 74.6,
+          "kem": 29.4
+        },
+        "doChinhXacXepCap": 1
+      }
+    }
+  }
+}

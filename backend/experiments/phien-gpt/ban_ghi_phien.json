@@ -1,0 +1,99 @@
+{
+  "buoiId": 88,
+  "viTri": "Backend",
+  "capDo": "Junior",
+  "hinhThuc": "Technical",
+  "batDau": "2026-10-10T07:16:00.628Z",
+  "ketThuc": "2026-10-10T07:17:13.290Z",
+  "diemTongKet": 60.8,
+  "diemManh": "Bạn có kiến thức cơ bản về lập trình backend và khả năng giao tiếp tốt với người phỏng vấn. Tư duy logic của bạn cũng cho thấy bạn có khả năng phân tích vấn đề.",
+  "diemYeu": "Điểm số về tự tin và tính thực tế cho thấy bạn cần cải thiện khả năng trình bày ý tưởng và áp dụng kiến thức vào thực tế. Kiến thức chuyên môn cũng cần được nâng cao hơn để đáp ứng yêu cầu của vị trí.",
+  "loiKhuyen": "Hãy dành thêm thời gian ôn luyện kiến thức chuyên môn và thực hành các bài tập lập trình để nâng cao kỹ năng của mình. Đồng thời, luyện tập giao tiếp và trình bày để nâng cao sự tự tin khi tham gia phỏng vấn. Tham gia các dự án thực tế hoặc nhóm lập trình để có thêm kinh nghiệm và cải thiện tính thực tế trong công việc.",
+  "cacCau": [
+    {
+      "thuTu": 1,
+      "cauHoi": "Bạn hãy giải thích cho tôi về RESTful API và cách mà bạn sẽ thiết kế một API đơn giản cho một ứng dụng quản lý sách?",
+      "cheDo": "text",
+      "cauTraLoi": "RESTful API là kiểu API dùng HTTP để client gọi lên server lấy dữ liệu. Với ứng dụng quản lý sách thì em sẽ làm mấy API để thêm, sửa, xóa sách, đại khái là vậy. Em có làm một lần trong đồ án môn học.",
+      "diem": {
+        "scoreKnowledge": 7,
+        "scoreLogic": 4,
+        "scoreCommunication": 6,
+        "scoreConfidence": 3,
+        "scorePractical": 2
+      },
+      "tong": 22,
+      "nhanXet": "Câu trả lời cần có chiều sâu hơn về kiến thức RESTful API và cách thiết kế API cụ thể. Bạn nên nêu rõ các phương thức HTTP và các endpoint cần thiết cho ứng dụng quản lý sách. Hãy cố gắng cung cấp ví dụ cụ thể và chi tiết hơn trong câu trả lời.",
+      "boCham": "openai:gpt-4o-mini",
+      "duPhong": false
+    },
+    {
+      "thuTu": 2,
+      "cauHoi": "Bạn có thể mô tả chi tiết hơn về cách bạn sẽ quản lý dữ liệu trong cơ sở dữ liệu cho ứng dụng quản lý sách này không? Bạn sẽ sử dụng loại cơ sở dữ liệu nào và lý do tại sao?",
+      "cheDo": "text",
+      "cauTraLoi": "Em sẽ dùng MySQL vì dữ liệu quản lý sách có quan hệ rõ ràng và cần ràng buộc toàn vẹn. Đầu tiên em tách thành các bảng books, authors, categories và borrow_records; sách với tác giả là quan hệ nhiều - nhiều nên em thêm bảng trung gian book_authors. Sau đó em đặt khóa ngoại và ràng buộc duy nhất cho mã ISBN để tránh trùng sách. Với thao tác mượn sách, em gói việc trừ số lượng tồn và ghi phiếu mượn trong một transaction, vì nếu chỉ một trong hai thành công thì số liệu sẽ sai. Trong đồ án quản lý thư viện ở trường, em thiết kế đúng như vậy và đánh index cho cột tên sách, nhờ đó truy vấn tìm kiếm trên khoảng mười nghìn bản ghi giảm từ gần một giây xuống dưới một trăm mili giây.",
+      "diem": {
+        "scoreKnowledge": 28,
+        "scoreLogic": 19,
+        "scoreCommunication": 18,
+        "scoreConfidence": 14,
+        "scorePractical": 15
+      },
+      "tong": 94,
+      "nhanXet": "Câu trả lời rất tốt với kiến thức chuyên môn vững vàng và lập luận rõ ràng. Tuy nhiên, bạn có thể mở rộng thêm về cách xử lý các tình huống lỗi trong transaction để tăng thêm chiều sâu cho câu trả lời.",
+      "boCham": "openai:gpt-4o-mini",
+      "duPhong": false
+    },
+    {
+      "thuTu": 3,
+      "cauHoi": "Bạn có thể giải thích thêm về cách bạn sẽ xử lý xác thực và phân quyền người dùng trong ứng dụng quản lý sách này không?",
+      "cheDo": "text",
+      "cauTraLoi": "Về xác thực thì em dùng JWT, người dùng đăng nhập xong server trả token, các lần gọi sau gửi token lên. Mật khẩu thì em băm bằng bcrypt trước khi lưu. Còn phân quyền thì em thêm cột role trong bảng users, có admin và user thường, admin thì được thêm sửa xóa sách còn user thì chỉ xem và mượn. Em nghĩ như vậy là đủ cho ứng dụng nhỏ, em chưa làm mấy cái phức tạp hơn như refresh token.",
+      "diem": {
+        "scoreKnowledge": 22,
+        "scoreLogic": 14,
+        "scoreCommunication": 15,
+        "scoreConfidence": 10,
+        "scorePractical": 8
+      },
+      "tong": 69,
+      "nhanXet": "Bạn đã nêu rõ cách xác thực và phân quyền, nhưng cần thêm chi tiết về cách xử lý token và các tình huống cụ thể. Hãy cố gắng đưa ra ví dụ thực tế hơn để minh họa cho giải pháp của mình.",
+      "boCham": "openai:gpt-4o-mini",
+      "duPhong": false
+    },
+    {
+      "thuTu": 4,
+      "cauHoi": "Bạn có thể cho tôi biết thêm về cách bạn sẽ xử lý lỗi trong ứng dụng này, đặc biệt là khi người dùng thực hiện các thao tác như thêm, sửa, xóa sách?",
+      "cheDo": "text",
+      "cauTraLoi": "Em chia lỗi thành ba nhóm để xử lý. Thứ nhất là lỗi dữ liệu đầu vào, ví dụ thiếu tên sách hoặc ISBN sai định dạng, em kiểm tra ngay ở đầu controller và trả mã 400 kèm thông báo chỉ rõ trường nào sai. Thứ hai là lỗi nghiệp vụ, ví dụ xóa một cuốn sách đang có người mượn hoặc thêm trùng ISBN, em trả 409 và giải thích lý do thay vì để cơ sở dữ liệu ném lỗi thô. Thứ ba là lỗi không lường trước như mất kết nối cơ sở dữ liệu, em để một middleware xử lý lỗi chung ghi log đầy đủ ở server và chỉ trả 500 với thông báo chung, không lộ chi tiết kỹ thuật. Trong đồ án thư viện, sau khi áp dụng cách này bạn làm giao diện hiển thị được đúng thông báo cho từng trường và nhóm em sửa lỗi nhanh hơn vì log đã ghi rõ lỗi thuộc nhóm nào.",
+      "diem": {
+        "scoreKnowledge": 30,
+        "scoreLogic": 20,
+        "scoreCommunication": 20,
+        "scoreConfidence": 15,
+        "scorePractical": 15
+      },
+      "tong": 100,
+      "nhanXet": "Câu trả lời rất tốt với kiến thức chuyên môn vững vàng và lập luận rõ ràng. Bạn đã đưa ra ví dụ thực tế cụ thể, điều này rất ấn tượng. Hãy tiếp tục phát triển kỹ năng giao tiếp để có thể truyền đạt ý tưởng một cách hiệu quả hơn trong các tình huống khác.",
+      "boCham": "openai:gpt-4o-mini",
+      "duPhong": false
+    },
+    {
+      "thuTu": 5,
+      "cauHoi": "Bạn có thể cho tôi biết về cách bạn sẽ tối ưu hóa hiệu suất của API này, đặc biệt là khi số lượng người dùng và dữ liệu tăng lên?",
+      "cheDo": "text",
+      "cauTraLoi": "Ờ… phần tối ưu thì em chưa làm nhiều ạ. Em nghĩ chắc là nâng cấu hình server lên, kiểu như thêm RAM là nhanh hơn. Ngoài ra thì em nghe nói có cache gì đó nhưng em chưa dùng bao giờ nên cũng không rõ lắm ạ.",
+      "diem": {
+        "scoreKnowledge": 5,
+        "scoreLogic": 4,
+        "scoreCommunication": 5,
+        "scoreConfidence": 3,
+        "scorePractical": 2
+      },
+      "tong": 19,
+      "nhanXet": "Câu trả lời cần có kiến thức chuyên môn rõ ràng hơn về tối ưu hóa API. Bạn nên tìm hiểu thêm về các phương pháp như caching, tối ưu truy vấn cơ sở dữ liệu và sử dụng các công cụ giám sát hiệu suất. Hãy cố gắng đưa ra ví dụ cụ thể để minh họa cho ý tưởng của mình.",
+      "boCham": "openai:gpt-4o-mini",
+      "duPhong": false
+    }
+  ]
+}

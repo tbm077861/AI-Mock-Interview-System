@@ -1,0 +1,88 @@
+{
+  "model": "gpt-6.1-sol",
+  "soLanLap": 3,
+  "thamChieu": {
+    "tot": 82.9,
+    "trung_binh": 57.7,
+    "kem": 23.4,
+    "toanBo": 60.9
+  },
+  "cauHinh": [
+    {
+      "cauHinh": "A",
+      "label": "A. Gốc, temperature 0,7",
+      "options": {
+        "temperature": 0.7,
+        "fewShot": false,
+        "reasoning": false,
+        "wrapAnswer": false
+      },
+      "soLoiGoi": 135,
+      "r": 0.902,
+      "rho": 0.848,
+      "mae": 10.941,
+      "kappa": 0.721,
+      "rTrungBinhBaLan": 0.902,
+      "maeTrungBinhBaLan": 10.926,
+      "diemNhom": {
+        "tot": 85,
+        "trung_binh": 78.1,
+        "kem": 16.2
+      },
+      "maeNhom": {
+        "tot": 3.3,
+        "trung_binh": 20.4,
+        "kem": 7.2
+      },
+      "diemToanBo": 68.5,
+      "sdGiuaCacLan": 0.78,
+      "bienDoLonNhat": 6,
+      "soMauDoiDiem": 36,
+      "icc": 0.999,
+      "doTreTrungBinhMs": 6515,
+      "doTreTrungViMs": 6469,
+      "tokenVao": 1107,
+      "tokenRa": 250,
+      "chiPhiMoiLoiGoiUsd": 0.004719,
+      "chiPhiNghinLoiGoiUsd": 4.719
+    },
+    {
+      "cauHinh": "C",
+      "label": "C. B + 3 ví dụ neo điểm",
+      "options": {
+        "temperature": 0,
+        "fewShot": true,
+        "reasoning": false,
+        "wrapAnswer": false
+      },
+      "soLoiGoi": 135,
+      "r": 0.922,
+      "rho": 0.885,
+      "mae": 8.311,
+      "kappa": 0.813,
+      "rTrungBinhBaLan": 0.923,
+      "maeTrungBinhBaLan": 8.311,
+      "diemNhom": {
+        "tot": 82,
+        "trung_binh": 71.6,
+        "kem": 15.6
+      },
+      "maeNhom": {
+        "tot": 2.9,
+        "trung_binh": 13.9,
+        "kem": 7.9
+      },
+      "diemToanBo": 64.6,
+      "sdGiuaCacLan": 0.837,
+      "bienDoLonNhat": 4,
+      "soMauDoiDiem": 38,
+      "icc": 0.998,
+      "doTreTrungBinhMs": 6697,
+      "doTreTrungViMs": 6717,
+      "tokenVao": 1798,
+      "tokenRa": 254,
+      "chiPhiMoiLoiGoiUsd": 0.00614,
+      "chiPhiNghinLoiGoiUsd": 6.14
+    }
+  ]
+}

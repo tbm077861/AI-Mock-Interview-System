@@ -1,0 +1,202 @@
+{
+  "model": "gpt-4o-mini",
+  "soLanLap": 3,
+  "thamChieu": {
+    "tot": 82.9,
+    "trung_binh": 57.7,
+    "kem": 23.4,
+    "toanBo": 60.9
+  },
+  "cauHinh": [
+    {
+      "cauHinh": "A",
+      "label": "A. Gốc, temperature 0,7",
+      "options": {
+        "temperature": 0.7,
+        "fewShot": false,
+        "reasoning": false,
+        "wrapAnswer": false
+      },
+      "soLoiGoi": 135,
+      "r": 0.908,
+      "rho": 0.888,
+      "mae": 12.363,
+      "kappa": 0.762,
+      "rTrungBinhBaLan": 0.909,
+      "maeTrungBinhBaLan": 12.333,
+      "diemNhom": {
+        "tot": 87.4,
+        "trung_binh": 78.9,
+        "kem": 13.7
+      },
+      "maeNhom": {
+        "tot": 4.7,
+        "trung_binh": 21.2,
+        "kem": 9.7
+      },
+      "diemToanBo": 69.3,
+      "sdGiuaCacLan": 1.491,
+      "bienDoLonNhat": 10,
+      "soMauDoiDiem": 40,
+      "icc": 0.996,
+      "doTreTrungBinhMs": 1787,
+      "doTreTrungViMs": 1696,
+      "tokenVao": 1108,
+      "tokenRa": 115,
+      "chiPhiMoiLoiGoiUsd": 0.000235,
+      "chiPhiNghinLoiGoiUsd": 0.235
+    },
+    {
+      "cauHinh": "B",
+      "label": "B. Temperature 0",
+      "options": {
+        "temperature": 0,
+        "fewShot": false,
+        "reasoning": false,
+        "wrapAnswer": false
+      },
+      "soLoiGoi": 135,
+      "r": 0.904,
+      "rho": 0.874,
+      "mae": 12.2,
+      "kappa": 0.738,
+      "rTrungBinhBaLan": 0.904,
+      "maeTrungBinhBaLan": 12.2,
+      "diemNhom": {
+        "tot": 87.1,
+        "trung_binh": 79.1,
+        "kem": 14
+      },
+      "maeNhom": {
+        "tot": 4.3,
+        "trung_binh": 21.5,
+        "kem": 9.4
+      },
+      "diemToanBo": 69.3,
+      "sdGiuaCacLan": 0.457,
+      "bienDoLonNhat": 6,
+      "soMauDoiDiem": 17,
+      "icc": 0.999,
+      "doTreTrungBinhMs": 1775,
+      "doTreTrungViMs": 1715,
+      "tokenVao": 1108,
+      "tokenRa": 114,
+      "chiPhiMoiLoiGoiUsd": 0.000235,
+      "chiPhiNghinLoiGoiUsd": 0.235
+    },
+    {
+      "cauHinh": "C",
+      "label": "C. B + 3 ví dụ neo điểm",
+      "options": {
+        "temperature": 0,
+        "fewShot": true,
+        "reasoning": false,
+        "wrapAnswer": false
+      },
+      "soLoiGoi": 135,
+      "r": 0.911,
+      "rho": 0.86,
+      "mae": 11.659,
+      "kappa": 0.724,
+      "rTrungBinhBaLan": 0.912,
+      "maeTrungBinhBaLan": 11.659,
+      "diemNhom": {
+        "tot": 87.7,
+        "trung_binh": 78.6,
+        "kem": 18.1
+      },
+      "maeNhom": {
+        "tot": 5.5,
+        "trung_binh": 21,
+        "kem": 5.3
+      },
+      "diemToanBo": 70.2,
+      "sdGiuaCacLan": 0.65,
+      "bienDoLonNhat": 7,
+      "soMauDoiDiem": 19,
+      "icc": 0.998,
+      "doTreTrungBinhMs": 1807,
+      "doTreTrungViMs": 1734,
+      "tokenVao": 1799,
+      "tokenRa": 116,
+      "chiPhiMoiLoiGoiUsd": 0.000339,
+      "chiPhiNghinLoiGoiUsd": 0.339
+    },
+    {
+      "cauHinh": "D",
+      "label": "D. C + phân tích từng tiêu chí",
+      "options": {
+        "temperature": 0,
+        "fewShot": true,
+        "reasoning": true,
+        "wrapAnswer": false
+      },
+      "soLoiGoi": 135,
+      "r": 0.942,
+      "rho": 0.887,
+      "mae": 11.585,
+      "kappa": 0.826,
+      "rTrungBinhBaLan": 0.946,
+      "maeTrungBinhBaLan": 11.274,
+      "diemNhom": {
+        "tot": 89.6,
+        "trung_binh": 70.3,
+        "kem": 11.7
+      },
+      "maeNhom": {
+        "tot": 9.7,
+        "trung_binh": 12.6,
+        "kem": 11.7
+      },
+      "diemToanBo": 66.3,
+      "sdGiuaCacLan": 1.969,
+      "bienDoLonNhat": 21,
+      "soMauDoiDiem": 33,
+      "icc": 0.988,
+      "doTreTrungBinhMs": 2737,
+      "doTreTrungViMs": 2667,
+      "tokenVao": 1864,
+      "tokenRa": 231,
+      "chiPhiMoiLoiGoiUsd": 0.000418,
+      "chiPhiNghinLoiGoiUsd": 0.418
+    },
+    {
+      "cauHinh": "E",
+      "label": "E. D + bọc thẻ answer (mặc định)",
+      "options": {
+        "temperature": 0,
+        "fewShot": true,
+        "reasoning": true,
+        "wrapAnswer": true
+      },
+      "soLoiGoi": 135,
+      "r": 0.928,
+      "rho": 0.865,
+      "mae": 13.696,
+      "kappa": 0.788,
+      "rTrungBinhBaLan": 0.929,
+      "maeTrungBinhBaLan": 13.696,
+      "diemNhom": {
+        "tot": 92.5,
+        "trung_binh": 73.5,
+        "kem": 11.9
+      },
+      "maeNhom": {
+        "tot": 12.6,
+        "trung_binh": 15.9,
+        "kem": 11.5
+      },
+      "diemToanBo": 68.8,
+      "sdGiuaCacLan": 1.55,
+      "bienDoLonNhat": 19,
+      "soMauDoiDiem": 29,
+      "icc": 0.994,
+      "doTreTrungBinhMs": 3915,
+      "doTreTrungViMs": 3762,
+      "tokenVao": 1953,
+      "tokenRa": 225,
+      "chiPhiMoiLoiGoiUsd": 0.000428,
+      "chiPhiNghinLoiGoiUsd": 0.428
+    }
+  ]
+}

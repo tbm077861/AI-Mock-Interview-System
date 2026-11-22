@@ -92,7 +92,7 @@ export const mockProvider = {
     if (!String(answer || '').trim()) {
       const zero = {};
       for (const c of CRITERIA) zero[c.key] = 0;
-      return { ...zero, total: 0, feedback: 'Bạn chưa cung cấp câu trả lời.' };
+      return { ...zero, total: 0, feedback: 'Bạn chưa cung cấp câu trả lời.', scoredBy: 'mock', isFallback: false };
     }
 
     const a = analyze(answer);
@@ -119,7 +119,7 @@ export const mockProvider = {
     }
     const total = round1(Object.values(scores).reduce((s, v) => s + v, 0));
 
-    return { ...scores, total, feedback: buildFeedback(a, scores, total) };
+    return { ...scores, total, feedback: buildFeedback(a, scores, total), scoredBy: 'mock', isFallback: false };
   },
 
   async generateSummary({ evaluations }) {

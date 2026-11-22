@@ -269,10 +269,19 @@ export function Icon({ name, className = 'h-5 w-5' }) {
   );
 }
 
-export function BrandMark({ className = 'h-9 w-9', iconClassName = 'h-5 w-5' }) {
+export function BrandMark({ className = 'h-9 w-9', iconClassName = 'h-6 w-6' }) {
   return (
     <span className={`grid shrink-0 place-items-center rounded-lg bg-brand-600 text-white ${className}`}>
-      <Icon name="chatDots" className={iconClassName} />
+      <svg viewBox="70 44 388 400" className={iconClassName} aria-hidden="true">
+        <path
+          d="M132 118h248a44 44 0 0 1 44 44v156a44 44 0 0 1-44 44H236l-78 66a10 10 0 0 1-16.5-7.6V362H132a44 44 0 0 1-44-44V162a44 44 0 0 1 44-44z"
+          fill="#ffffff"
+        />
+        <rect x="156" y="252" width="44" height="62" rx="12" fill="#5eead4" />
+        <rect x="222" y="212" width="44" height="102" rx="12" fill="#0f766e" />
+        <rect x="288" y="168" width="44" height="146" rx="12" fill="#115e59" />
+        <path d="M398 62c5 26 14 35 40 40-26 5-35 14-40 40-5-26-14-35-40-40 26-5 35-14 40-40z" fill="#5eead4" />
+      </svg>
     </span>
   );
 }
@@ -317,6 +326,19 @@ export function ScoreBadge({ total }) {
         ? 'bg-amber-50 text-amber-700'
         : 'bg-red-50 text-red-700';
   return <span className={`badge ${bg}`}>{total}/100</span>;
+}
+
+export function FallbackNote({ evaluation }) {
+  if (!evaluation?.isFallback) return null;
+  return (
+    <div className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-800">
+      <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
+      <p>
+        <span className="font-semibold">Chấm dự phòng.</span> Mô hình AI không phản hồi kịp nên câu này được chấm bằng bộ quy tắc;
+        thang điểm có thể lệch so với các câu do mô hình chấm.
+      </p>
+    </div>
+  );
 }
 
 export function CriteriaBar({ label, value, max }) {

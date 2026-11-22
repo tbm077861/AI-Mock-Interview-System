@@ -57,6 +57,7 @@ async function run() {
   const s1 = await newSession(token);
   const shortRes = await api(`/api/sessions/${s1.id}/answer`, { method: 'POST', token, body: { content: SHORT, mode: 'voice' } });
   const followUp = shortRes.data.nextQuestion?.content || '';
+  check('phản hồi chấm điểm ghi rõ bộ chấm và không đánh dấu dự phòng khi chạy mock', shortRes.data.evaluation?.scoredBy === 'mock' && shortRes.data.evaluation?.isFallback === false);
   check('trả lời quá ngắn -> câu tiếp theo là câu hỏi dồn', followUp.startsWith('Hỏi thêm:'));
   check('câu hỏi dồn nhắc lại đúng câu hỏi trước', followUp.includes(s1.questions[0].content.slice(0, 30)));
 
@@ -66,6 +67,7 @@ async function run() {
   const detail1 = await api(`/api/sessions/${s1.id}`, { token });
   check('mode voice được lưu đúng', detail1.data.questions[0].answer?.mode === 'voice');
   check('mode text được lưu đúng', detail1.data.questions[1].answer?.mode === 'text');
+  check('bộ chấm được lưu vào cơ sở dữ liệu cùng bản đánh giá', detail1.data.questions[0].answer?.evaluation?.scoredBy === 'mock' && detail1.data.questions[0].answer?.evaluation?.isFallback === false);
 
   const early = await api(`/api/sessions/${s1.id}/finish`, { method: 'POST', token });
   check('kết thúc sớm khi mới trả lời 2/5 câu -> finished', early.status === 200 && early.data.status === 'finished');
@@ -95,6 +97,7 @@ async function run() {
   const login = await api('/api/auth/login', { method: 'POST', body: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD } });
   const stats = await api('/api/admin/stats', { token: login.data.token });
   check('thống kê admin có tổng số câu đã trả lời', stats.status === 200 && Number.isInteger(stats.data.totalAnswers) && stats.data.totalAnswers > 0);
+  check('thống kê admin có số câu chấm dự phòng', Number.isInteger(stats.data.fallbackEvaluations) && stats.data.fallbackEvaluations >= 0);
 
   console.log(`\n== KET QUA: ${pass} pass / ${fail} fail ==`);
   process.exit(fail ? 1 : 0);
